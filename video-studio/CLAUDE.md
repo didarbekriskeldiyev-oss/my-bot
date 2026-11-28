@@ -37,6 +37,13 @@ Lora Italic (екпін), Cormorant Italic (премиум/тілек). Барл
 El Messiri — қазақ әріптері ЖОҚ. Әр файлдың subset-і (latin / cyrillic / cyrillic-ext) кестеде нақты жазылады.
 Логотип бөліктері түзетілген (1° айналдырылған + перспектива), `LogoAnim` BOX = 336,131,1763×877.
 
+## Компьютер дауысы (TTS, тегін)
+
+`python tools/tts_kk.py мәтін.txt out.wav --check` — Piper + ISSAI қазақ дауысы (`/opt/piper-voices/kk_KZ-issai-high.onnx`).
+Сандар, латын атаулары (Albenis, Champion) өзі сөзге айналады; жаңа атауды `NAMES`-ке қос. `--check` Whisper-мен тыңдап,
+қате оқылған сөздерді көрсетеді (≈83 %, қалғаны Whisper-дің жазуы). Баптау: noise 0.2, noise_w 0.4, rate 0.92 (ең анық).
+Қасында `out.json` — сөйлемдердің уақыты. MMS (`--engine mms`) нашар, тек запас.
+
 ## Пайдаланушының ережелері
 
 - Ол екі түрлі файл жібереді: **сөйлеген кадрлар** және **B-roll**.
