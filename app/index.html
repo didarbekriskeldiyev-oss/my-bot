@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B5BF0">
+<title>Мой помощник</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5FA; --card:#FFFFFF; --ink:#151827; --ink2:#5E6378; --ink3:#9AA0B4; --line:#E8EAF2;
+  --accent:#5B5BF0; --accent-soft:#ECECFE; --green:#16A36A; --green-soft:#E3F6EE;
+  --red:#E5484D; --red-soft:#FDECEC; --amber:#E39A1B; --amber-soft:#FDF3E1;
+  --shadow:0 1px 2px rgba(20,24,40,.04),0 6px 20px rgba(20,24,40,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1018; --card:#181B26; --ink:#F1F2F7; --ink2:#A6ABBF; --ink3:#6C7187; --line:#262A38;
+  --accent:#7B7BFF; --accent-soft:#23244A; --green:#34C88A; --green-soft:#12301F;
+  --red:#FF6B6F; --red-soft:#3A1A1C; --amber:#F2B248; --amber-soft:#3A2C12; --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#0E1018; --card:#181B26; --ink:#F1F2F7; --ink2:#A6ABBF; --ink3:#6C7187; --line:#262A38;
+  --accent:#7B7BFF; --accent-soft:#23244A; --green:#34C88A; --green-soft:#12301F;
+  --red:#FF6B6F; --red-soft:#3A1A1C; --amber:#F2B248; --amber-soft:#3A2C12; --shadow:none;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:15px}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--ink)}
+header{padding:20px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+.hello small{display:block;color:var(--ink3);font-weight:600;font-size:13px;text-transform:capitalize}
+.hello h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow)}
+.icon-btn svg{width:20px;height:20px;stroke:var(--ink2)}
+main{padding:0 16px}
+.view{display:none}.view.on{display:block}
+h2{font-size:17px;font-weight:800;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font-size:13px;color:var(--accent);font-weight:700;cursor:pointer}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.hero{background:linear-gradient(135deg,#5B5BF0,#8A5CF6);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero .lbl{opacity:.8;font-size:13px;font-weight:600}
+.hero .big{font-size:30px;font-weight:800;margin:4px 0 14px;letter-spacing:-.02em}
+.progress{height:8px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.progress i{display:block;height:100%;background:#fff;border-radius:9px}
+.hero .row{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;opacity:.9;font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.stat .t{font-size:12px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:6px}
+.stat .v{font-size:19px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.dot{width:8px;height:8px;border-radius:50%}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--card);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.check.done{background:var(--green);border-color:var(--green)}
+.check.done::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item .body{flex:1;min-width:0}
+.item .title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item.is-done .title{text-decoration:line-through;color:var(--ink3)}
+.meta{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.chip.red{background:var(--red-soft);color:var(--red)}.chip.green{background:var(--green-soft);color:var(--green)}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}.chip.gray{background:var(--bg);color:var(--ink2)}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;box-shadow:var(--shadow);gap:4px}
+.seg button{flex:1;padding:9px 6px;border-radius:10px;font-weight:700;font-size:13px;color:var(--ink2)}
+.seg button.on{background:var(--accent);color:#fff}
+.avatar{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.amt{font-weight:800;text-align:right;white-space:nowrap}
+.amt small{display:block;font-size:11.5px;color:var(--ink3);font-weight:600}
+.bar{height:5px;background:var(--line);border-radius:5px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.balance .card .v{font-size:20px;font-weight:800;margin-top:4px}
+.net{margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.chart{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .b{width:100%;max-width:28px;border-radius:8px 8px 4px 4px;background:var(--accent);min-height:4px}
+.chart .b.dim{background:var(--accent-soft)}
+.chart span{font-size:11px;color:var(--ink3);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kpi{text-align:center;padding:10px 4px;border-radius:14px;background:var(--bg)}
+.kpi b{display:block;font-size:18px}.kpi small{font-size:11px;color:var(--ink2);font-weight:600}
+.person{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border:0}
+.person .name{flex:1;font-weight:700}
+.empty{text-align:center;color:var(--ink3);padding:30px 10px;font-weight:600}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);
+  border-top:1px solid var(--line);display:flex;padding:8px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink3)}
+nav button svg{width:23px;height:23px;stroke:currentColor}
+nav button.on{color:var(--accent)}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:86px;width:56px;height:56px;border-radius:18px;background:var(--accent);color:#fff;
+  font-size:30px;font-weight:400;box-shadow:0 10px 24px rgba(91,91,240,.4);z-index:6;display:grid;place-items:center}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,12,20,.45);display:none;z-index:10}
+.sheet-bg.on{display:block}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;
+  padding:10px 16px calc(20px + env(safe-area-inset-bottom));z-index:11;display:none;max-height:92vh;overflow:auto}
+.sheet.on{display:block}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:19px;font-weight:800;margin-bottom:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);outline:none}
+.field input:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 12px;border-radius:11px;background:var(--bg);font-weight:700;font-size:13px;color:var(--ink2);border:1.5px solid transparent}
+.chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.primary{width:100%;padding:15px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-weight:700;
+  font-size:14px;z-index:20;display:none;max-width:90%}
+.ideas .item{align-items:flex-start}
+</style>
+</head>
+<body>
+<header>
+  <div class="hello"><small id="today-date"></small><h1 id="title">Привет 👋</h1></div>
+  <button class="icon-btn" id="notif-btn" title="Напоминания"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+</header>
+
+<main>
+  <!-- СЕГОДНЯ -->
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <div class="lbl">Задачи на сегодня</div>
+      <div class="big" id="h-progress">0 из 0</div>
+      <div class="progress"><i id="h-bar" style="width:0"></i></div>
+      <div class="row"><span id="h-left"></span><span id="h-pct"></span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="t"><span class="dot" style="background:var(--green)"></span>Мне должны</div><div class="v" id="s-owed">0</div></div>
+      <div class="stat"><div class="t"><span class="dot" style="background:var(--red)"></span>Я должен</div><div class="v" id="s-owe">0</div></div>
+    </div>
+    <h2>Сегодня <a data-go="plans">Все планы</a></h2>
+    <div class="list" id="home-plans"></div>
+    <h2>Скоро срок по долгам <a data-go="debts">Все долги</a></h2>
+    <div class="list" id="home-debts"></div>
+  </section>
+
+  <!-- ПЛАНЫ -->
+  <section class="view" id="v-plans">
+    <div class="seg" id="plan-filter">
+      <button class="on" data-f="active">Активные</button><button data-f="today">Сегодня</button>
+      <button data-f="repeat">Повтор</button><button data-f="done">Готово</button>
+    </div>
+    <div class="list" id="plans-list" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ДОЛГИ -->
+  <section class="view" id="v-debts">
+    <div class="balance">
+      <div class="card"><div class="stat t" style="padding:0;box-shadow:none"><div class="t"><span class="dot" style="background:var(--green)"></span>Мне должны</div></div><div class="v" style="color:var(--green)" id="d-owed">0</div></div>
+      <div class="card"><div class="t" style="font-size:12px;color:var(--ink2);font-weight:600;display:flex;gap:6px;align-items:center"><span class="dot" style="background:var(--red)"></span>Я должен</div><div class="v" style="color:var(--red)" id="d-owe">0</div></div>
+    </div>
+    <div class="card net"><span style="font-weight:700;color:var(--ink2)">⚖️ Баланс</span><b id="d-net" style="font-size:18px"></b></div>
+    <div class="seg" id="debt-filter" style="margin-top:14px">
+      <button class="on" data-f="owed_me">Мне должны</button><button data-f="i_owe">Я должен</button><button data-f="closed">Закрытые</button>
+    </div>
+    <div class="list" id="debts-list" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ОТЧЁТЫ -->
+  <section class="view" id="v-reports">
+    <div class="seg" id="rep-period"><button class="on" data-p="week">Неделя</button><button data-p="month">Месяц</button></div>
+    <h2>Выполненные задачи</h2>
+    <div class="card">
+      <div class="chart" id="chart"></div>
+      <div class="kpis">
+        <div class="kpi"><b id="k-done">0</b><small>сделано</small></div>
+        <div class="kpi"><b id="k-late" style="color:var(--red)">0</b><small>просрочено</small></div>
+        <div class="kpi"><b id="k-pct" style="color:var(--green)">0%</b><small>дисциплина</small></div>
+      </div>
+    </div>
+    <h2>Деньги за период</h2>
+    <div class="two">
+      <div class="stat"><div class="t">💸 Мне вернули</div><div class="v" style="color:var(--green)" id="r-got">0</div></div>
+      <div class="stat"><div class="t">💳 Я вернул</div><div class="v" id="r-gave">0</div></div>
+    </div>
+    <h2>Баланс по людям</h2>
+    <div class="card" id="by-person"></div>
+    <button class="primary" id="export" style="margin-top:18px;background:var(--card);color:var(--accent);box-shadow:var(--shadow)">📎 Скачать отчёт в Excel</button>
+    <h2>Идеи, что добавить</h2>
+    <div class="list ideas">
+      <div class="item"><span style="font-size:22px">🧾</span><div class="body"><div class="title">Учёт расходов</div><div style="color:var(--ink2);font-size:13px;margin-top:2px">Траты по категориям и бюджет на месяц</div></div></div>
+      <div class="item"><span style="font-size:22px">🔥</span><div class="body"><div class="title">Привычки</div><div style="color:var(--ink2);font-size:13px;margin-top:2px">Серии дней: спорт, чтение, вода</div></div></div>
+      <div class="item"><span style="font-size:22px">🎯</span><div class="body"><div class="title">Цели и накопления</div><div style="color:var(--ink2);font-size:13px;margin-top:2px">Копилка на машину, отпуск, телефон</div></div></div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab">+</button>
+
+<nav id="nav">
+  <button class="on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</button>
+  <button data-go="plans"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg>Планы</button>
+  <button data-go="debts"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10h.01M18 15h.01"/></svg>Долги</button>
+  <button data-go="reports"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Отчёты</button>
+</nav>
+
+<div class="sheet-bg" id="sheet-bg"></div>
+
+<!-- Новый план -->
+<div class="sheet" id="sh-plan">
+  <div class="grab"></div><h3>Новый план</h3>
+  <div class="field"><label>Что нужно сделать?</label><input id="p-title" placeholder="Например: позвонить маме"></div>
+  <div class="field"><label>Когда напомнить</label>
+    <div class="chips" id="p-quick">
+      <button data-q="60">Через час</button><button data-q="eve">Сегодня 19:00</button>
+      <button data-q="mor">Завтра 9:00</button><button data-q="none">Без напоминания</button>
+    </div></div>
+  <div class="two">
+    <div class="field"><label>Дата</label><input type="date" id="p-date"></div>
+    <div class="field"><label>Время</label><input type="time" id="p-time"></div>
+  </div>
+  <div class="field"><label>Повторять</label>
+    <div class="chips" id="p-repeat">
+      <button class="on" data-r="none">Один раз</button><button data-r="daily">Каждый день</button>
+      <button data-r="weekly">Каждую неделю</button><button data-r="monthly">Каждый месяц</button>
+    </div></div>
+  <button class="primary" id="p-save">Сохранить</button>
+</div>
+
+<!-- Новый долг -->
+<div class="sheet" id="sh-debt">
+  <div class="grab"></div><h3>Новый долг</h3>
+  <div class="seg" id="d-dir" style="box-shadow:none;background:var(--bg);margin-bottom:14px">
+    <button class="on" data-d="owed_me">🫴 Мне должны</button><button data-d="i_owe">🫵 Я должен</button>
+  </div>
+  <div class="field"><label>Кто</label><input id="d-person" placeholder="Имя" list="people"><datalist id="people"></datalist></div>
+  <div class="two">
+    <div class="field"><label>Сумма, ₸</label><input id="d-amount" inputmode="decimal" placeholder="15 000"></div>
+    <div class="field"><label>Вернуть до</label><input type="date" id="d-due"></div>
+  </div>
+  <div class="field"><label>За что (необязательно)</label><input id="d-note" placeholder="Например: за ноутбук"></div>
+  <button class="primary" id="d-save">Сохранить</button>
+</div>
+
+<!-- Выбор: план или долг -->
+<div class="sheet" id="sh-pick">
+  <div class="grab"></div><h3>Что добавить?</h3>
+  <div class="list">
+    <button class="item" data-open="sh-plan"><span style="font-size:24px">📝</span><div class="body" style="text-align:left"><div class="title">План / напоминание</div></div></button>
+    <button class="item" data-open="sh-debt"><span style="font-size:24px">💰</span><div class="body" style="text-align:left"><div class="title">Долг</div></div></button>
+  </div>
+</div>
+
+<!-- Оплата долга -->
+<div class="sheet" id="sh-pay">
+  <div class="grab"></div><h3 id="pay-title">Возврат</h3>
+  <div class="field"><label id="pay-left"></label><input id="pay-amount" inputmode="decimal" placeholder="Сумма"></div>
+  <div class="two"><button class="primary" id="pay-all" style="background:var(--green)">Вернули всё</button><button class="primary" id="pay-save">Частично</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='helper-app-v1';
+const DAY=864e5;
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const COLORS=['#5B5BF0','#16A36A','#E39A1B','#E5484D','#0EA5E9','#A855F7','#EC4899'];
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}return{plans:[],debts:[],seq:1}}
+function save(){if(location.search.includes('demo'))return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const id=()=>S.seq++;
+const money=v=>Math.round(v).toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const startOfDay=d=>{d=new Date(d);d.setHours(0,0,0,0);return d};
+const sameDay=(a,b)=>startOfDay(a).getTime()===startOfDay(b).getTime();
+function fmtWhen(t){if(!t)return'';const d=new Date(t),n=new Date(),hm=d.toTimeString().slice(0,5);
+  if(sameDay(d,n))return'сегодня '+hm;if(sameDay(d,new Date(+n+DAY)))return'завтра '+hm;if(sameDay(d,new Date(+n-DAY)))return'вчера '+hm;
+  return WD[d.getDay()]+' '+d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+hm}
+const fmtDate=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+const left=d=>d.amount-(d.payments||[]).reduce((a,p)=>a+p.amount,0);
+const colorFor=name=>COLORS[[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200)}
+const REP={daily:'каждый день',weekly:'каждую неделю',monthly:'каждый месяц'};
+
+function nextTime(t,r){const d=new Date(t);if(r==='daily')d.setDate(d.getDate()+1);else if(r==='weekly')d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);return+d}
+
+// ---------- render
+function planItem(p){
+  const now=Date.now(),late=p.when&&p.when<now&&!p.done&&p.repeat==='none';
+  return `<div class="item ${p.done?'is-done':''}"><button class="check ${p.done||(p.lastDone&&sameDay(p.lastDone,Date.now()))?'done':''}" data-done="${p.id}"></button>
+  <div class="body"><div class="title">${esc(p.title)}</div><div class="meta">
+  ${p.when?`<span class="chip ${late?'red':''}">⏰ ${fmtWhen(p.when)}</span>`:'<span class="chip gray">без времени</span>'}
+  ${p.repeat!=='none'?`<span class="chip amber">🔁 ${REP[p.repeat]}</span>`:''}${late?'<span class="chip red">просрочено</span>':''}
+  </div></div><button data-del="${p.id}" style="color:var(--ink3);font-size:18px;padding:4px">✕</button></div>`}
+function debtItem(d){
+  const l=left(d),paid=d.amount-l,pct=Math.round(paid/d.amount*100),late=d.due&&d.due<Date.now()&&l>0;
+  const c=d.dir==='owed_me'?'var(--green)':'var(--red)';
+  return `<button class="item" data-pay="${d.id}" style="text-align:left"><div class="avatar" style="background:${colorFor(d.person)}">${esc(d.person[0].toUpperCase())}</div>
+  <div class="body"><div class="title">${esc(d.person)}</div><div class="meta">
+  ${d.due?`<span class="chip ${late?'red':'gray'}">📅 до ${fmtDate(d.due)}</span>`:''}${d.note?`<span class="chip gray">${esc(d.note)}</span>`:''}</div>
+  ${paid>0&&l>0?`<div class="bar"><i style="width:${pct}%;background:${c}"></i></div>`:''}</div>
+  <div class="amt" style="color:${l>0?c:'var(--ink3)'}">${l>0?money(l):'✓ '+money(d.amount)}<small>${paid>0&&l>0?'из '+money(d.amount):l>0?'':'погашен'}</small></div></button>`}
+const empty=t=>`<div class="empty">${t}</div>`;
+
+function render(){
+  const now=new Date();
+  $('#today-date').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  const h=now.getHours();$('#title').textContent=(h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер')+' 👋';
+  // home
+  const today=S.plans.filter(p=>(p.when&&sameDay(p.when,now))||(p.doneAt&&sameDay(p.doneAt,now)&&p.repeat==='none'));
+  const done=today.filter(p=>p.done||(p.lastDone&&sameDay(p.lastDone,now))).length;
+  $('#h-progress').textContent=`${done} из ${today.length}`;
+  const pct=today.length?Math.round(done/today.length*100):0;
+  $('#h-bar').style.width=pct+'%';$('#h-pct').textContent=pct+'%';
+  $('#h-left').textContent=today.length-done?`Осталось ${today.length-done}`:today.length?'Всё сделано 🎉':'Пока пусто';
+  const open=S.debts.filter(d=>left(d)>0);
+  const owed=open.filter(d=>d.dir==='owed_me').reduce((a,d)=>a+left(d),0),owe=open.filter(d=>d.dir==='i_owe').reduce((a,d)=>a+left(d),0);
+  $('#s-owed').textContent=$('#d-owed').textContent=money(owed);$('#s-owe').textContent=$('#d-owe').textContent=money(owe);
+  const net=owed-owe;$('#d-net').textContent=(net>=0?'+':'−')+money(Math.abs(net));$('#d-net').style.color=net>=0?'var(--green)':'var(--red)';
+  const todaySorted=today.sort((a,b)=>(a.when||0)-(b.when||0));
+  $('#home-plans').innerHTML=todaySorted.map(planItem).join('')||empty('На сегодня планов нет — нажми «+»');
+  const soon=open.filter(d=>d.due&&d.due<+now+7*DAY).sort((a,b)=>a.due-b.due);
+  $('#home-debts').innerHTML=soon.slice(0,3).map(debtItem).join('')||empty('Ближайших сроков нет 👌');
+  // plans
+  const f=$('#plan-filter .on').dataset.f;
+  let pl=S.plans.filter(p=>f==='done'?p.done:!p.done);
+  if(f==='today')pl=pl.filter(p=>p.when&&sameDay(p.when,now)||p.when&&p.when<+now);
+  if(f==='repeat')pl=pl.filter(p=>p.repeat!=='none');
+  pl.sort((a,b)=>f==='done'?b.doneAt-a.doneAt:(a.when||9e15)-(b.when||9e15));
+  $('#plans-list').innerHTML=pl.map(planItem).join('')||empty('Здесь пока ничего нет');
+  // debts
+  const df=$('#debt-filter .on').dataset.f;
+  const dl=S.debts.filter(d=>df==='closed'?left(d)<=0:left(d)>0&&d.dir===df).sort((a,b)=>(a.due||9e15)-(b.due||9e15));
+  $('#debts-list').innerHTML=dl.map(debtItem).join('')||empty('Долгов нет 🎉');
+  $('#people').innerHTML=[...new Set(S.debts.map(d=>d.person))].map(p=>`<option value="${esc(p)}">`).join('');
+  renderReport();
+}
+
+function renderReport(){
+  const per=$('#rep-period .on').dataset.p,now=new Date(),s=startOfDay(now);
+  let start,bins=[];
+  if(per==='week'){start=new Date(s);start.setDate(s.getDate()-((s.getDay()+6)%7));
+    for(let i=0;i<7;i++){const d=new Date(+start+i*DAY);bins.push({l:WD[d.getDay()],a:+d,b:+d+DAY})}}
+  else{start=new Date(s.getFullYear(),s.getMonth(),1);const end=new Date(s.getFullYear(),s.getMonth()+1,1);
+    for(let a=+start,w=1;a<+end;a+=7*DAY,w++)bins.push({l:w+' нед',a,b:Math.min(a+7*DAY,+end)})}
+  const comps=S.plans.flatMap(p=>(p.completions||[]));
+  bins.forEach(b=>b.n=comps.filter(t=>t>=b.a&&t<b.b).length);
+  const max=Math.max(1,...bins.map(b=>b.n));
+  $('#chart').innerHTML=bins.map(b=>`<div class="col"><div class="b ${b.a>Date.now()?'dim':''}" style="height:${b.n/max*100}%"></div><span>${b.l}</span></div>`).join('');
+  const doneN=comps.filter(t=>t>=+start).length;
+  const late=S.plans.filter(p=>!p.done&&p.repeat==='none'&&p.when&&p.when<Date.now()&&p.when>=+start).length;
+  $('#k-done').textContent=doneN;$('#k-late').textContent=late;
+  $('#k-pct').textContent=(doneN+late?Math.round(doneN/(doneN+late)*100):0)+'%';
+  const pays=S.debts.flatMap(d=>(d.payments||[]).filter(p=>p.at>=+start).map(p=>({...p,dir:d.dir})));
+  $('#r-got').textContent=money(pays.filter(p=>p.dir==='owed_me').reduce((a,p)=>a+p.amount,0));
+  $('#r-gave').textContent=money(pays.filter(p=>p.dir==='i_owe').reduce((a,p)=>a+p.amount,0));
+  const by={};S.debts.forEach(d=>{const l=left(d);if(l>0)by[d.person]=(by[d.person]||0)+(d.dir==='owed_me'?l:-l)});
+  const rows=Object.entries(by).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  $('#by-person').innerHTML=rows.map(([n,v])=>`<div class="person"><div class="avatar" style="background:${colorFor(n)};width:34px;height:34px;border-radius:11px">${esc(n[0].toUpperCase())}</div>
+   <div class="name">${esc(n)}<div style="font-size:12px;color:var(--ink3);font-weight:600">${v>0?'должен(а) тебе':'ты должен'}</div></div>
+   <b style="color:${v>0?'var(--green)':'var(--red)'}">${v>0?'+':'−'}${money(Math.abs(v))}</b></div>`).join('')||empty('Открытых долгов нет');
+}
+
+// ---------- navigation
+function go(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  $('#fab').style.display=v==='reports'?'none':'grid';window.scrollTo(0,0);go.cur=v}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+function segs(sel,cb){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));cb&&cb(b)})}
+segs('#plan-filter',render);segs('#debt-filter',render);segs('#rep-period',renderReport);segs('#p-repeat');segs('#d-dir');
+
+// ---------- sheets
+function openSheet(id){$$('.sheet').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');$('#sheet-bg').classList.add('on');
+  const f=$('#'+id+' input');if(f&&window.innerWidth>500)setTimeout(()=>f.focus(),50)}
+function closeSheet(){$$('.sheet').forEach(s=>s.classList.remove('on'));$('#sheet-bg').classList.remove('on')}
+$('#sheet-bg').onclick=closeSheet;
+$('#fab').onclick=()=>{if(go.cur==='debts')openDebt();else if(go.cur==='plans')openPlan();else openSheet('sh-pick')};
+$$('[data-open]').forEach(b=>b.onclick=()=>b.dataset.open==='sh-plan'?openPlan():openDebt());
+const pad=n=>String(n).padStart(2,'0');
+const dval=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function openPlan(){$('#p-title').value='';const d=new Date(Date.now()+3600e3);d.setMinutes(0);$('#p-date').value=dval(d);$('#p-time').value=pad(d.getHours())+':00';
+  $$('#p-quick button').forEach(b=>b.classList.remove('on'));$$('#p-repeat button').forEach((b,i)=>b.classList.toggle('on',!i));openSheet('sh-plan')}
+function openDebt(){['#d-person','#d-amount','#d-note','#d-due'].forEach(s=>$(s).value='');
+  const df=$('#debt-filter .on').dataset.f;$$('#d-dir button').forEach(b=>b.classList.toggle('on',b.dataset.d===(df==='i_owe'?'i_owe':'owed_me')));openSheet('sh-debt')}
+$('#p-quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#p-quick button').forEach(x=>x.classList.toggle('on',x===b));
+  const n=new Date();let d;if(b.dataset.q==='none'){$('#p-date').value='';$('#p-time').value='';return}
+  if(b.dataset.q==='60')d=new Date(+n+3600e3);else if(b.dataset.q==='eve'){d=new Date(n);d.setHours(19,0);if(d<n)d=new Date(+d+DAY)}else{d=new Date(+n+DAY);d.setHours(9,0)}
+  $('#p-date').value=dval(d);$('#p-time').value=pad(d.getHours())+':'+pad(d.getMinutes())};
+$('#p-save').onclick=()=>{const title=$('#p-title').value.trim();if(!title)return toast('Напиши, что нужно сделать');
+  const dv=$('#p-date').value,tv=$('#p-time').value||'09:00';const when=dv?+new Date(dv+'T'+tv):null;
+  S.plans.push({id:id(),title,when,repeat:when?$('#p-repeat .on').dataset.r:'none',done:false,created:Date.now(),completions:[]});
+  save();closeSheet();render();toast(when?'Напомню '+fmtWhen(when)+' ⏰':'План записан ✅')};
+$('#d-save').onclick=()=>{const person=$('#d-person').value.trim(),amount=parseFloat($('#d-amount').value.replace(/\s/g,'').replace(',','.'));
+  if(!person)return toast('Укажи имя');if(!(amount>0))return toast('Укажи сумму');
+  const due=$('#d-due').value?+new Date($('#d-due').value+'T10:00'):null;const dir=$('#d-dir .on').dataset.d;
+  S.debts.push({id:id(),dir,person,amount,due,note:$('#d-note').value.trim(),created:Date.now(),payments:[]});
+  save();closeSheet();go('debts');$$('#debt-filter button').forEach(b=>b.classList.toggle('on',b.dataset.f===dir));render();toast('Долг записан 💰')};
+
+// ---------- actions
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-done]');if(c){const p=S.plans.find(x=>x.id==c.dataset.done);if(!p)return;
+    if(p.done){p.done=false;p.completions.pop()}else{p.completions.push(Date.now());
+      if(p.repeat==='none'){p.done=true;p.doneAt=Date.now()}else{p.lastDone=Date.now();p.when=nextTime(p.when,p.repeat);p.notified=false;toast('Следующий раз: '+fmtWhen(p.when))}}
+    save();render();return}
+  const d=e.target.closest('[data-del]');if(d){S.plans=S.plans.filter(x=>x.id!=d.dataset.del);save();render();toast('Удалено');return}
+  const p=e.target.closest('[data-pay]');if(p){const debt=S.debts.find(x=>x.id==p.dataset.pay);if(!debt||left(debt)<=0)return;payId=debt.id;
+    $('#pay-title').textContent=(debt.dir==='owed_me'?'Возврат от ':'Я возвращаю: ')+debt.person;$('#pay-left').textContent='Осталось '+money(left(debt));$('#pay-amount').value='';openSheet('sh-pay')}
+});
+let payId=null;
+function pay(all){const d=S.debts.find(x=>x.id===payId);if(!d)return;const amt=all?left(d):parseFloat($('#pay-amount').value.replace(/\s/g,'').replace(',','.'));
+  if(!(amt>0))return toast('Укажи сумму');d.payments.push({amount:Math.min(amt,left(d)),at:Date.now()});save();closeSheet();render();toast(left(d)<=0?'Долг закрыт 🎉':'Осталось '+money(left(d)))}
+$('#pay-all').onclick=()=>pay(true);$('#pay-save').onclick=()=>pay(false);
+
+// ---------- export CSV
+$('#export').onclick=()=>{const rows=[['Тип','Название / человек','Сумма','Остаток','Срок / время','Статус']];
+  S.plans.forEach(p=>rows.push(['План',p.title,'','',p.when?new Date(p.when).toLocaleString('ru-RU'):'',p.done?'выполнено':'в работе']));
+  S.debts.forEach(d=>rows.push([d.dir==='owed_me'?'Мне должны':'Я должен',d.person,d.amount,left(d),d.due?new Date(d.due).toLocaleDateString('ru-RU'):'',left(d)>0?'открыт':'погашен']));
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='otchet.csv';a.click()};
+
+// ---------- reminders (пока приложение открыто)
+$('#notif-btn').onclick=async()=>{if(!('Notification'in window))return toast('Уведомления не поддерживаются');
+  const r=await Notification.requestPermission();toast(r==='granted'?'Напоминания включены 🔔':'Уведомления запрещены в браузере')};
+function checkReminders(){const now=Date.now();let ch=false;
+  S.plans.forEach(p=>{if(!p.done&&p.when&&p.when<=now&&!p.notified){p.notified=true;ch=true;
+    try{if(Notification.permission==='granted')new Notification('⏰ '+p.title,{body:'Напоминание'});}catch(e){}toast('⏰ '+p.title)}});
+  S.debts.forEach(d=>{if(left(d)>0&&d.due&&d.due<=now&&!d.notified){d.notified=true;ch=true;toast('💰 Срок долга: '+d.person)}});
+  if(ch){save();render()}}
+
+// ---------- демо-данные для просмотра дизайна (?demo)
+if(location.search.includes('demo')){const n=new Date(),t=(dd,h,m=0)=>{const d=new Date(n);d.setDate(d.getDate()+dd);d.setHours(h,m,0,0);return+d};
+  S={seq:100,plans:[
+    {id:1,title:'Тренировка в зале',when:t(0,8),repeat:'daily',done:false,completions:[t(-1,8),t(-2,8),t(-3,8),t(-5,8)],lastDone:t(0,8,5)},
+    {id:2,title:'Созвон с командой',when:t(0,11),repeat:'none',done:true,doneAt:t(0,11,30),completions:[t(0,11,30)]},
+    {id:3,title:'Оплатить интернет',when:t(0,15),repeat:'monthly',done:false,completions:[t(-4,15)]},
+    {id:4,title:'Позвонить маме',when:t(0,19),repeat:'none',done:false,completions:[]},
+    {id:5,title:'Купить подарок Айгерим',when:t(1,18),repeat:'none',done:false,completions:[]},
+    {id:6,title:'Сдать отчёт',when:t(-1,17),repeat:'none',done:false,completions:[]},
+    {id:7,title:'Записаться к стоматологу',when:t(3,10),repeat:'none',done:false,completions:[]},
+    {id:8,title:'Прочитать 20 страниц',when:t(-2,21),repeat:'none',done:true,doneAt:t(-2,21),completions:[t(-2,21),t(-3,21)]}],
+   debts:[
+    {id:20,dir:'owed_me',person:'Асхат',amount:50000,due:t(2,10),note:'за ноутбук',payments:[{amount:20000,at:t(-2,12)}]},
+    {id:21,dir:'owed_me',person:'Ерлан',amount:15000,due:t(-1,10),note:'',payments:[]},
+    {id:22,dir:'owed_me',person:'Дана',amount:8000,due:null,note:'кафе',payments:[]},
+    {id:23,dir:'i_owe',person:'Каспий кредит',amount:120000,due:t(5,10),note:'рассрочка',payments:[{amount:40000,at:t(-3,9)}]},
+    {id:24,dir:'i_owe',person:'Нурлан',amount:10000,due:t(9,10),note:'',payments:[]},
+    {id:25,dir:'owed_me',person:'Мадина',amount:5000,due:null,note:'',payments:[{amount:5000,at:t(-1,9)}]}]};}
+
+go('home');render();if(!location.search.includes('demo'))checkReminders();setInterval(checkReminders,20000);
+</script>
+</body>
+</html>
