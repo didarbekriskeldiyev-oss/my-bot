@@ -20,6 +20,8 @@ import p15 from './edit/p15.json';
 import p16 from './edit/p16.json';
 import p18 from './edit/p18.json';
 import {Promo, PromoSpec} from './promo/Promo';
+import {Center, CenterSpec} from './center/Center';
+import centerDemo from './center/demo.json';
 
 const spec01 = p01 as unknown as EditSpec;
 const spec02 = p02 as unknown as EditSpec;
@@ -76,6 +78,9 @@ export const Root = () => (
       durationInFrames={Math.round(spec15.duration * spec15.fps)} fps={spec15.fps} width={1080} height={1920} />
     <Composition id="P16" component={Edit} defaultProps={{spec: spec16}}
       durationInFrames={Math.round(spec16.duration * spec16.fps)} fps={spec16.fps} width={1080} height={1920} />
+    <Composition id="Center" component={Center} defaultProps={{spec: centerDemo as unknown as CenterSpec}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.spec.duration * props.spec.fps), fps: props.spec.fps})}
+      durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="P18" component={Edit} defaultProps={{spec: spec18}}
       durationInFrames={Math.round(spec18.duration * spec18.fps)} fps={spec18.fps} width={1080} height={1920} />
   </>

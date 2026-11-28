@@ -1,0 +1,25 @@
+{
+  "_note": "Facts are taken from the voice-overs of @dosugcenter_medeu reels (heard by Whisper). Fields marked in 'check' must be confirmed by the user before publishing.",
+  "centers": [
+    {"slug": "alatau", "name": "Алатау", "kind": "creative", "participants": 95,
+     "clubs": [["Хореография", "dance"], ["Вокал", "mic"], ["Қолөнер", "craft"]],
+     "street": "Алатау шағын ауданы, Жетібаева көшесі, 2", "leader": "Татьяна Владимировна Абажей",
+     "check": ["street", "leader"]},
+    {"slug": "albenis", "name": "Albeni's", "say_name": "Альбенис", "kind": "creative", "participants": 120,
+     "clubs": [["Актерлік шеберлік", "theatre"], ["Хореография", "dance"], ["Вокал", "mic"]],
+     "street": "Абай даңғылы, 8", "leader": "Назира Кебекбайқызы Күзен",
+     "check": ["leader"]},
+    {"slug": "atameken", "name": "Атамекен", "kind": "creative", "participants": 125,
+     "clubs": [["Ансамбльдік аспаптық", "music"], ["Ландшафтық дизайн", "leaf"], ["Бейнелеу өнері", "paint"], ["Қолөнер", "craft"]],
+     "street": "Қазыбек би көшесі, 32", "leader": "Дидарбек Жұмағалиұлы Ділдәбек",
+     "check": ["clubs", "leader"]},
+    {"slug": "champion", "name": "Champion", "say_name": "Чемпион", "kind": "sport", "participants": 100,
+     "clubs": [["Каратэ", "karate"], ["Кудо", "mma"], ["Дзюдо", "judo"], ["Айкидо", "aikido"], ["Шахмат", "chess"]],
+     "street": "Қонаев көшесі, 1", "leader": "Шолпан Жамбекқызы Бегендикова",
+     "check": ["street", "leader"]},
+    {"slug": "kures", "name": "Қазақ күресі", "kind": "sport", "participants": 150,
+     "clubs": [["Қазақ күресі", "wrestle"], ["Дзюдо", "judo"], ["ММА", "mma"]],
+     "street": "Халиуллин көшесі, 77/2", "leader": "Жангелді Хамитов",
+     "check": ["street", "leader"]}
+  ]
+}
