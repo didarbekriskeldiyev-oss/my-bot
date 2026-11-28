@@ -1,0 +1,22 @@
+{
+  "style": "Soft 3D render of a smooth matte beige clay sculpture of a slim woman, hair in a neat bun, face not visible, subtle sculpted anatomical muscle lines on the skin, warm beige studio background, soft diffused light, minimalist, high detail, vertical 9:16 composition, no text.",
+  "motion_style": "Very slow cinematic camera push-in, smooth and calm, consistent lighting, no cuts.",
+  "negative": "text, watermark, logo, distorted hands, extra fingers, face, gore, blood, harsh light, fast motion",
+  "scenes": [
+    {"id": "s1", "seconds": 5,
+     "image_prompt": "Seen from behind, sitting, her right hand resting on her left shoulder, a glowing red-orange pain area on the neck and upper shoulder muscles.",
+     "motion": "The red glow on the neck and shoulder slowly pulses, the hand gently rubs the shoulder."},
+    {"id": "s2", "seconds": 5,
+     "image_prompt": "Close-up of the back of her head and neck, fingers pressing the temple, red glowing waves spreading from the head down the neck muscles.",
+     "motion": "Concentric red rings pulse from the temple and flow down along the neck muscles."},
+    {"id": "s3", "seconds": 5,
+     "image_prompt": "Straight back view of the upper body, the trapezius muscle highlighted in olive green with a glowing outline, other muscles beige.",
+     "motion": "The olive-green trapezius muscle softly lights up from the neck down to the shoulder blades."},
+    {"id": "s4", "seconds": 10,
+     "image_prompt": "Massage scene: the clay woman lies face down on a massage table, a therapist in an olive green medical uniform massages her neck and shoulders, a red glow under the therapist's hands.",
+     "motion": "The therapist's hands slowly knead the shoulders, the red glow under the hands gradually fades away."},
+    {"id": "s5", "seconds": 5,
+     "image_prompt": "Straight back view of the relaxed upper body, a warm golden light line along the spine and soft golden glowing ribbons wrapping around the back.",
+     "motion": "Golden light flows up the spine and the glowing ribbons slowly wrap around the body."}
+  ]
+}
