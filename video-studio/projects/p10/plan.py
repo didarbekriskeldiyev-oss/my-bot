@@ -1,7 +1,8 @@
 """p10: "Why Asyl Ine?" — opening speaker clip, 5 advantage cards each followed by a patient review,
 thanks section with more reviews, call to action, logo end card.
-Reviews come from the clinic's own Instagram Reels (R1 Russian, R2/R3 Kazakh); their burned-in
-captions are cropped away and our own subtitles are added. Writes ../../src/edit/p10.json."""
+Reviews come from the clinic's own Instagram Reels (R1 Russian, R2/R3 Kazakh) + two new patients (R4, R5, user files);
+their burned-in captions are cropped away and our own subtitles are added. v2 (user request): only the parts where patients
+praise Asyl Ine, thank the staff or compare it with other places. R4/R5 words were read from their burned-in captions. Writes ../../src/edit/p10.json."""
 import json, pathlib
 
 HERE = pathlib.Path(__file__).parent
@@ -27,7 +28,8 @@ ADV = [
     dict(num='05', title='ҚОЛЖЕТІМДІ', italic='баға', line='Сапалы қызмет — тиімді бағамен'),
 ]
 CARD = {'R1': {'y0': 120, 'y1': 1300, 'label': 'Мойын · иық'}, 'R2': {'y0': 100, 'y1': 1300, 'label': 'Арқа'},
-        'R3': {'y0': 420, 'y1': 1300, 'label': 'Мойын'}}
+        'R3': {'y0': 420, 'y1': 1300, 'label': 'Мойын'},
+        'R4': {'y0': 330, 'y1': 1110, 'label': 'Тізе · бел'}, 'R5': {'y0': 345, 'y1': 990, 'label': 'Тізе'}}
 # review pieces: (clip, in, out, subtitle groups [(text words with source times)])
 R = {
     'adv1': ('R1', 6.35, 9.85, [[W('Об', 6.42, 7.02), W('этой', 7.02, 7.18), W('поликлинике', 7.18, 7.78)],
@@ -59,6 +61,34 @@ R = {
     'th5': ('R1', 84.0, 89.2, [[W('Я', 84.08, 84.46), W('всем', 84.46, 84.92), W('рекомендую', 84.92, 85.70, 'box')],
                                [W('обращаться', 85.70, 86.82), W('в', 86.82, 87.44), W('клинику', 87.44, 87.88)],
                                [W('Asyl', 87.88, 88.5, 'box'), W('Ine', 88.5, 89.14, 'box')]]),
+    # --- v2: praise / thanks / comparison quotes ---
+    'r4_trust': ('R4', 76.85, 79.4, [[W('Әйтпесе', 76.88, 77.32), W('менен', 77.32, 77.56), W('басқа', 77.56, 77.80)],
+                                     [W('қаншама', 77.80, 78.12, 'accent'), W('танымал', 78.12, 78.36, 'box'), W('адамдар', 78.36, 78.68)],
+                                     [W('мақтап', 78.68, 79.00, 'box'), W('жатыр', 79.00, 79.22), W('ғой', 79.22, 79.32)]]),
+    'r5_care1': ('R5', 48.05, 52.6, [[W('Қыздар', 48.10, 48.56, 'box'), W('өте', 48.56, 49.18), W('жаңағы', 49.18, 49.86)],
+                                     [W('өздерінің', 49.86, 50.64), W('өздеріне', 50.64, 51.05), W('тиісті', 51.05, 51.44, 'accent')],
+                                     [W('емдерін', 51.44, 51.86, 'box'), W('маған', 51.86, 52.04), W('жасады', 52.04, 52.56)]]),
+    'r5_care2': ('R5', 55.5, 58.5, [[W('Жақсы', 55.60, 56.00, 'accent'), W('қарсы', 56.00, 56.50), W('алады', 56.50, 57.02)],
+                                    [W('жақсы', 57.26, 57.64, 'accent'), W('сөйлеседі', 57.64, 58.44, 'box')]]),
+    'r3_compare': ('R3', 12.45, 22.75, [[W('Например', 12.50, 12.96), W('бір', 12.96, 13.44), W('жерге', 13.44, 13.66), W('барса', 13.66, 13.98)],
+                                        [W('бір-ақ', 14.10, 14.60, 'box'), W('ем', 14.60, 14.78, 'box'), W('аласың', 14.78, 15.18)],
+                                        [W('а', 15.24, 15.33), W('мына', 15.33, 15.42), W('жерде', 15.42, 15.64, 'accent')],
+                                        [W('сол', 15.64, 16.48), W('суммаға', 16.48, 17.10), W('6', 17.70, 18.36, 'box'), W('ем', 18.36, 18.60, 'box'), W('кіреді', 18.60, 19.10)],
+                                        [W('Как', 19.80, 20.15), W('будто', 20.15, 20.48), W('санаторияда', 20.48, 21.18, 'accent'), W('жатқан', 21.18, 21.54)],
+                                        [W('сияқты', 21.54, 22.08), W('ощущение', 22.08, 22.30), W('болды', 22.30, 22.68)]]),
+    'r1_thanks': ('R1', 21.45, 23.15, [[W('Я', 21.50, 22.10), W('очень', 22.10, 22.38, 'accent'), W('благодарна', 22.38, 23.14, 'box')]]),
+    'r4_honest': ('R4', 33.0, 38.25, [[W('Осыдан', 33.06, 33.52), W('кейін', 33.52, 33.76), W('міне', 33.76, 33.94)],
+                                      [W('әлі', 33.94, 34.34), W('күнге', 34.34, 34.94)],
+                                      [W('міне', 34.98, 35.30), W('55', 35.30, 35.46, 'box'), W('жасқа', 35.46, 35.74), W('келдім', 35.74, 35.98)],
+                                      [W('Мен', 35.98, 36.20), W('орталықты', 36.20, 36.66), W('өтірік', 36.66, 36.86, 'accent')],
+                                      [W('мақтап', 36.86, 37.08, 'box'), W('отырған', 37.08, 37.26), W('жоқпын', 37.26, 37.40)],
+                                      [W('менде', 37.42, 37.52), W('давление', 37.52, 37.80, 'accent'), W('болған', 37.80, 38.00), W('емес', 38.00, 38.22)]]),
+    'r5_service': ('R5', 45.25, 48.05, [[W('Одан', 45.32, 45.58), W('кейін', 45.58, 45.90), W('бұл', 45.90, 46.18), W('жерде', 46.18, 46.44)],
+                                        [W('обслуживание', 46.44, 47.35, 'box'), W('өте', 47.35, 47.60), W('керемет', 47.60, 48.00, 'accent')]]),
+    'r5_forget': ('R5', 58.5, 62.75, [[W('Әуелде', 58.54, 58.98), W('ауруымды', 58.98, 59.74, 'box')],
+                                      [W('ұмытып', 59.74, 59.95, 'accent'), W('қалуым', 59.95, 60.16), W('кейде', 60.16, 60.50)],
+                                      [W('қыздар', 60.50, 60.76), W('сөйлескенде', 60.76, 61.54, 'accent')],
+                                      [W('Сондықтан', 61.62, 62.04), W('келіңіздер', 62.04, 62.68, 'box')]]),
 }
 
 spec = {'fps': FPS, 'segs': [], 'phrases': [], 'titles': [], 'sfx': [], 'adv': [], 'lists': []}
@@ -74,9 +104,10 @@ def add_phrases(groups, shift):
 # 0) HOOK: the strongest patient quotes, one after another, each with an impact (slam word + flash + shake + boom)
 HOOK = [  # (clip, in, out, slam word, subtitle words)
     ('R1', 80.55, 82.2, 'НА НОГИ!', [W('они', 80.60, 80.80), W('меня', 80.80, 81.02), W('подняли', 81.02, 81.64, 'box'), W('на', 81.64, 81.82), W('ноги', 81.82, 82.12, 'accent')]),
-    ('R1', 82.38, 83.95, 'ЛЕГЧЕ!', [W('Мне', 82.44, 82.76), W('стало', 82.76, 83.00), W('намного', 83.00, 83.48, 'accent'), W('легче', 83.48, 83.86, 'box')]),
+    ('R5', 33.7, 37.0, 'ӨЗІМ ЖҮРЕМІН!', [W('Қазір', 33.76, 34.10), W('жақсы', 34.10, 34.44, 'box'), W('болдым', 34.44, 34.80), W('аяғым', 34.98, 35.32),
+                                         W('өзім', 35.32, 36.08, 'accent'), W('жүретін', 36.08, 36.56, 'box'), W('болдым', 36.56, 36.94)]),
     ('R3', 9.9, 11.95, '4 КҮНДЕ!', [W('өте', 9.95, 10.35, 'pop'), W('көп', 10.35, 10.6), W('результат', 10.6, 11.25, 'box'), W('берді', 11.25, 11.8)]),
-    ('R3', 57.55, 59.55, 'КЕРЕМЕТ!', [W('прям', 57.65, 58.6), W('керемет', 58.6, 59.0, 'box'), W('боп', 59.0, 59.4)]),
+    ('R5', 52.6, 55.1, 'КЕРЕМЕТ!', [W('Бәрі', 52.68, 53.44), W('ойдағыдай', 53.44, 54.14, 'accent'), W('керемет', 54.14, 55.06, 'box')]),
 ]
 spec['slams'] = []
 for clip, a, b, slam, ws in HOOK:
@@ -84,7 +115,7 @@ for clip, a, b, slam, ws in HOOK:
                          'video': {'src': f'p10/{clip}.mp4', 'from': a, 'card': CARD[clip], 'shake': True}})
     spec['slams'].append({'start': round(T + 0.05, 3), 'end': round(T + (b - a), 3), 'text': slam})
     spec['sfx'].append({'src': 'impact.wav', 'at': round(T, 3), 'volume': 0.55})
-    add_phrases([ws], T - a)
+    add_phrases([ws[:3], ws[3:]] if len(ws) > 4 else [ws], T - a)
     T += b - a
 HOOK_END = T
 
@@ -112,17 +143,18 @@ def add_review(key):
 def add_card(c, dur=ADV_DUR):
     global T
     spec['adv'].append(dict(c, start=round(T, 3), end=round(T + dur, 3)))
-    spec['segs'].append({'at': round(T, 3), 'dur': dur, 'video': {'src': 'p09/IMG_2558.mp4', 'from': 0.5, 'zoom': [1, 1]}})
+    spec['segs'].append({'at': round(T, 3), 'dur': dur, 'video': {'src': 'bg:green', 'from': 0, 'zoom': [1, 1]}})
     spec['sfx'].append({'src': 'whoosh.wav', 'at': round(max(0, T - 0.15), 3), 'volume': 0.4})
     T += dur
 
 # 2) five advantages, each followed by a matching review
-for i, c in enumerate(ADV):
+PICKS = [['r4_trust'], ['adv2'], ['adv3'], ['r5_care1', 'r5_care2'], ['r3_compare']]   # praise quote after each advantage
+for c, keys in zip(ADV, PICKS):
     add_card(c)
-    add_review(f'adv{i + 1}')
+    for k in keys: add_review(k)
 # 3) thanks: card + reviews
 add_card(dict(num='', title='АЛҒЫС', italic='айтамыз!', line='Бізге сенім артып, пікірімен бөліскен барлық пациенттерімізге'), 2.6)
-for k in ('th0', 'th1', 'th2', 'th3', 'th5'):
+for k in ('th0', 'r4_honest', 'r5_service', 'th2', 'r1_thanks', 'r5_forget', 'th5'):
     add_review(k)
 # 4) call to action card
 add_card(dict(num='', title='БІЗ СІЗДІ', italic='күтеміз!',
