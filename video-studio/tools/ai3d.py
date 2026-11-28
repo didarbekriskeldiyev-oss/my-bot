@@ -41,9 +41,11 @@ for s in scenes:
         r = fal_client.subscribe(IMAGE_MODEL, arguments={
             'prompt': cfg['style'] + ' ' + s['image_prompt'], 'aspect_ratio': '9:16', 'num_images': 1,
             'output_format': 'png', 'safety_tolerance': '2'}, with_logs=False)
+        (out / f"{s['id']}.url").write_text(r['images'][0]['url'])
         fetch(r['images'][0]['url'], png); print('image', png)
     if not mp4.exists():
-        url = fal_client.upload_file(str(png))
+        u = out / f"{s['id']}.url"
+        url = u.read_text().strip() if u.exists() else fal_client.upload_file(str(png))
         r = fal_client.subscribe(VIDEO_MODEL, arguments={
             'prompt': s['motion'] + ' ' + cfg.get('motion_style', ''), 'image_url': url,
             'duration': str(s.get('seconds', 5)), 'negative_prompt': cfg.get('negative', '')}, with_logs=False)
