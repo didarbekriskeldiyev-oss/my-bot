@@ -1,0 +1,148 @@
+{
+ "fps": 30,
+ "duration": 20.93,
+ "name": "Қайсар",
+ "district": "Медеу ауданы",
+ "kind": "creative",
+ "handle": "@dosugcenter_medeu",
+ "scenes": [
+  {
+   "type": "name",
+   "start": 0.0,
+   "end": 3.477
+  },
+  {
+   "type": "tag",
+   "text": "Шығармашылыққа қызығатын жастарға арналған орта",
+   "start": 3.427,
+   "end": 6.556
+  },
+  {
+   "type": "clubs",
+   "count": 0,
+   "title": "МҰНДА СЕН",
+   "start": 6.506,
+   "end": 12.595,
+   "clubs": [
+    {
+     "label": "Өнер",
+     "icon": "paint",
+     "at": 7.152
+    },
+    {
+     "label": "Қиял",
+     "icon": "star",
+     "at": 9.48
+    },
+    {
+     "label": "Талант",
+     "icon": "mic",
+     "at": 11.031
+    }
+   ]
+  },
+  {
+   "type": "address",
+   "label": "ТОЛЫҚ АҚПАРАТ",
+   "lines": [
+    "Үйірмелер кестесі",
+    "мен мекенжайы —",
+    "@dosugcenter_medeu"
+   ],
+   "start": 12.545,
+   "end": 17.031
+  },
+  {
+   "type": "end",
+   "line": "Талантыңды бізбен бірге аш!",
+   "start": 16.981,
+   "end": 20.93
+  }
+ ],
+ "phrases": [
+  {
+   "start": 0.6,
+   "end": 3.177,
+   "text": "Медеу ауданындағы «Қайсар» демалыс орталығы"
+  },
+  {
+   "start": 3.527,
+   "end": 6.256,
+   "text": "Шығармашылыққа қызығатын жастарға арналған орта"
+  },
+  {
+   "start": 6.606,
+   "end": 8.921,
+   "text": "Мұнда сен: өнерге деген қабілетіңді"
+  },
+  {
+   "start": 8.921,
+   "end": 11.898,
+   "text": "дамытасың, қиялыңды шыңдайсың және талантыңды"
+  },
+  {
+   "start": 11.898,
+   "end": 12.295,
+   "text": "ашасың"
+  },
+  {
+   "start": 12.645,
+   "end": 15.069,
+   "text": "Үйірмелер кестесі мен толық ақпарат"
+  },
+  {
+   "start": 15.069,
+   "end": 16.731,
+   "text": "— Instagram парақшамызда"
+  },
+  {
+   "start": 17.081,
+   "end": 18.73,
+   "text": "Талантыңды бізбен бірге аш!"
+  }
+ ],
+ "voice": "centers/kaisar/voice_d.wav",
+ "music": "centers/kaisar/music.wav",
+ "sfx": [
+  {
+   "src": "impact.wav",
+   "at": 0.05,
+   "volume": 0.5
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 3.277,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 6.356,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 12.395,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 16.831,
+   "volume": 0.35
+  },
+  {
+   "src": "pop.wav",
+   "at": 7.152,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 9.48,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 11.031,
+   "volume": 0.4
+  }
+ ]
+}

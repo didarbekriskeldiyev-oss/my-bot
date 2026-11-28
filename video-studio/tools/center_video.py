@@ -35,21 +35,40 @@ def main():
     a = ap.parse_args()
     c = next(x for x in json.load(open(a.data))['centers'] if x['slug'] == a.slug)
     say = c.get('say_name', c['name'])
-    clubs = [x[0] for x in c['clubs']]
-    nd_say, nd_show = num_dative(c['participants'])
     sport = c['kind'] == 'sport'
-    # (spoken text, caption text)
-    S = [
-        (f'Медеу ауданындағы «{say}» демалыс орталығы.', f'Медеу ауданындағы «{c["name"]}» демалыс орталығы'),
-        (f'{"Спорттық" if sport else "Шығармашылық"} бағыттағы заманауи кеңістік.', f'{"Спорттық" if sport else "Шығармашылық"} бағыттағы заманауи кеңістік'),
-        (f'Орталықта {num_kk(len(clubs))} үйірме жұмыс істейді: {join_and([x.lower() for x in clubs])}.',
-         f'Орталықта {len(clubs)} үйірме жұмыс істейді: {join_and(clubs)}'),
-        (f'{nd_say.capitalize()} жуық қатысушы {"спортпен шұғылданады" if sport else "өз талантын дамытып жатыр"}.',
-         f'{nd_show} жуық қатысушы {"спортпен шұғылданады" if sport else "өз талантын дамытып жатыр"}'),
-        (f'Мекенжайы: Алматы қаласы, Медеу ауданы, {c["street"]}.', f'Мекенжайы: Алматы қаласы, Медеу ауданы, {c["street"]}'),
-        (f'Орталық жетекшісі — {c["leader"]}.', f'Орталық жетекшісі — {c["leader"]}'),
-        ('Келіңіздер, біз сіздерді күтеміз!', 'Келіңіздер, біз сіздерді күтеміз!'),
-    ]
+    # items: (spoken text, caption text, scene template). Only facts we have: a missing field is left out, never invented.
+    I = [(f'Медеу ауданындағы «{say}» демалыс орталығы.', f'Медеу ауданындағы «{c["name"]}» демалыс орталығы', dict(type='name'))]
+    tag = c.get('tag') or f'{"Спорттық" if sport else "Шығармашылық"} бағыттағы заманауи кеңістік'
+    I.append((tag + '.', tag, dict(type='tag', text=tag)))
+    if c.get('clubs'):
+        clubs = [x[0] for x in c['clubs']]
+        I.append((f'Орталықта {num_kk(len(clubs))} үйірме жұмыс істейді: {join_and([x.lower() for x in clubs])}.',
+                  f'Орталықта {len(clubs)} үйірме жұмыс істейді: {join_and(clubs)}',
+                  dict(type='clubs', count=len(clubs), items=c['clubs'])))
+    if c.get('benefits'):   # "Мұнда сен: ..." list (from the centre's own post), shown like the club cards
+        b = c['benefits']
+        I.append(('Мұнда сен ' + join_and([x[2] for x in b]) + '.', 'Мұнда сен: ' + join_and([x[2] for x in b]),
+                  dict(type='clubs', count=0, title='МҰНДА СЕН', items=[[x[0], x[1], x[2]] for x in b])))
+    if c.get('participants'):
+        nd_say, nd_show = num_dative(c['participants'])
+        tail = 'спортпен шұғылданады' if sport else 'өз талантын дамытып жатыр'
+        I.append((f'{nd_say.capitalize()} жуық қатысушы {tail}.', f'{nd_show} жуық қатысушы {tail}',
+                  dict(type='people', count=c['participants'], label='қатысушы ' + tail)))
+    if c.get('street'):
+        parts = [p.strip() for p in c['street'].split(',')]
+        if len(parts) > 1 and re.match(r'^[\d/ ]+$', parts[-1]): parts = parts[:-2] + [parts[-2] + ', ' + parts[-1]]
+        lines = ['Алматы қаласы,', 'Медеу ауданы,'] + [p + (',' if i < len(parts) - 1 else '') for i, p in enumerate(parts)]
+        I.append((f'Мекенжайы: Алматы қаласы, Медеу ауданы, {c["street"]}.', f'Мекенжайы: Алматы қаласы, Медеу ауданы, {c["street"]}',
+                  dict(type='address', lines=lines)))
+    else:
+        I.append(('Үйірмелер кестесі мен толық ақпарат біздің Instagram парақшамызда.',
+                  'Үйірмелер кестесі мен толық ақпарат — Instagram парақшамызда',
+                  dict(type='address', label='ТОЛЫҚ АҚПАРАТ', lines=['Үйірмелер кестесі', 'мен мекенжайы —', '@dosugcenter_medeu'])))
+    if c.get('leader'):
+        I.append((f'Орталық жетекшісі — {c["leader"]}.', f'Орталық жетекшісі — {c["leader"]}', dict(type='leader', role='Орталық жетекшісі', name=c['leader'])))
+    end_line = c.get('slogan') or 'Келіңіздер, біз сіздерді күтеміз!'
+    I.append((end_line, end_line, dict(type='end', line=end_line)))
+    S = [(x[0], x[1]) for x in I]
     out = ROOT / 'public/centers' / a.slug; out.mkdir(parents=True, exist_ok=True)
     txt = out / 'script.txt'; txt.write_text(' '.join(x[0] for x in S), encoding='utf-8')
     py = '/opt/video-env/bin/python'
@@ -58,28 +77,18 @@ def main():
     assert len(tl) == len(S), (len(tl), len(S))
     lead = 0.6   # silence before the voice (logo-style hit on the name)
     for x in tl: x['start'] += lead; x['end'] += lead
-    end_voice = tl[-1]['end']
-    duration = round(end_voice + 2.2, 2)
+    duration = round(tl[-1]['end'] + 2.2, 2)
     nxt = lambda i: tl[i + 1]['start'] if i + 1 < len(tl) else duration
-    # scenes: one per sentence; clubs appear when their word is said (estimated by character position)
-    sent3 = S[2][0]; t3 = tl[2]
-    def at_word(word):
-        k = sent3.lower().find(word.lower()); frac = max(0, k) / len(sent3)
-        return round(t3['start'] + frac * (t3['end'] - t3['start']) - 0.1, 3)
-    parts = [p.strip() for p in c['street'].split(',')]
-    if len(parts) > 1 and re.match(r'^[\d/ ]+$', parts[-1]): parts = parts[:-2] + [parts[-2] + ', ' + parts[-1]]
-    lines = ['Алматы қаласы,', 'Медеу ауданы,'] + [p + (',' if i < len(parts) - 1 else '') for i, p in enumerate(parts)]
-    scenes = [
-        dict(type='name', start=0.0, end=round(nxt(0) - 0.05, 3)),
-        dict(type='tag', start=round(tl[1]['start'] - 0.1, 3), end=round(nxt(1) - 0.05, 3), text=S[1][1]),
-        dict(type='clubs', start=round(tl[2]['start'] - 0.1, 3), end=round(nxt(2) - 0.05, 3), count=len(clubs),
-             clubs=[dict(label=l, icon=i, at=at_word(l)) for l, i in c['clubs']]),
-        dict(type='people', start=round(tl[3]['start'] - 0.1, 3), end=round(nxt(3) - 0.05, 3), count=c['participants'],
-             label='қатысушы ' + ('спортпен шұғылданады' if sport else 'өз талантын дамытып жатыр')),
-        dict(type='address', start=round(tl[4]['start'] - 0.1, 3), end=round(nxt(4) - 0.05, 3), lines=lines),
-        dict(type='leader', start=round(tl[5]['start'] - 0.1, 3), end=round(nxt(5) - 0.05, 3), role='Орталық жетекшісі', name=c['leader']),
-        dict(type='end', start=round(tl[6]['start'] - 0.1, 3), end=duration, line='Келіңіздер, біз сіздерді күтеміз!'),
-    ]
+    scenes = []
+    for i, ((spoken, shown, tpl), x) in enumerate(zip(I, tl)):
+        sc = dict(tpl, start=0.0 if i == 0 else round(x['start'] - 0.1, 3), end=duration if tpl['type'] == 'end' else round(nxt(i) - 0.05, 3))
+        if tpl['type'] == 'clubs':   # each card appears when its word is said (estimated by character position)
+            def at_word(word, sent=spoken, x=x):
+                k = sent.lower().find(word.lower()); frac = max(0, k) / len(sent)
+                return round(x['start'] + frac * (x['end'] - x['start']) - 0.1, 3)
+            sc['clubs'] = [dict(label=it[0], icon=it[1], at=at_word(it[2] if len(it) > 2 else it[0])) for it in tpl['items']]
+            del sc['items']
+        scenes.append(sc)
     # captions: each sentence cut into chunks of <=5 words, timed by length
     phrases = []
     for (spoken, shown), x in zip(S, tl):
@@ -89,7 +98,7 @@ def main():
             d = (x['end'] - x['start']) * len(' '.join(g)) / total
             phrases.append(dict(start=round(t, 3), end=round(t + d, 3), text=' '.join(g))); t += d
     sfx = [dict(src='impact.wav', at=0.05, volume=0.5)] + [dict(src='whoosh.wav', at=round(max(0, s['start'] - 0.15), 3), volume=0.35) for s in scenes[1:]] + \
-          [dict(src='pop.wav', at=cl['at'], volume=0.4) for cl in scenes[2]['clubs']]
+          [dict(src='pop.wav', at=cl['at'], volume=0.4) for sc in scenes if sc['type'] == 'clubs' for cl in sc['clubs']]
     # music: calm for creative, energetic for sport; EQ-carved and kept ~20 dB under the voice by the composition
     raw = out / 'music_raw.wav'
     if sport: subprocess.run([py, str(ROOT / 'tools/make_music_upbeat.py'), str(raw), str(duration + 0.5), '124', '--hit', '0.05', '--end', str(scenes[-1]['start'])], check=True)

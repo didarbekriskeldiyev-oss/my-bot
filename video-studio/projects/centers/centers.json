@@ -1,25 +1,314 @@
 {
-  "_note": "Facts are taken from the voice-overs of @dosugcenter_medeu reels (heard by Whisper). Fields marked in 'check' must be confirmed by the user before publishing.",
-  "centers": [
-    {"slug": "alatau", "name": "Алатау", "kind": "creative", "participants": 95,
-     "clubs": [["Хореография", "dance"], ["Вокал", "mic"], ["Қолөнер", "craft"]],
-     "street": "Алатау шағын ауданы, Жетібаева көшесі, 2", "leader": "Татьяна Владимировна Абажей",
-     "check": ["street", "leader"]},
-    {"slug": "albenis", "name": "Albeni's", "say_name": "Альбенис", "kind": "creative", "participants": 120,
-     "clubs": [["Актерлік шеберлік", "theatre"], ["Хореография", "dance"], ["Вокал", "mic"]],
-     "street": "Абай даңғылы, 8", "leader": "Назира Кебекбайқызы Күзен",
-     "check": ["leader"]},
-    {"slug": "atameken", "name": "Атамекен", "kind": "creative", "participants": 125,
-     "clubs": [["Ансамбльдік аспаптық", "music"], ["Ландшафтық дизайн", "leaf"], ["Бейнелеу өнері", "paint"], ["Қолөнер", "craft"]],
-     "street": "Қазыбек би көшесі, 32", "leader": "Дидарбек Жұмағалиұлы Ділдәбек",
-     "check": ["clubs", "leader"]},
-    {"slug": "champion", "name": "Champion", "say_name": "Чемпион", "kind": "sport", "participants": 100,
-     "clubs": [["Каратэ", "karate"], ["Кудо", "mma"], ["Дзюдо", "judo"], ["Айкидо", "aikido"], ["Шахмат", "chess"]],
-     "street": "Қонаев көшесі, 1", "leader": "Шолпан Жамбекқызы Бегендикова",
-     "check": ["street", "leader"]},
-    {"slug": "kures", "name": "Қазақ күресі", "kind": "sport", "participants": 150,
-     "clubs": [["Қазақ күресі", "wrestle"], ["Дзюдо", "judo"], ["ММА", "mma"]],
-     "street": "Халиуллин көшесі, 77/2", "leader": "Жангелді Хамитов",
-     "check": ["street", "leader"]}
-  ]
+ "_note": "Facts are taken from the voice-overs of @dosugcenter_medeu reels (heard by Whisper). Fields marked in 'check' must be confirmed by the user before publishing.",
+ "centers": [
+  {
+   "slug": "alatau",
+   "name": "Алатау",
+   "kind": "creative",
+   "participants": 95,
+   "clubs": [
+    [
+     "Хореография",
+     "dance"
+    ],
+    [
+     "Вокал",
+     "mic"
+    ],
+    [
+     "Қолөнер",
+     "craft"
+    ]
+   ],
+   "street": "Алатау шағын ауданы, Жетібаева көшесі, 2",
+   "leader": "Татьяна Владимировна Абажей",
+   "check": [
+    "street",
+    "leader"
+   ]
+  },
+  {
+   "slug": "albenis",
+   "name": "Albeni's",
+   "say_name": "Альбенис",
+   "kind": "creative",
+   "participants": 120,
+   "clubs": [
+    [
+     "Актерлік шеберлік",
+     "theatre"
+    ],
+    [
+     "Хореография",
+     "dance"
+    ],
+    [
+     "Вокал",
+     "mic"
+    ]
+   ],
+   "street": "Абай даңғылы, 8",
+   "leader": "Назира Кебекбайқызы Күзен",
+   "check": [
+    "leader"
+   ]
+  },
+  {
+   "slug": "atameken",
+   "name": "Атамекен",
+   "kind": "creative",
+   "participants": 125,
+   "clubs": [
+    [
+     "Ансамбльдік аспаптық",
+     "music"
+    ],
+    [
+     "Ландшафтық дизайн",
+     "leaf"
+    ],
+    [
+     "Бейнелеу өнері",
+     "paint"
+    ],
+    [
+     "Қолөнер",
+     "craft"
+    ]
+   ],
+   "street": "Қазыбек би көшесі, 32",
+   "leader": "Дидарбек Жұмағалиұлы Ділдәбек",
+   "check": [
+    "clubs",
+    "leader"
+   ]
+  },
+  {
+   "slug": "champion",
+   "name": "Champion",
+   "say_name": "Чемпион",
+   "kind": "sport",
+   "participants": 100,
+   "clubs": [
+    [
+     "Каратэ",
+     "karate"
+    ],
+    [
+     "Кудо",
+     "mma"
+    ],
+    [
+     "Дзюдо",
+     "judo"
+    ],
+    [
+     "Айкидо",
+     "aikido"
+    ],
+    [
+     "Шахмат",
+     "chess"
+    ]
+   ],
+   "street": "Қонаев көшесі, 1",
+   "leader": "Шолпан Жамбекқызы Бегендикова",
+   "check": [
+    "street",
+    "leader"
+   ]
+  },
+  {
+   "slug": "kures",
+   "name": "Қазақ күресі",
+   "kind": "sport",
+   "participants": 150,
+   "clubs": [
+    [
+     "Қазақ күресі",
+     "wrestle"
+    ],
+    [
+     "Дзюдо",
+     "judo"
+    ],
+    [
+     "ММА",
+     "mma"
+    ]
+   ],
+   "street": "Халиуллин көшесі, 77/2",
+   "leader": "Жангелді Хамитов",
+   "check": [
+    "street",
+    "leader"
+   ]
+  },
+  {
+   "slug": "batyr",
+   "name": "Батыр",
+   "kind": "sport",
+   "source": "reel DWF3QcyCDYw (voice + caption); count/address/leader not given -> left out",
+   "clubs": [
+    [
+     "Грек-рим күресі",
+     "wrestle"
+    ],
+    [
+     "Айкидо",
+     "aikido"
+    ],
+    [
+     "Шахмат",
+     "chess"
+    ],
+    [
+     "Шашка",
+     "chess"
+    ]
+   ],
+   "benefits": [
+    [
+     "Күш-қуат",
+     "star",
+     "күш-қуатыңды арттырасың"
+    ],
+    [
+     "Тәртіп пен сабыр",
+     "karate",
+     "тәртіп пен сабырлылықты үйренесің"
+    ],
+    [
+     "Сенімділік",
+     "judo",
+     "өзіңе деген сенімділікті дамытасың"
+    ]
+   ],
+   "slogan": "Нағыз батыр болу өзіңнен басталады!"
+  },
+  {
+   "slug": "kaisar",
+   "name": "Қайсар",
+   "kind": "creative",
+   "source": "reel DXuxRHWjOa7 caption only (no voice)",
+   "tag": "Шығармашылыққа қызығатын жастарға арналған орта",
+   "benefits": [
+    [
+     "Өнер",
+     "paint",
+     "өнерге деген қабілетіңді дамытасың"
+    ],
+    [
+     "Қиял",
+     "star",
+     "қиялыңды шыңдайсың"
+    ],
+    [
+     "Талант",
+     "mic",
+     "талантыңды ашасың"
+    ]
+   ],
+   "slogan": "Талантыңды бізбен бірге аш!"
+  },
+  {
+   "slug": "oimak",
+   "name": "Оймақ",
+   "kind": "creative",
+   "source": "no info yet: general text, no invented facts",
+   "tag": "Балалар мен жасөспірімдерге арналған заманауи кеңістік",
+   "benefits": [
+    [
+     "Жаңа дағдылар",
+     "craft",
+     "жаңа дағдыларды үйренесің"
+    ],
+    [
+     "Жаңа достар",
+     "debate",
+     "жаңа достар табасың"
+    ],
+    [
+     "Пайдалы уақыт",
+     "star",
+     "бос уақытыңды пайдалы өткізесің"
+    ]
+   ]
+  },
+  {
+   "slug": "bolashak",
+   "name": "Болашақ",
+   "kind": "creative",
+   "source": "no info yet: general text, no invented facts",
+   "tag": "Балалар мен жасөспірімдерге арналған заманауи кеңістік",
+   "benefits": [
+    [
+     "Қабілет",
+     "paint",
+     "қабілетіңді ашасың"
+    ],
+    [
+     "Шығармашылық",
+     "music",
+     "шығармашылықпен айналысасың"
+    ],
+    [
+     "Жаңа достар",
+     "debate",
+     "жаңа достар табасың"
+    ]
+   ],
+   "slogan": "Болашаққа бірге қадам басайық!"
+  },
+  {
+   "slug": "meirim",
+   "name": "Мейірім",
+   "kind": "creative",
+   "source": "no info yet: general text, no invented facts",
+   "tag": "Балалар мен жасөспірімдерге арналған заманауи кеңістік",
+   "benefits": [
+    [
+     "Жылы орта",
+     "star",
+     "жылы ортада дамисың"
+    ],
+    [
+     "Жаңа өнер",
+     "paint",
+     "жаңа өнер үйренесің"
+    ],
+    [
+     "Жаңа достар",
+     "debate",
+     "жаңа достар табасың"
+    ]
+   ],
+   "slogan": "Мейірімге толы ортаға келіңіздер!"
+  },
+  {
+   "slug": "zharyk",
+   "name": "Жарық",
+   "kind": "creative",
+   "source": "no info yet: general text, no invented facts",
+   "tag": "Балалар мен жасөспірімдерге арналған заманауи кеңістік",
+   "benefits": [
+    [
+     "Талант",
+     "mic",
+     "талантыңды ашасың"
+    ],
+    [
+     "Шығармашылық",
+     "paint",
+     "шығармашылықпен айналысасың"
+    ],
+    [
+     "Пайдалы уақыт",
+     "star",
+     "бос уақытыңды пайдалы өткізесің"
+    ]
+   ],
+   "slogan": "Жарқын болашақ осы жерден басталады!"
+  }
+ ]
 }

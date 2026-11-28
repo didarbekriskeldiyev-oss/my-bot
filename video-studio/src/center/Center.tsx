@@ -10,9 +10,9 @@ export type ClubIcon = 'mic' | 'dance' | 'craft' | 'theatre' | 'karate' | 'judo'
 export type CenterScene =
   | {type: 'name'; start: number; end: number}
   | {type: 'tag'; start: number; end: number; text: string}
-  | {type: 'clubs'; start: number; end: number; count: number; clubs: {label: string; icon: ClubIcon; at: number}[]}
+  | {type: 'clubs'; start: number; end: number; count: number; title?: string; clubs: {label: string; icon: ClubIcon; at: number}[]}
   | {type: 'people'; start: number; end: number; count: number; label: string}
-  | {type: 'address'; start: number; end: number; lines: string[]}
+  | {type: 'address'; start: number; end: number; lines: string[]; label?: string}
   | {type: 'leader'; start: number; end: number; role: string; name: string}
   | {type: 'end'; start: number; end: number; line: string};
 export type CenterSpec = {
@@ -116,8 +116,8 @@ const Scene: React.FC<{s: CenterScene; spec: CenterSpec}> = ({s, spec}) => {
       <AbsoluteFill style={{opacity: out}}>
         <div style={{position: 'absolute', top: 230, width: '100%', display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 24,
           opacity: inn, transform: `scale(${interpolate(inn, [0, 1], [1.6, 1])})`}}>
-          <span style={{fontFamily: 'Rubik', fontWeight: 800, fontSize: 220, color: p.accent, lineHeight: 1, textShadow: shadow}}>{n}</span>
-          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 80, color: p.ink, textShadow: shadow}}>ҮЙІРМЕ</span>
+          {s.count ? <span style={{fontFamily: 'Rubik', fontWeight: 800, fontSize: 220, color: p.accent, lineHeight: 1, textShadow: shadow}}>{n}</span> : null}
+          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: s.count ? 80 : 96, color: s.count ? p.ink : p.accent, textShadow: shadow}}>{s.title ?? 'ҮЙІРМЕ'}</span>
         </div>
         <div style={{position: 'absolute', top: 560, left: 70, right: 70, display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 28}}>
           {s.clubs.map((c, i) => {
@@ -166,7 +166,7 @@ const Scene: React.FC<{s: CenterScene; spec: CenterSpec}> = ({s, spec}) => {
           </svg>
         </div>
         <div style={{...box, top: 640, padding: '50px 54px', opacity: inn, transform: `translateY(${(1 - inn) * 120}px)`}}>
-          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 40, color: p.accent, letterSpacing: 4, marginBottom: 18}}>МЕКЕНЖАЙЫ</div>
+          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 40, color: p.accent, letterSpacing: 4, marginBottom: 18}}>{s.label ?? 'МЕКЕНЖАЙЫ'}</div>
           {s.lines.map((l, i) => (
             <div key={i} style={{fontFamily: FONT, fontWeight: i === s.lines.length - 1 ? 900 : 700, fontSize: i === s.lines.length - 1 ? 66 : 50,
               color: p.ink, lineHeight: 1.25, opacity: sp(s.start + 0.3 + i * 0.25), transform: `translateX(${(1 - sp(s.start + 0.3 + i * 0.25)) * 80}px)`}}>{l}</div>
