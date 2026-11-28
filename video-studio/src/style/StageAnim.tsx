@@ -8,10 +8,18 @@ import {T} from './tokens';
  *  kind 'points': special points on the knee light up one after another (stage «нүктелерден қан алу», shown gently).
  *  kind 'meds':   herbal jar with growing leaves + capsules (additional treatment, herbal remedies); herbsAt = leaves grow.
  *  Times are absolute seconds. */
-export type StageKind = 'needle' | 'physio' | 'points' | 'meds';
+export type StageKind = 'needle' | 'physio' | 'points' | 'meds' | 'leg' | 'backneedle';
 export type StageSpec = {start: number; end: number; kind: StageKind; bold: string; italic: string; herbsAt?: number};
 
 const SKIN = '#EBCDB4', SKIN2 = '#D9B396';
+/** Lower back seen from behind (waist + hips) with the spine line. */
+const Back: React.FC = () => (
+  <g>
+    <path d="M110 40 Q200 20 290 40 L300 230 Q305 300 340 360 L350 480 L50 480 L60 360 Q95 300 100 230 Z" fill="#EBCDB4" stroke="#D9B396" strokeWidth="3" />
+    <path d="M200 40 L200 420" stroke="#CDB09A" strokeWidth="3" strokeDasharray="3 12" strokeLinecap="round" />
+    {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx="200" cy={250 + i * 34} rx="16" ry="9" fill="#E3C3AA" stroke="#CDB09A" strokeWidth="2" />)}
+  </g>
+);
 const Knee: React.FC = () => (
   <g>
     <path d="M120 -20 L205 245" stroke={SKIN2} strokeWidth="128" strokeLinecap="round" />
@@ -53,6 +61,44 @@ export const StageAnim: React.FC<StageSpec> = ({start, end, kind, bold, italic, 
               <line x1={x} y1={y} x2={top[0]} y2={top[1]} stroke="#C9D2D6" strokeWidth="3.5" strokeLinecap="round" />
               <rect x={top[0] - 4} y={top[1] - 14} width="8" height="16" rx="3" fill={T.mint} transform={`rotate(28 ${top[0]} ${top[1]})`} />
               {on ? <circle cx={x} cy={y} r={8 + 5 * Math.abs(Math.sin(t * 9 + i))} fill="#FFE066" opacity="0.45" /> : null}
+            </g>
+          );
+        })}
+      </g>
+    );
+  } else if (kind === 'leg') {
+    // pain travels from the lower back down the leg (shown on the side view of the leg)
+    const run = interpolate(d, [0.3, 2.2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const path = 'M150 -10 Q190 110 214 236 Q205 360 188 500';
+    return (
+      <AbsoluteFill style={{opacity: out}}>
+        <div style={{position: 'absolute', left: 140, top: 440, width: 800, height: 960, borderRadius: 60, overflow: 'hidden',
+          background: 'radial-gradient(circle at 50% 40%, rgba(31,138,112,0.55), rgba(6,40,33,0.88))', border: `4px solid ${T.mint}`,
+          transform: `scale(${interpolate(a, [0, 1], [0.85, 1])})`, opacity: a, boxShadow: '0 20px 60px rgba(0,0,0,0.45)'}}>
+          <svg viewBox="0 0 400 480" width="800" height="960">
+            <Knee />
+            <path d={path} stroke="#FF4A3D" strokeWidth="16" fill="none" strokeLinecap="round" pathLength={1}
+              strokeDasharray={`${run} 1`} opacity={0.35 + 0.25 * Math.sin(t * 7)} />
+            <path d={path} stroke="#FFB4A8" strokeWidth="5" fill="none" strokeLinecap="round" pathLength={1}
+              strokeDasharray="0.06 0.14" strokeDashoffset={-t * 0.5} opacity={run} />
+            <circle cx="150" cy="10" r={26 + 6 * Math.sin(t * 7)} fill="#FF4A3D" opacity="0.35" />
+          </svg>
+        </div>
+      </AbsoluteFill>
+    );
+  } else if (kind === 'backneedle') {
+    const pts = [[160, 262], [240, 262], [156, 314], [244, 314], [168, 362], [232, 362]];
+    scene = (
+      <g>
+        <Back />
+        <ellipse cx="200" cy="310" rx="110" ry="90" fill="#FF4A3D" opacity={0.3 * (1 - sp(start + 2.6, 20, 60)) * (0.7 + 0.3 * Math.sin(t * 6))} />
+        {pts.map(([x, y], i) => {
+          const p = sp(start + 0.3 + i * 0.3, 11, 220);
+          return (
+            <g key={i} opacity={p} transform={`translate(0 ${(1 - p) * -60})`}>
+              <line x1={x} y1={y} x2={x} y2={y - 46} stroke="#C9D2D6" strokeWidth="3.5" strokeLinecap="round" />
+              <rect x={x - 4} y={y - 60} width="8" height="16" rx="3" fill={T.mint} />
+              <circle cx={x} cy={y} r={6 + 4 * Math.abs(Math.sin(t * 5 + i))} fill={T.mint} opacity="0.5" />
             </g>
           );
         })}
