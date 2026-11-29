@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 21.72,
+ "duration": 35.95,
  "name": "Болашақ",
  "district": "Медеу ауданы",
  "kind": "creative",
@@ -9,96 +9,296 @@
   {
    "type": "name",
    "start": 0.0,
-   "end": 3.57
+   "end": 3.547
   },
   {
    "type": "tag",
-   "text": "Балалар мен жасөспірімдерге арналған заманауи кеңістік",
-   "start": 3.52,
-   "end": 7.322
+   "text": "Би билегенді ұнатасың ба?",
+   "start": 3.497,
+   "end": 5.604
+  },
+  {
+   "type": "tag",
+   "text": "Би өнерін меңгергің келе ме?",
+   "start": 5.554,
+   "end": 9.773
+  },
+  {
+   "type": "tag",
+   "text": "Дәл сен үшін!",
+   "start": 9.723,
+   "end": 12.875
   },
   {
    "type": "clubs",
+   "title": "МҰНДА ҮЙРЕНЕСІҢ",
+   "start": 12.825,
+   "end": 21.015,
    "count": 0,
-   "title": "МҰНДА СЕН",
-   "start": 7.272,
-   "end": 13.047,
    "clubs": [
     {
-     "label": "Қабілет",
-     "icon": "paint",
-     "at": 7.92
+     "label": "Би бағыттары",
+     "icon": "dance",
+     "at": 14.048
     },
     {
-     "label": "Шығармашылық",
+     "label": "Ырғақ",
      "icon": "music",
-     "at": 9.215
+     "at": 15.593
     },
     {
-     "label": "Жаңа достар",
-     "icon": "debate",
-     "at": 11.352
+     "label": "Сахна мәдениеті",
+     "icon": "theatre",
+     "at": 16.752
+    },
+    {
+     "label": "Әдемі қимыл",
+     "icon": "dance",
+     "at": 18.555
     }
    ]
   },
   {
-   "type": "address",
-   "label": "ТОЛЫҚ АҚПАРАТ",
-   "lines": [
-    "Үйірмелер кестесі",
-    "мен мекенжайы —",
-    "@dosugcenter_medeu"
-   ],
-   "start": 12.997,
-   "end": 17.496
+   "type": "clubs",
+   "title": "БИ — БҰЛ",
+   "start": 20.965,
+   "end": 30.166,
+   "count": 0,
+   "clubs": [
+    {
+     "label": "Еркін болу",
+     "icon": "star",
+     "at": 22.675
+    },
+    {
+     "label": "Белсенділік",
+     "icon": "dance",
+     "at": 24.131
+    },
+    {
+     "label": "Сенімділік",
+     "icon": "star",
+     "at": 26.79
+    }
+   ]
   },
   {
    "type": "end",
-   "line": "Болашаққа бірге қадам басайық!",
-   "start": 17.446,
-   "end": 21.72
+   "line": "Би әлеміне қадам бас!",
+   "start": 30.116,
+   "end": 35.95
   }
  ],
  "phrases": [
   {
    "start": 0.6,
-   "end": 3.27,
-   "text": "Медеу ауданындағы «Болашақ» демалыс орталығы"
+   "end": 3.247,
+   "text": "«Болашақ» демалыс орталығы – хореография"
   },
   {
-   "start": 3.62,
-   "end": 6.508,
-   "text": "Балалар мен жасөспірімдерге арналған заманауи"
+   "start": 3.597,
+   "end": 5.304,
+   "text": "Би билегенді ұнатасың ба"
   },
   {
-   "start": 6.508,
-   "end": 7.022,
-   "text": "кеңістік"
+   "start": 5.654,
+   "end": 7.836,
+   "text": "Өзіңді сахнада еркін сезініп, би"
   },
   {
-   "start": 7.372,
-   "end": 10.387,
-   "text": "Мұнда сен: қабілетіңді ашасың, шығармашылықпен"
+   "start": 7.836,
+   "end": 9.473,
+   "text": "өнерін меңгергің келе ме"
   },
   {
-   "start": 10.387,
-   "end": 12.747,
-   "text": "айналысасың және жаңа достар табасың"
+   "start": 9.823,
+   "end": 12.063,
+   "text": "Онда «Болашақ» демалыс орталығы дәл"
   },
   {
-   "start": 13.097,
-   "end": 15.529,
-   "text": "Үйірмелер кестесі мен толық ақпарат"
+   "start": 12.063,
+   "end": 12.575,
+   "text": "сен үшін"
   },
   {
-   "start": 15.529,
-   "end": 17.196,
-   "text": "— Instagram парақшамызда"
+   "start": 12.925,
+   "end": 15.038,
+   "text": "Мұнда жастар түрлі би бағыттарын"
   },
   {
-   "start": 17.546,
-   "end": 19.519,
-   "text": "Болашаққа бірге қадам басайық!"
+   "start": 15.038,
+   "end": 17.942,
+   "text": "меңгеріп, ырғақты сезінуді, сахна мәдениетін"
+  },
+  {
+   "start": 17.942,
+   "end": 20.715,
+   "text": "және әдемі қимыл-қозғалыс жасауды үйренеді"
+  },
+  {
+   "start": 21.065,
+   "end": 22.304,
+   "text": "Би – тек өнер емес,"
+  },
+  {
+   "start": 22.304,
+   "end": 25.107,
+   "text": "өзіңді еркін жеткізудің, дене белсенділігін"
+  },
+  {
+   "start": 25.107,
+   "end": 27.715,
+   "text": "арттырудың және өзіңе деген сенімділікті"
+  },
+  {
+   "start": 27.715,
+   "end": 29.866,
+   "text": "қалыптастырудың тамаша мүмкіндігі"
+  },
+  {
+   "start": 30.216,
+   "end": 32.392,
+   "text": "Бос уақытыңды тиімді өткізіп, би"
+  },
+  {
+   "start": 32.392,
+   "end": 33.548,
+   "text": "әлеміне қадам бас"
+  }
+ ],
+ "footage": [
+  {
+   "start": 0.0,
+   "end": 3.547,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 20.0
+  },
+  {
+   "start": 3.497,
+   "end": 5.33,
+   "src": "centers/albenis/reel.mp4",
+   "rate": 0.6,
+   "from": 14.53
+  },
+  {
+   "start": 5.33,
+   "end": 5.604,
+   "src": "centers/albenis/reel.mp4",
+   "rate": 0.6,
+   "from": 15.63
+  },
+  {
+   "start": 5.554,
+   "end": 7.837,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 10.0
+  },
+  {
+   "start": 7.837,
+   "end": 9.773,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 11.37
+  },
+  {
+   "start": 9.723,
+   "end": 11.173,
+   "src": "centers/albenis/reel.mp4",
+   "rate": 0.6,
+   "from": 15.63
+  },
+  {
+   "start": 11.173,
+   "end": 12.875,
+   "src": "centers/albenis/reel.mp4",
+   "rate": 0.6,
+   "from": 14.53
+  },
+  {
+   "start": 12.875,
+   "end": 14.975,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 11.37
+  },
+  {
+   "start": 14.975,
+   "end": 15.593,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 12.63
+  },
+  {
+   "start": 15.593,
+   "end": 16.752,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 27.17
+  },
+  {
+   "start": 16.752,
+   "end": 18.555,
+   "src": "centers/_src/r4.mp4",
+   "rate": 0.6,
+   "from": 7.83
+  },
+  {
+   "start": 18.555,
+   "end": 21.015,
+   "src": "centers/_src/r4.mp4",
+   "rate": 0.6,
+   "from": 16.77
+  },
+  {
+   "start": 21.015,
+   "end": 24.131,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 22.9
+  },
+  {
+   "start": 24.131,
+   "end": 25.581,
+   "src": "centers/_src/r4.mp4",
+   "rate": 0.6,
+   "from": 40.63
+  },
+  {
+   "start": 25.581,
+   "end": 26.79,
+   "src": "centers/_src/r4.mp4",
+   "rate": 0.6,
+   "from": 41.5
+  },
+  {
+   "start": 26.79,
+   "end": 28.523,
+   "src": "centers/_src/r4.mp4",
+   "rate": 0.6,
+   "from": 26.93
+  },
+  {
+   "start": 28.523,
+   "end": 30.023,
+   "src": "centers/_src/r4.mp4",
+   "rate": 0.6,
+   "from": 27.97
+  },
+  {
+   "start": 30.116,
+   "end": 34.833,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 27.17
+  },
+  {
+   "start": 34.833,
+   "end": 35.95,
+   "src": "centers/alatau/reel.mp4",
+   "rate": 0.6,
+   "from": 20.0
   }
  ],
  "voice": "centers/bolashak/voice_d.wav",
@@ -111,37 +311,67 @@
   },
   {
    "src": "whoosh.wav",
-   "at": 3.37,
+   "at": 3.347,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 7.122,
+   "at": 5.404,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 12.847,
+   "at": 9.573,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 17.296,
+   "at": 12.675,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 20.815,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 29.966,
    "volume": 0.35
   },
   {
    "src": "pop.wav",
-   "at": 7.92,
+   "at": 14.048,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 9.215,
+   "at": 15.593,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 11.352,
+   "at": 16.752,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 18.555,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 22.675,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 24.131,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 26.79,
    "volume": 0.4
   }
  ]

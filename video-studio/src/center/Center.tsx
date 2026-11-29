@@ -19,11 +19,11 @@ export type CenterSpec = {
   fps: number; duration: number; name: string; district: string; kind: 'creative' | 'sport'; handle: string;
   scenes: CenterScene[]; phrases: {start: number; end: number; text: string}[];
   voice: string; music: string; sfx: {src: string; at: number; volume: number}[];
-  footage?: {start: number; end: number; src: string; from: number}[];   // the centre's own reel shots behind some scenes
+  footage?: {start: number; end: number; src: string; from: number; rate?: number}[];   // the centre's own reel shots behind some scenes
 };
 
 /** One shot of the centre's own video, slowly zooming, darkened and tinted so the cards stay readable. */
-const Shot: React.FC<{src: string; from: number; dur: number; kind: 'creative' | 'sport'}> = ({src, from, dur, kind}) => {
+const Shot: React.FC<{src: string; from: number; dur: number; kind: 'creative' | 'sport'; rate?: number}> = ({src, from, dur, kind, rate = 1}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const z = interpolate(f, [0, dur * fps], [1.0, 1.08]);
@@ -31,7 +31,7 @@ const Shot: React.FC<{src: string; from: number; dur: number; kind: 'creative' |
   return (
     <AbsoluteFill style={{opacity: fade}}>
       <AbsoluteFill style={{transform: `scale(${z})`}}>
-        <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * fps)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * fps)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: kind === 'sport'
         ? 'linear-gradient(180deg, rgba(11,18,64,0.55) 0%, rgba(11,18,64,0.25) 45%, rgba(11,18,64,0.75) 100%)'
@@ -105,7 +105,7 @@ const Scene: React.FC<{s: CenterScene; spec: CenterSpec}> = ({s, spec}) => {
     border: '3px solid rgba(255,255,255,0.35)', backdropFilter: 'blur(8px)', boxShadow: '0 30px 80px rgba(0,0,0,0.25)'};
   const shadow = '0 8px 30px rgba(0,0,0,0.35)';
   if (s.type === 'name') {
-    const fs = Math.min(190, 1500 / Math.max(4, spec.name.length));
+    const fs = Math.min(190, 1180 / Math.max(4, spec.name.length));  // wide Kazakh letters must fit with the quotes
     return (
       <AbsoluteFill style={{opacity: out, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 30}}>
         <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 46, color: p.accent, letterSpacing: 6, opacity: sp(s.start + 0.1),
@@ -245,7 +245,7 @@ export const Center: React.FC<{spec: CenterSpec}> = ({spec}) => {
       <Bg kind={spec.kind} />
       {(spec.footage ?? []).map((x, i) => (
         <Sequence key={i} from={Math.round(x.start * fps)} durationInFrames={Math.max(1, Math.round((x.end - x.start) * fps))}>
-          <Shot src={x.src} from={x.from} dur={x.end - x.start} kind={spec.kind} />
+          <Shot src={x.src} from={x.from} dur={x.end - x.start} kind={spec.kind} rate={x.rate} />
         </Sequence>
       ))}
       {spec.scenes.map((s, i) => <Scene key={i} s={s} spec={spec} />)}
