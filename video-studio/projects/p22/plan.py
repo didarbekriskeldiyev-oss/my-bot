@@ -6,12 +6,12 @@ HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
 GAP_CUT, PAD_IN, PAD_OUT = 0.25, 0.06, 0.12
 INTRO = 0.0
-SKIP = {'IMG_3058': [(3.55, 4.22)]}   # «кетті» said by another person
+SKIP = {}   # v3: back to v1, only the stray words between the two clips are cut (via the windows below)
 CLIPS = [
-    ('IMG_3058', 'onscreen', 'voice_IMG_3058', 'Біздің мекенжайды қалай табуға болады? Бірге көрсетейін!', (0, 99)),
+    ('IMG_3058', 'onscreen', 'voice_IMG_3058', 'Біздің мекенжайды қалай табуға болады? Кеттік, бірге көрсетейін!', (0, 4.98)),
     ('IMG_3073', 'onscreen', 'voice_IMG_3073',
      'Құрметті оқырмандар, «Asyl Ine» медициналық орталығы Алматы қаласы, Әуезов ауданы, Саин 197А көшесінде орналасқан. '
-     'Осы көшенің бойымен жүретін болсаңыздар, «Мамыр» сауда орталығын көресіздер.', (0, 99)),
+     'Осы көшенің бойымен жүретін болсаңыздар, «Мамыр» сауда орталығын көресіздер.', (0.65, 99)),
     ('IMG_3076', 'onscreen', 'voice_IMG_3076',
      'Сауда орталығына кіргеннен кейін оң жаққа бұрылсаңыз, сіздерді лифт күтеді. Лифтпен 3-қабатқа көтеріліңіздер.', (0, 99)),
     ('IMG_3077', 'onscreen', 'voice_IMG_3077',
@@ -22,7 +22,7 @@ ALIAS = {'asyl': 'асыл', 'ine': 'әне', 'саин': 'сайына', '197а
          '3қабатқа': '3', '316кабинетте': '316', 'сауда': 'салдау'}
 EMPH = {'мекенжайды': 'box', 'кеттік': 'pop', 'asyl': 'box', 'ine': 'box', 'әуезов': 'accent', 'саин': 'box', '197а': 'box',
         'мамыр': 'box', 'оң': 'accent', 'лифт': 'box', '3қабатқа': 'box', 'дәліз': 'accent', 'тіке': 'accent', '316кабинетте': 'box'}
-PUNCH = {'бірге', 'осы', 'лифтпен', 'дәліз'}
+PUNCH = {'кеттік', 'осы', 'лифтпен', 'дәліз'}
 INSERTS = {'IMG_3073': [('медициналық', 'p22/IMG_3079', 0.0, 0), ('алматы', 'speaker', 0)],
            'IMG_3077': [('316кабинетте', 'p22/IMG_3078', 0.0, 0), ('медициналық', 'p22/IMG_3080', 0.0, 0)]}
 VO = {}
@@ -131,7 +131,7 @@ def end_of(i): return round(allw[i][-1]['oe'], 3)
 
 A, B, C, D = 0, 1, 2, 3
 spec['titles'] = [
-    dict(start=0.0, end=at(A, 'бірге') - 0.05, bold='МЕКЕНЖАЙ', italic='қалай табамыз?', y=0.14),
+    dict(start=0.0, end=at(A, 'кеттік') - 0.05, bold='МЕКЕНЖАЙ', italic='қалай табамыз?', y=0.14),
     dict(start=at(B, 'алматы'), end=at(B, 'осы') - 0.05, bold='САИН КӨШЕСІ,', italic='197А', num='01', y=0.12),
     dict(start=at(B, 'осы'), end=end_of(B), bold='«МАМЫР»', italic='сауда орталығы', num='02', y=0.12),
     dict(start=at(C, 'сауда'), end=at(C, 'лифтпен') - 0.05, bold='ОҢ ЖАҚТА', italic='лифт', num='03', y=0.12),
@@ -139,7 +139,7 @@ spec['titles'] = [
     dict(start=at(D, 'үшінші'), end=at(D, '316кабинетте') - 0.05, bold='ДӘЛІЗ', italic='бойымен тіке', num='05', y=0.12),
     dict(start=at(D, 'медициналық'), end=end_of(D), bold='Asyl Ine', italic='сізді күтеді', y=0.14),
 ]
-spec['slams'] = [dict(start=at(A, 'бірге'), end=end_of(A) + 0.1, text='КӨРСЕТЕЙІН!'),
+spec['slams'] = [dict(start=at(A, 'кеттік'), end=end_of(A) + 0.1, text='КЕТТІК!'),
                  dict(start=at(D, '316кабинетте'), end=at(D, 'медициналық') - 0.05, text='316', sub='кабинет')]
 starts = [t['start'] for t in spec['titles'][1:]]
 hits = [x['start'] for x in spec['slams']]
