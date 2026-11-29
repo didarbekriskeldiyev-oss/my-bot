@@ -1,0 +1,1001 @@
+{
+ "fps": 30,
+ "segs": [
+  {
+   "at": 0.0,
+   "dur": 2.26,
+   "voice": {
+    "src": "p24/voice_IMG_2998.wav",
+    "from": 1.3
+   },
+   "video": {
+    "src": "p24/IMG_2998.mp4",
+    "from": 1.3,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 2.26,
+   "dur": 3.06,
+   "voice": {
+    "src": "p24/voice_IMG_2998.wav",
+    "from": 3.56
+   },
+   "video": {
+    "src": "p24/IMG_2998.mp4",
+    "from": 3.56,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 5.32,
+   "dur": 2.96,
+   "voice": {
+    "src": "p24/voice_IMG_2998.wav",
+    "from": 6.8
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 8.28,
+   "dur": 3.86,
+   "voice": {
+    "src": "p24/voice_IMG_3001.wav",
+    "from": 0
+   },
+   "video": {
+    "src": "p24/IMG_3001.mp4",
+    "from": 0,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 12.14,
+   "dur": 2.82,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 0
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 14.96,
+   "dur": 1.94,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 3.04
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 2.82,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   }
+  },
+  {
+   "at": 16.9,
+   "dur": 1.72,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 5.3
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 4.76,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   }
+  },
+  {
+   "at": 18.62,
+   "dur": 2.38,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 7.5
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 6.48,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   }
+  },
+  {
+   "at": 21.0,
+   "dur": 3.88,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 10.16
+   },
+   "video": {
+    "src": "lib/IMG_1875.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 24.88,
+   "dur": 2.17,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 20.39
+   },
+   "video": {
+    "src": "lib/IMG_1878.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 27.05,
+   "dur": 2.38,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 22.56
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 29.43,
+   "dur": 3.42,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 24.94
+   },
+   "video": {
+    "src": "lib/IMG_1884.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 32.85,
+   "dur": 2.92,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 28.36
+   },
+   "video": {
+    "src": "p09/IMG_2556.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 35.77,
+   "dur": 4.5,
+   "voice": {
+    "src": "p24/voice_IMG_3003.wav",
+    "from": 31.78
+   },
+   "video": {
+    "src": "p19/IMG_2902.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  }
+ ],
+ "phrases": [
+  {
+   "start": 0.06,
+   "end": 1.32,
+   "words": [
+    {
+     "text": "Бетіңіздің",
+     "start": 0.06,
+     "end": 0.86
+    },
+    {
+     "text": "бір",
+     "start": 0.86,
+     "end": 1.04
+    },
+    {
+     "text": "жағы",
+     "start": 1.04,
+     "end": 1.32
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 1.32,
+   "end": 2.3,
+   "words": [
+    {
+     "text": "қозғалыссыз",
+     "start": 1.32,
+     "end": 1.98,
+     "style": "box"
+    },
+    {
+     "text": "қалып",
+     "start": 1.98,
+     "end": 2.3
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 2.3,
+   "end": 4.24,
+   "words": [
+    {
+     "text": "күлімсірегенде",
+     "start": 2.3,
+     "end": 3.22,
+     "style": "accent"
+    },
+    {
+     "text": "немесе",
+     "start": 3.28,
+     "end": 3.68
+    },
+    {
+     "text": "сөйлегенде",
+     "start": 3.68,
+     "end": 4.24
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 4.24,
+   "end": 5.38,
+   "words": [
+    {
+     "text": "өзгеріс",
+     "start": 4.24,
+     "end": 4.644
+    },
+    {
+     "text": "байқала",
+     "start": 4.644,
+     "end": 5.048
+    },
+    {
+     "text": "ма?",
+     "start": 5.048,
+     "end": 5.2
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 5.38,
+   "end": 6.76,
+   "words": [
+    {
+     "text": "Бұл",
+     "start": 5.38,
+     "end": 5.88
+    },
+    {
+     "text": "бет",
+     "start": 5.88,
+     "end": 6.12
+    },
+    {
+     "text": "жүйкесінің",
+     "start": 6.12,
+     "end": 6.76,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 6.76,
+   "end": 8.28,
+   "words": [
+    {
+     "text": "зақымдануы",
+     "start": 6.76,
+     "end": 7.28
+    },
+    {
+     "text": "болуы",
+     "start": 7.28,
+     "end": 7.78
+    },
+    {
+     "text": "мүмкін",
+     "start": 7.78,
+     "end": 8.16
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 8.28,
+   "end": 10.62,
+   "words": [
+    {
+     "text": "Бет",
+     "start": 8.28,
+     "end": 9.38
+    },
+    {
+     "text": "жүйкесі",
+     "start": 9.38,
+     "end": 9.831
+    },
+    {
+     "text": "зақымданғанда",
+     "start": 9.831,
+     "end": 10.62
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 10.62,
+   "end": 12.14,
+   "words": [
+    {
+     "text": "қандай",
+     "start": 10.62,
+     "end": 11.04
+    },
+    {
+     "text": "белгілер",
+     "start": 11.04,
+     "end": 11.44,
+     "style": "accent"
+    },
+    {
+     "text": "байқалады?",
+     "start": 11.44,
+     "end": 12.02
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 12.14,
+   "end": 15.02,
+   "words": [
+    {
+     "text": "Беттің",
+     "start": 12.14,
+     "end": 13.5
+    },
+    {
+     "text": "бір",
+     "start": 13.5,
+     "end": 13.7
+    },
+    {
+     "text": "жағының",
+     "start": 13.7,
+     "end": 14.14
+    },
+    {
+     "text": "әлсіздігі",
+     "start": 14.14,
+     "end": 14.84,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 15.02,
+   "end": 16.96,
+   "words": [
+    {
+     "text": "күлімсіреудің",
+     "start": 15.02,
+     "end": 16.12,
+     "style": "accent"
+    },
+    {
+     "text": "қиындауы",
+     "start": 16.12,
+     "end": 16.78
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 16.96,
+   "end": 18.68,
+   "words": [
+    {
+     "text": "көзді",
+     "start": 16.96,
+     "end": 17.48,
+     "style": "box"
+    },
+    {
+     "text": "толық",
+     "start": 17.48,
+     "end": 17.88
+    },
+    {
+     "text": "жұма",
+     "start": 17.88,
+     "end": 18.18
+    },
+    {
+     "text": "алмау",
+     "start": 18.18,
+     "end": 18.5
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 18.68,
+   "end": 20.36,
+   "words": [
+    {
+     "text": "бет",
+     "start": 18.68,
+     "end": 18.798
+    },
+    {
+     "text": "бұлшықеттерінің",
+     "start": 18.798,
+     "end": 19.74
+    },
+    {
+     "text": "қозғалысының",
+     "start": 19.74,
+     "end": 20.36
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 20.36,
+   "end": 21.06,
+   "words": [
+    {
+     "text": "бұзылуы",
+     "start": 20.36,
+     "end": 20.88,
+     "style": "accent"
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 21.06,
+   "end": 22.68,
+   "words": [
+    {
+     "text": "Мұндай",
+     "start": 21.06,
+     "end": 21.68
+    },
+    {
+     "text": "белгілер",
+     "start": 21.68,
+     "end": 22.08,
+     "style": "accent"
+    },
+    {
+     "text": "байқалса",
+     "start": 22.08,
+     "end": 22.56
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 22.68,
+   "end": 23.62,
+   "words": [
+    {
+     "text": "уақыт",
+     "start": 22.68,
+     "end": 22.98
+    },
+    {
+     "text": "созбай",
+     "start": 22.98,
+     "end": 23.14
+    },
+    {
+     "text": "дәрігерге",
+     "start": 23.14,
+     "end": 23.62,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 23.62,
+   "end": 24.94,
+   "words": [
+    {
+     "text": "қаралу",
+     "start": 23.62,
+     "end": 24.152
+    },
+    {
+     "text": "маңызды",
+     "start": 24.152,
+     "end": 24.76
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 24.94,
+   "end": 26.01,
+   "words": [
+    {
+     "text": "Кенеттен",
+     "start": 24.94,
+     "end": 25.37
+    },
+    {
+     "text": "пайда",
+     "start": 25.37,
+     "end": 25.65
+    },
+    {
+     "text": "болған",
+     "start": 25.65,
+     "end": 26.01
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 26.01,
+   "end": 27.45,
+   "words": [
+    {
+     "text": "бет",
+     "start": 26.01,
+     "end": 26.33
+    },
+    {
+     "text": "асимметриясы",
+     "start": 26.33,
+     "end": 27.09,
+     "style": "box"
+    },
+    {
+     "text": "шұғыл",
+     "start": 27.09,
+     "end": 27.45,
+     "style": "pop"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 27.45,
+   "end": 29.07,
+   "words": [
+    {
+     "text": "медициналық",
+     "start": 27.45,
+     "end": 28.09
+    },
+    {
+     "text": "тексеруді",
+     "start": 28.09,
+     "end": 28.67
+    },
+    {
+     "text": "қажет",
+     "start": 28.67,
+     "end": 29.07
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 29.07,
+   "end": 29.47,
+   "words": [
+    {
+     "text": "етеді",
+     "start": 29.07,
+     "end": 29.47
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 29.47,
+   "end": 30.93,
+   "words": [
+    {
+     "text": "Asyl",
+     "start": 29.47,
+     "end": 30.71,
+     "style": "box"
+    },
+    {
+     "text": "Ine",
+     "start": 30.71,
+     "end": 30.93,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 30.93,
+   "end": 32.15,
+   "words": [
+    {
+     "text": "медициналық",
+     "start": 30.93,
+     "end": 31.55
+    },
+    {
+     "text": "орталығында",
+     "start": 31.55,
+     "end": 32.15
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 32.15,
+   "end": 33.45,
+   "words": [
+    {
+     "text": "бет",
+     "start": 32.15,
+     "end": 32.47
+    },
+    {
+     "text": "жүйкесі",
+     "start": 32.47,
+     "end": 32.89
+    },
+    {
+     "text": "мәселелері",
+     "start": 32.89,
+     "end": 33.45
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 33.45,
+   "end": 34.91,
+   "words": [
+    {
+     "text": "бойынша",
+     "start": 33.45,
+     "end": 33.87
+    },
+    {
+     "text": "маманнан",
+     "start": 33.87,
+     "end": 34.49,
+     "style": "accent"
+    },
+    {
+     "text": "кеңес",
+     "start": 34.49,
+     "end": 34.91
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 34.91,
+   "end": 35.83,
+   "words": [
+    {
+     "text": "алуға",
+     "start": 34.91,
+     "end": 35.23
+    },
+    {
+     "text": "болады",
+     "start": 35.23,
+     "end": 35.65
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 35.83,
+   "end": 37.65,
+   "words": [
+    {
+     "text": "Емдеу",
+     "start": 35.83,
+     "end": 36.35
+    },
+    {
+     "text": "әдісі",
+     "start": 36.35,
+     "end": 36.81
+    },
+    {
+     "text": "диагностикаға",
+     "start": 36.81,
+     "end": 37.65,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 37.65,
+   "end": 39.23,
+   "words": [
+    {
+     "text": "және",
+     "start": 37.65,
+     "end": 37.95
+    },
+    {
+     "text": "дәрігердің",
+     "start": 37.95,
+     "end": 38.65
+    },
+    {
+     "text": "тексеруіне",
+     "start": 38.65,
+     "end": 39.23
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 39.23,
+   "end": 40.65,
+   "words": [
+    {
+     "text": "қарай",
+     "start": 39.23,
+     "end": 39.55
+    },
+    {
+     "text": "таңдалады",
+     "start": 39.55,
+     "end": 40.15
+    }
+   ],
+   "dot": true
+  }
+ ],
+ "titles": [
+  {
+   "start": 0.0,
+   "end": 5.33,
+   "bold": "БЕТІҢІЗ",
+   "italic": "қозғалмай ма?",
+   "y": 0.14
+  },
+  {
+   "start": 8.28,
+   "end": 12.02,
+   "bold": "ҚАНДАЙ",
+   "italic": "белгілер?",
+   "y": 0.14
+  },
+  {
+   "start": 21.06,
+   "end": 24.89,
+   "bold": "УАҚЫТ",
+   "italic": "созбаңыз",
+   "y": 0.14
+  },
+  {
+   "start": 29.47,
+   "end": 35.78,
+   "bold": "МАМАН",
+   "italic": "кеңесі",
+   "y": 0.14
+  },
+  {
+   "start": 35.83,
+   "end": 40.15,
+   "bold": "ЖЕКЕ",
+   "italic": "ем",
+   "y": 0.14
+  }
+ ],
+ "sfx": [
+  {
+   "src": "whoosh.wav",
+   "at": 8.08,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 20.86,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 29.27,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 35.63,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 5.13,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 11.89,
+   "volume": 0.35
+  },
+  {
+   "src": "pop.wav",
+   "at": 14.14,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 15.02,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 16.96,
+   "volume": 0.4
+  },
+  {
+   "src": "pop.wav",
+   "at": 18.798,
+   "volume": 0.4
+  },
+  {
+   "src": "impact.wav",
+   "at": 27.09,
+   "volume": 0.45
+  }
+ ],
+ "lists": [],
+ "icons": [],
+ "stats": [],
+ "faces": [
+  {
+   "start": 5.33,
+   "end": 8.26,
+   "bold": "БЕТ",
+   "italic": "жүйкесі",
+   "nerveAt": 6.12
+  },
+  {
+   "start": 12.09,
+   "end": 21.009999999999998,
+   "bold": "БЕЛГІЛЕРІ",
+   "italic": "",
+   "nerveAt": 12.14,
+   "droopAt": 14.14,
+   "smileAt": 15.02,
+   "eyeAt": 16.96,
+   "labels": [
+    {
+     "text": "Бір жағы әлсіз",
+     "at": 14.14
+    },
+    {
+     "text": "Күлімсіреу қиын",
+     "at": 15.02
+    },
+    {
+     "text": "Көз жұмылмайды",
+     "at": 16.96
+    },
+    {
+     "text": "Қозғалыс бұзылады",
+     "at": 18.798
+    }
+   ]
+  }
+ ],
+ "slams": [
+  {
+   "start": 27.09,
+   "end": 29.419999999999998,
+   "text": "ШҰҒЫЛ ТЕКСЕРУ",
+   "sub": "кенеттен пайда болса"
+  }
+ ],
+ "endCard": {
+  "at": 40.57,
+  "brand": "Asyl Ine",
+  "tagline": "ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ",
+  "line": "Бет жүйкесі — маман кеңесі",
+  "wish": "Деніңіз сау болсын!",
+  "logo": true
+ },
+ "duration": 43.57,
+ "music": {
+  "src": "p24/music.wav",
+  "volume": 0.3,
+  "duckTo": 0.33,
+  "duck": [
+   [
+    -0.02,
+    40.27
+   ]
+  ]
+ }
+}

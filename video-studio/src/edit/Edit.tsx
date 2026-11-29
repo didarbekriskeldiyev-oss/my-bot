@@ -14,6 +14,7 @@ import {BodyMap, BodyMapSpec} from '../style/BodyMap';
 import {CrossSection, XSectionSpec} from '../style/CrossSection';
 import {SpineDisc, SpineSpec} from '../style/SpineDisc';
 import {StageAnim, StageSpec} from '../style/StageAnim';
+import {FaceNerve, FaceSpec} from '../style/FaceNerve';
 
 ensureFonts();
 
@@ -41,6 +42,7 @@ export type EditSpec = {
   xsections?: XSectionSpec[];
   spines?: SpineSpec[];
   stages?: StageSpec[];
+  faces?: FaceSpec[];
   stats?: {start: number; end: number; from: number; to: number; caption: string}[];
   music: {src: string; volume: number; duckTo?: number; duck?: [number, number][]};
   sfx?: {src: string; at: number; volume: number}[];
@@ -94,6 +96,7 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
         {(spec.xsections ?? []).map((x, i) => <CrossSection key={i} {...x} />)}
         {(spec.spines ?? []).map((x, i) => <SpineDisc key={i} {...x} />)}
         {(spec.stages ?? []).map((x, i) => <StageAnim key={i} {...x} />)}
+        {(spec.faces ?? []).map((x, i) => <FaceNerve key={i} {...x} />)}
         {(spec.kaspi ?? []).map((x, i) => <KaspiBanner key={i} {...x} />)}
         <Subtitles phrases={spec.phrases} />
       </Sequence>
