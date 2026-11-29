@@ -135,7 +135,7 @@
   },
   {
    "at": 26.46,
-   "dur": 7.0,
+   "dur": 6.3,
    "voice": {
     "src": "p20/voice_IMG_2961.wav",
     "from": 10.66
@@ -151,6 +151,24 @@
    }
   },
   {
+   "at": 32.76,
+   "dur": 0.7,
+   "voice": {
+    "src": "p20/voice_IMG_2961.wav",
+    "from": 16.96
+   },
+   "video": {
+    "src": "p09/IMG_2284.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
    "at": 33.46,
    "dur": 1.2,
    "voice": {
@@ -158,8 +176,8 @@
     "from": 17.9
    },
    "video": {
-    "src": "bg:green",
-    "from": 14.42,
+    "src": "p09/IMG_2284.mp4",
+    "from": 0.7,
     "zoom": [
      1.0,
      1.06
@@ -175,14 +193,15 @@
     "from": 19.28
    },
    "video": {
-    "src": "bg:green",
-    "from": 15.62,
+    "src": "lib/IMG_1878.mp4",
+    "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
     "blur": 0
-   }
+   },
+   "flash": true
   },
   {
    "at": 38.26,
@@ -192,14 +211,15 @@
     "from": 23.24
    },
    "video": {
-    "src": "bg:green",
-    "from": 19.22,
+    "src": "lib/IMG_1875.mp4",
+    "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
     "blur": 0
-   }
+   },
+   "flash": true
   },
   {
    "at": 41.06,
@@ -210,13 +230,14 @@
    },
    "video": {
     "src": "bg:green",
-    "from": 22.02,
+    "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
     "blur": 0
-   }
+   },
+   "flash": true
   },
   {
    "at": 43.46,
@@ -227,7 +248,7 @@
    },
    "video": {
     "src": "bg:green",
-    "from": 24.42,
+    "from": 2.4,
     "zoom": [
      1.0,
      1.06
@@ -244,7 +265,7 @@
    },
    "video": {
     "src": "bg:green",
-    "from": 26.64,
+    "from": 4.62,
     "zoom": [
      1.0,
      1.06
@@ -254,13 +275,121 @@
   },
   {
    "at": 50.92,
-   "dur": 18.88,
+   "dur": 3.14,
    "voice": {
     "src": "p20/voice_IMG_2962.wav",
     "from": 0
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib/IMG_1884.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 54.06,
+   "dur": 2.32,
+   "voice": {
+    "src": "p20/voice_IMG_2962.wav",
+    "from": 3.14
+   },
+   "video": {
+    "src": "lib/IMG_1886.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 56.38,
+   "dur": 3.16,
+   "voice": {
+    "src": "p20/voice_IMG_2962.wav",
+    "from": 5.46
+   },
+   "video": {
+    "src": "p09/IMG_2556.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 59.54,
+   "dur": 1.34,
+   "voice": {
+    "src": "p20/voice_IMG_2962.wav",
+    "from": 8.62
+   },
+   "video": {
+    "src": "lib/IMG_1865.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 60.88,
+   "dur": 1.5,
+   "voice": {
+    "src": "p20/voice_IMG_2962.wav",
+    "from": 9.96
+   },
+   "video": {
+    "src": "p09/NEW3.mp4",
+    "from": 5.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 62.38,
+   "dur": 4.14,
+   "voice": {
+    "src": "p20/voice_IMG_2962.wav",
+    "from": 11.46
+   },
+   "video": {
+    "src": "p09/IMG_2294.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 66.52,
+   "dur": 3.28,
+   "voice": {
+    "src": "p20/voice_IMG_2962.wav",
+    "from": 15.6
+   },
+   "video": {
+    "src": "lib/IMG_1881.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
@@ -1580,14 +1709,21 @@
    "end": 41.07,
    "bold": "ЖЕКЕ",
    "italic": "бағалау қажет",
-   "y": 0.3
+   "y": 0.14
+  },
+  {
+   "start": 50.92,
+   "end": 58.43,
+   "bold": "КЕШЕНДІ",
+   "italic": "ем",
+   "y": 0.14
   },
   {
    "start": 66.46000000000001,
    "end": 69.68,
    "bold": "ЖЕКЕ",
    "italic": "бағдарлама",
-   "y": 0.3
+   "y": 0.14
   },
   {
    "start": 75.324,
@@ -1626,6 +1762,11 @@
   {
    "src": "whoosh.wav",
    "at": 38.12,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 50.72,
    "volume": 0.35
   },
   {
@@ -1735,11 +1876,6 @@
   },
   {
    "src": "impact.wav",
-   "at": 50.87,
-   "volume": 0.45
-  },
-  {
-   "src": "impact.wav",
    "at": 30.22,
    "volume": 0.45
   }
@@ -1843,16 +1979,7 @@
    "sub": "емделмеңіз!"
   }
  ],
- "adv": [
-  {
-   "start": 50.870000000000005,
-   "end": 58.43,
-   "num": "Asyl Ine",
-   "title": "КЕШЕНДІ",
-   "italic": "ем",
-   "line": "Омыртқа және буын ауруларына бағытталған"
-  }
- ],
+ "adv": [],
  "spines": [
   {
    "start": 29.237,

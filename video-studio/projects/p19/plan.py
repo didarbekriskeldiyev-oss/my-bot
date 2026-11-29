@@ -40,9 +40,10 @@ PUNCH = {'соның', 'бізде', 'иығыңыздың', 'жазылу'}
 INSERTS = {'IMG_2951': [('бізде', 'p19/IMG_2900', 0.0, 0), ('дәрігердің', 'speaker', 0)],
            'IMG_2958': [('иығыңыздың', 'p19/IMG_2902', 5.0, 0), ('жазылу', 'speaker', 0)]}
 VO_C1 = [('ине', 'p19/IMG_2902', 0.0, 0), ('ауырсыну', 'p19/IMG_2901', 0.0, 0), ('туйна', 'p19/IMG_2552', 0.0, 0),
-      ('айналасына', 'bg:green', 0.0, 0), ('физиотерапия', 'p19/IMG_2900', 0.0, 0), ('тері', 'p19/IMG_2901', 0.4, 0),
-      ('азайтуға', 'bg:green', 0.0, 0)]
-VO = {'C0': [('иығыңыз', 'bg:green', 0.0, 0)], 'C1': VO_C1, 'C2': [('бамбук', 'bg:green', 0.0, 0)]}
+      ('айналасына', 'p09/IMG_2550', 0.0, 0), ('массаж', 'p09/IMG_2553', 0.0, 0), ('физиотерапия', 'p19/IMG_2900', 0.0, 0), ('тері', 'p19/IMG_2901', 0.4, 0),
+      ('азайтуға', 'p09/IMG_2293', 0.0, 0)]
+VO = {'C0': [('иығыңыз', 'bg:green', 0.0, 0), ('мұның', 'lib/IMG_1878', 0.0, 0), ('яғни', 'bg:green', 0.0, 0)], 'C1': VO_C1,
+      'C2': [('бамбук', 'p09/NEW1_slow', 0.0, 0), ('сол', 'bg:green', 0.0, 0), ('қытай', 'p09/IMG_2551', 0.3, 0), ('оны', 'lib/IMG_1866', 0.0, 0)]}
 
 norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 _len = {}
@@ -151,8 +152,6 @@ spec['bodymaps'] = [dict(start=0.0, end=at(I, 'шаш') - 0.05, bold='ИЫҚ', i
     dict(zone='shoulders', at=at(I, 'иығыңыз'), label='Қол көтерілмей ме?')]),
     dict(start=at(I, 'түнде') - 0.05, end=at(I, 'мұның') - 0.05, bold='ТҮНДЕ', italic='ауыра ма?', zones=[
     dict(zone='shoulders', at=at(I, 'иығыңыздың'), label='Ұйқы бұзыла ма?')])]
-spec['bodymaps'] += [dict(start=at(V1, 'айналасына') - 0.05, end=at(V1, 'массаж', exact=True) - 0.05, bold='ТУЙНА', italic='массажы', zones=[
-    dict(zone='shoulders', at=at(V1, 'айналасына'), label='Иық'), dict(zone='relief', at=at(V1, 'жұмсақ'), label='Жұмсақ әсер')])]
 spec['slams'] = [dict(start=at(I, 'қатып'), end=end_of(I) + 0.2, text='ҚАТЫП ҚАЛҒАН ИЫҚ', sub='иық буынының қабынуы')]
 spec['titles'] = [
     dict(start=at(I, 'мұның') - 0.05, end=at(I, 'қатып') - 0.05, bold='СЕБЕБІ', italic='не?', y=0.3),
@@ -161,13 +160,14 @@ spec['titles'] = [
     dict(start=at(V1, 'ине', exact=True), end=at(V1, 'туйна'), bold='ИНЕ', italic='терапиясы', num='01', y=0.12),
     dict(start=at(V1, 'туйна'), end=at(V1, 'айналасына') - 0.05, bold='ТУЙНА', italic='массажы', num='02', y=0.12),
     dict(start=at(V1, 'физиотерапия'), end=at(V1, 'азайтуға') - 0.05, bold='ФИЗИО', italic='терапия', num='03', y=0.12),
+    dict(start=at(V2, 'бамбук'), end=at(V2, 'сол', exact=True) - 0.05, bold='БАМБУК', italic='банка', num='04', y=0.12),
     dict(start=at(V2, 'нүктеден'), end=end_of(V2), bold='ҚАН АЛУ', italic='нүктеден', num='05', y=0.12),
     dict(start=at(B, 'ауырсынуға'), end=at(B, 'иығыңыздың'), bold='ТӨЗІП', italic='жүрмеңіз!', y=0.14),
     dict(start=at(B, 'жазылу'), end=end_of(B), bold='+7 775 680 30 00', italic='', y=0.14),
 ]
-spec['xsections'] = [dict(start=at(V2, 'бамбук'), end=at(V2, 'нүктеден') - 0.05, placeAt=at(V2, 'бамбук') + 0.3,
-                          suctionAt=at(V2, 'вакуум'), relaxAt=at(V2, 'бұлшықеттің'), bold='БАМБУК', italic='банка')]
-spec['stages'] = [dict(start=at(V2, 'нүктеден') - 0.05, end=end_of(V2) + 0.05, kind='points', bold='', italic='')]
+spec['xsections'] = [dict(start=at(V2, 'сол', exact=True), end=at(V2, 'нүктеден') - 0.05, placeAt=at(V2, 'сол', exact=True) + 0.3,
+                          suctionAt=at(V2, 'сол', exact=True) + 0.8, relaxAt=at(V2, 'бұлшықеттің'), bold='БАМБУК', italic='банка')]
+spec['stages'] = [dict(start=at(V2, 'нүктеден') - 0.05, end=at(V2, 'қытай') - 0.05, kind='points', bold='', italic='')]
 spec['lists'] = [dict(start=at(I, 'шаш') - 0.05, end=at(I, 'түнде') - 0.05, bold='ҚИЫНДАЙ', italic='ма?', icon='warn', items=[
     dict(text='Шаш тарау', at=at(I, 'шаш')), dict(text='Киіну', at=at(I, 'киіну')), dict(text='Жоғарыдағы затты алу', at=at(I, 'жоғарыдағы'))]),
     dict(start=at(V1, 'массаж', exact=True) - 0.05, end=at(V1, 'физиотерапия') - 0.05, bold='МАССАЖ', italic='пайдасы', icon='num', items=[

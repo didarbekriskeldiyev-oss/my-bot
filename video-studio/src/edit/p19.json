@@ -3,10 +3,46 @@
  "segs": [
   {
    "at": 0.0,
-   "dur": 15.96,
+   "dur": 10.02,
    "voice": {
     "src": "p19/voice_C0.wav",
     "from": 0.92
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 10.02,
+   "dur": 3.26,
+   "voice": {
+    "src": "p19/voice_C0.wav",
+    "from": 10.94
+   },
+   "video": {
+    "src": "lib/IMG_1878.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 13.28,
+   "dur": 2.68,
+   "voice": {
+    "src": "p19/voice_C0.wav",
+    "from": 14.2
    },
    "video": {
     "src": "bg:green",
@@ -215,7 +251,7 @@
     "from": 23.52
    },
    "video": {
-    "src": "bg:green",
+    "src": "p09/IMG_2550.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
@@ -233,8 +269,8 @@
     "from": 26.1
    },
    "video": {
-    "src": "bg:green",
-    "from": 2.07,
+    "src": "p09/IMG_2550.mp4",
+    "from": 0.357,
     "zoom": [
      1.0,
      1.06
@@ -286,7 +322,7 @@
     "from": 37.4
    },
    "video": {
-    "src": "bg:green",
+    "src": "p09/IMG_2293.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
@@ -304,7 +340,7 @@
     "from": 0
    },
    "video": {
-    "src": "bg:green",
+    "src": "p09/NEW1_slow.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
@@ -323,13 +359,14 @@
    },
    "video": {
     "src": "bg:green",
-    "from": 4.76,
+    "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
     "blur": 0
-   }
+   },
+   "flash": true
   },
   {
    "at": 65.71,
@@ -340,7 +377,7 @@
    },
    "video": {
     "src": "bg:green",
-    "from": 9.32,
+    "from": 4.56,
     "zoom": [
      1.0,
      1.06
@@ -350,20 +387,38 @@
   },
   {
    "at": 67.22,
-   "dur": 7.7,
+   "dur": 2.72,
    "voice": {
     "src": "p19/voice_C2.wav",
     "from": 23.5
    },
    "video": {
     "src": "bg:green",
-    "from": 10.83,
+    "from": 6.07,
     "zoom": [
      1.0,
      1.06
     ],
     "blur": 0
    }
+  },
+  {
+   "at": 69.94,
+   "dur": 4.98,
+   "voice": {
+    "src": "p19/voice_C2.wav",
+    "from": 26.22
+   },
+   "video": {
+    "src": "p09/IMG_2551.mp4",
+    "from": 0.3,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
   },
   {
    "at": 74.92,
@@ -373,14 +428,15 @@
     "from": 31.5
    },
    "video": {
-    "src": "bg:green",
-    "from": 18.53,
+    "src": "lib/IMG_1866.mp4",
+    "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
     "blur": 0
-   }
+   },
+   "flash": true
   },
   {
    "at": 77.06,
@@ -390,8 +446,8 @@
     "from": 39.06
    },
    "video": {
-    "src": "bg:green",
-    "from": 20.67,
+    "src": "lib/IMG_1866.mp4",
+    "from": 2.14,
     "zoom": [
      1.0,
      1.06
@@ -1840,6 +1896,14 @@
    "y": 0.12
   },
   {
+   "start": 56.39,
+   "end": 61.160000000000004,
+   "bold": "БАМБУК",
+   "italic": "банка",
+   "num": "04",
+   "y": 0.12
+  },
+  {
    "start": 65.77,
    "end": 80.38,
    "bold": "ҚАН АЛУ",
@@ -1895,6 +1959,11 @@
   },
   {
    "src": "whoosh.wav",
+   "at": 56.19,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
    "at": 65.57,
    "volume": 0.35
   },
@@ -1910,7 +1979,7 @@
   },
   {
    "src": "whoosh.wav",
-   "at": 56.19,
+   "at": 61.01,
    "volume": 0.35
   },
   {
@@ -2040,24 +2109,6 @@
      "label": "Ұйқы бұзыла ма?"
     }
    ]
-  },
-  {
-   "start": 42.150000000000006,
-   "end": 43.81,
-   "bold": "ТУЙНА",
-   "italic": "массажы",
-   "zones": [
-    {
-     "zone": "shoulders",
-     "at": 42.2,
-     "label": "Иық"
-    },
-    {
-     "zone": "relief",
-     "at": 42.8,
-     "label": "Жұмсақ әсер"
-    }
-   ]
   }
  ],
  "slams": [
@@ -2070,10 +2121,10 @@
  ],
  "xsections": [
   {
-   "start": 56.39,
+   "start": 61.21,
    "end": 65.72,
-   "placeAt": 56.69,
-   "suctionAt": 59.73,
+   "placeAt": 61.51,
+   "suctionAt": 62.01,
    "relaxAt": 63.667,
    "bold": "БАМБУК",
    "italic": "банка"
@@ -2082,7 +2133,7 @@
  "stages": [
   {
    "start": 65.72,
-   "end": 80.42999999999999,
+   "end": 69.93,
    "kind": "points",
    "bold": "",
    "italic": ""

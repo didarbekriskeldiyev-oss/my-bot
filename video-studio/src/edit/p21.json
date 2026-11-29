@@ -36,13 +36,121 @@
   },
   {
    "at": 3.58,
-   "dur": 35.96,
+   "dur": 21.1,
    "voice": {
     "src": "p21/voice_IMG_2969.wav",
     "from": 1.94
    },
    "video": {
     "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 24.68,
+   "dur": 2.68,
+   "voice": {
+    "src": "p21/voice_IMG_2969.wav",
+    "from": 23.04
+   },
+   "video": {
+    "src": "lib/IMG_1889.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 27.36,
+   "dur": 2.4,
+   "voice": {
+    "src": "p21/voice_IMG_2969.wav",
+    "from": 25.72
+   },
+   "video": {
+    "src": "p09/IMG_2295.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 29.76,
+   "dur": 2.56,
+   "voice": {
+    "src": "p21/voice_IMG_2969.wav",
+    "from": 28.12
+   },
+   "video": {
+    "src": "p09/NEW2.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 32.32,
+   "dur": 3.16,
+   "voice": {
+    "src": "p21/voice_IMG_2969.wav",
+    "from": 30.68
+   },
+   "video": {
+    "src": "p09/IMG_2554.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 35.48,
+   "dur": 2.34,
+   "voice": {
+    "src": "p21/voice_IMG_2969.wav",
+    "from": 33.84
+   },
+   "video": {
+    "src": "p09/IMG_2558.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 37.82,
+   "dur": 1.72,
+   "voice": {
+    "src": "p21/voice_IMG_2969.wav",
+    "from": 36.18
+   },
+   "video": {
+    "src": "p09/IMG_2556.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
