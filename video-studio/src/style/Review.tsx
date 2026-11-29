@@ -69,7 +69,8 @@ export const AdvCard: React.FC<AdvSpec> = ({start, end, num, big, unit, title, i
           <span style={{fontFamily: T.sans, fontWeight: 800, fontSize: ts, color: T.white}}>{title}</span>
           <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: ts, color: T.mint, marginLeft: 20}}>{italic}</span>
         </div>
-        <div style={{marginTop: 34, width: 860, fontFamily: T.sans, fontWeight: 700, fontSize: 46, lineHeight: 1.3, color: '#D7EFE7', opacity: c}}>{line}</div>
+        <div style={{marginTop: 34, width: 900, fontFamily: T.sans, fontWeight: big ? 700 : 800, fontSize: big ? 46 : 66, lineHeight: 1.25,
+          color: big ? '#D7EFE7' : T.white, opacity: c, transform: `translateY(${(1 - c) * 30}px)`}}>{line}</div>
       </div>
       <AbsoluteFill style={{background: '#E8FFF7', opacity: flash}} />
     </AbsoluteFill>

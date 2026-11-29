@@ -8,7 +8,7 @@ import {T} from './tokens';
  *  kind 'points': special points on the knee light up one after another (stage «нүктелерден қан алу», shown gently).
  *  kind 'meds':   herbal jar with growing leaves + capsules (additional treatment, herbal remedies); herbsAt = leaves grow.
  *  Times are absolute seconds. */
-export type StageKind = 'needle' | 'physio' | 'points' | 'meds' | 'leg' | 'backneedle';
+export type StageKind = 'needle' | 'physio' | 'points' | 'meds' | 'leg' | 'backneedle' | 'massage';
 export type StageSpec = {start: number; end: number; kind: StageKind; bold: string; italic: string; herbsAt?: number};
 
 const SKIN = '#EBCDB4', SKIN2 = '#D9B396';
@@ -102,6 +102,26 @@ export const StageAnim: React.FC<StageSpec> = ({start, end, kind, bold, italic, 
             </g>
           );
         })}
+      </g>
+    );
+  } else if (kind === 'massage') {
+    // two hands knead around the knee in slow circles, the area warms up (mint glow)
+    const p = sp(start + 0.2, 12);
+    const hand = (cx: number, cy: number, ph: number) => {
+      const x = cx + 22 * Math.cos(t * 3 + ph), y = cy + 14 * Math.sin(t * 3 + ph);
+      return (
+        <g transform={`translate(${x} ${y}) rotate(${-20 + 10 * Math.sin(t * 3 + ph)})`} opacity={p}>
+          <rect x="-34" y="-22" width="68" height="44" rx="22" fill="#F3D2BA" stroke="#C89A7A" strokeWidth="3" />
+          {[0, 1, 2, 3].map((i) => <rect key={i} x={20 + (i === 3 ? -6 : 0)} y={-20 + i * 11} width="26" height="10" rx="5" fill="#F3D2BA" stroke="#C89A7A" strokeWidth="2" />)}
+        </g>
+      );
+    };
+    scene = (
+      <g>
+        <Knee />
+        <ellipse cx="240" cy="245" rx="85" ry="110" fill={T.mint} opacity={0.18 * p * (0.7 + 0.3 * Math.sin(t * 4))} />
+        {hand(275, 200, 0)}
+        {hand(262, 298, Math.PI)}
       </g>
     );
   } else if (kind === 'physio') {
