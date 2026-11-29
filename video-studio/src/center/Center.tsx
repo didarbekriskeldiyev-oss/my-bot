@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ensureFonts} from '../style/fonts';
 
 ensureFonts();
@@ -19,6 +19,25 @@ export type CenterSpec = {
   fps: number; duration: number; name: string; district: string; kind: 'creative' | 'sport'; handle: string;
   scenes: CenterScene[]; phrases: {start: number; end: number; text: string}[];
   voice: string; music: string; sfx: {src: string; at: number; volume: number}[];
+  footage?: {start: number; end: number; src: string; from: number}[];   // the centre's own reel shots behind some scenes
+};
+
+/** One shot of the centre's own video, slowly zooming, darkened and tinted so the cards stay readable. */
+const Shot: React.FC<{src: string; from: number; dur: number; kind: 'creative' | 'sport'}> = ({src, from, dur, kind}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const z = interpolate(f, [0, dur * fps], [1.0, 1.08]);
+  const fade = interpolate(f, [0, 5], [0, 1], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{opacity: fade}}>
+      <AbsoluteFill style={{transform: `scale(${z})`}}>
+        <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * fps)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: kind === 'sport'
+        ? 'linear-gradient(180deg, rgba(11,18,64,0.55) 0%, rgba(11,18,64,0.25) 45%, rgba(11,18,64,0.75) 100%)'
+        : 'linear-gradient(180deg, rgba(122,46,142,0.45) 0%, rgba(232,80,91,0.18) 45%, rgba(122,46,142,0.70) 100%)'}} />
+    </AbsoluteFill>
+  );
 };
 
 const PAL = {
@@ -224,6 +243,11 @@ export const Center: React.FC<{spec: CenterSpec}> = ({spec}) => {
   return (
     <AbsoluteFill>
       <Bg kind={spec.kind} />
+      {(spec.footage ?? []).map((x, i) => (
+        <Sequence key={i} from={Math.round(x.start * fps)} durationInFrames={Math.max(1, Math.round((x.end - x.start) * fps))}>
+          <Shot src={x.src} from={x.from} dur={x.end - x.start} kind={spec.kind} />
+        </Sequence>
+      ))}
       {spec.scenes.map((s, i) => <Scene key={i} s={s} spec={spec} />)}
       <Captions spec={spec} />
       {spec.voice ? <Audio src={staticFile(spec.voice)} /> : null}

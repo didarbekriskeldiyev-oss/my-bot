@@ -89,6 +89,25 @@ def main():
             sc['clubs'] = [dict(label=it[0], icon=it[1], at=at_word(it[2] if len(it) > 2 else it[0])) for it in tpl['items']]
             del sc['items']
         scenes.append(sc)
+    # the centre's own reel shots behind the name / tag / club cards / people / end scenes
+    footage = []
+    F = c.get('footage')
+    if F:
+        shots = [tuple(map(float, l.split())) for l in open(ROOT / 'projects/centers/shots' / f'{a.slug}.shots') if l.strip()]
+        src = f'centers/{a.slug}/reel.mp4'
+        def put(start, end, idx):
+            if idx is None or end - start < 0.2: return
+            s0, s1 = shots[idx]; footage.append(dict(start=round(start, 3), end=round(end, 3), src=src, from_=s0))
+        for sc in scenes:
+            t = sc['type']
+            if t in ('name', 'tag', 'people', 'end'): put(sc['start'], sc['end'], F.get(t))
+            if t == 'clubs':
+                m = F.get('benefits' if sc.get('title') else 'clubs', {})
+                pts = [(cl['at'], m.get(cl['label'])) for cl in sc['clubs']]
+                if pts: pts[0] = (sc['start'] + 0.05, pts[0][1])   # first club's shot from the start of the scene
+                for (t0, idx), nx in zip(pts, [p[0] for p in pts[1:]] + [sc['end']]):
+                    put(max(sc['start'], t0 - 0.05), nx, idx)
+        for x in footage: x['from'] = x.pop('from_')
     # captions: each sentence cut into chunks of <=5 words, timed by length
     phrases = []
     for (spoken, shown), x in zip(S, tl):
@@ -109,7 +128,7 @@ def main():
     # voice with a short lead-in silence
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'voice.wav'), '-af', f'adelay={int(lead * 1000)}', str(out / 'voice_d.wav')], check=True)
     spec = dict(fps=30, duration=duration, name=c['name'], district='Медеу ауданы', kind=c['kind'], handle='@dosugcenter_medeu',
-                scenes=scenes, phrases=phrases, voice=f'centers/{a.slug}/voice_d.wav', music=f'centers/{a.slug}/music.wav', sfx=sfx)
+                scenes=scenes, phrases=phrases, footage=footage, voice=f'centers/{a.slug}/voice_d.wav', music=f'centers/{a.slug}/music.wav', sfx=sfx)
     props = ROOT / 'src/center' / f'{a.slug}.json'
     json.dump(spec, open(props, 'w'), ensure_ascii=False, indent=1)
     print(f'{a.slug}: {duration:.1f} s -> {props}')

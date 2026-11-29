@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 27.62,
+ "duration": 27.69,
  "name": "Батыр",
  "district": "Медеу ауданы",
  "kind": "sport",
@@ -15,33 +15,33 @@
    "type": "tag",
    "text": "Спорттық бағыттағы заманауи кеңістік",
    "start": 3.358,
-   "end": 5.998
+   "end": 6.405
   },
   {
    "type": "clubs",
    "count": 4,
-   "start": 5.948,
-   "end": 12.212,
+   "start": 6.355,
+   "end": 12.153,
    "clubs": [
     {
      "label": "Грек-рим күресі",
      "icon": "wrestle",
-     "at": 8.66
+     "at": 8.852
     },
     {
      "label": "Айкидо",
      "icon": "aikido",
-     "at": 9.906
+     "at": 9.999
     },
     {
      "label": "Шахмат",
      "icon": "chess",
-     "at": 10.493
+     "at": 10.538
     },
     {
      "label": "Шашка",
      "icon": "chess",
-     "at": 11.372
+     "at": 11.348
     }
    ]
   },
@@ -49,23 +49,23 @@
    "type": "clubs",
    "count": 0,
    "title": "МҰНДА СЕН",
-   "start": 12.162,
-   "end": 19.342,
+   "start": 12.103,
+   "end": 18.784,
    "clubs": [
     {
      "label": "Күш-қуат",
      "icon": "star",
-     "at": 12.784
+     "at": 12.679
     },
     {
      "label": "Тәртіп пен сабыр",
      "icon": "karate",
-     "at": 14.339
+     "at": 14.12
     },
     {
      "label": "Сенімділік",
      "icon": "judo",
-     "at": 16.765
+     "at": 16.367
     }
    ]
   },
@@ -77,14 +77,14 @@
     "мен мекенжайы —",
     "@dosugcenter_medeu"
    ],
-   "start": 19.292,
-   "end": 23.233
+   "start": 18.734,
+   "end": 23.186
   },
   {
    "type": "end",
    "line": "Нағыз батыр болу өзіңнен басталады!",
-   "start": 23.183,
-   "end": 27.62
+   "start": 23.136,
+   "end": 27.69
   }
  ],
  "phrases": [
@@ -95,53 +95,115 @@
   },
   {
    "start": 3.458,
-   "end": 5.698,
+   "end": 6.105,
    "text": "Спорттық бағыттағы заманауи кеңістік"
   },
   {
-   "start": 6.048,
-   "end": 8.663,
+   "start": 6.455,
+   "end": 8.862,
    "text": "Орталықта 4 үйірме жұмыс істейді:"
   },
   {
-   "start": 8.663,
-   "end": 11.516,
+   "start": 8.862,
+   "end": 11.488,
    "text": "Грек-рим күресі, Айкидо, Шахмат және"
   },
   {
-   "start": 11.516,
-   "end": 11.912,
+   "start": 11.488,
+   "end": 11.853,
    "text": "Шашка"
   },
   {
-   "start": 12.262,
-   "end": 14.923,
+   "start": 12.203,
+   "end": 14.668,
    "text": "Мұнда сен: күш-қуатыңды арттырасың, тәртіп"
   },
   {
-   "start": 14.923,
-   "end": 17.268,
+   "start": 14.668,
+   "end": 16.84,
    "text": "пен сабырлылықты үйренесің және өзіңе"
   },
   {
-   "start": 17.268,
-   "end": 19.042,
+   "start": 16.84,
+   "end": 18.484,
    "text": "деген сенімділікті дамытасың"
   },
   {
-   "start": 19.392,
-   "end": 21.493,
+   "start": 18.834,
+   "end": 21.238,
    "text": "Үйірмелер кестесі мен толық ақпарат"
   },
   {
-   "start": 21.493,
-   "end": 22.933,
+   "start": 21.238,
+   "end": 22.886,
    "text": "— Instagram парақшамызда"
   },
   {
-   "start": 23.283,
-   "end": 25.419,
+   "start": 23.236,
+   "end": 25.489,
    "text": "Нағыз батыр болу өзіңнен басталады!"
+  }
+ ],
+ "footage": [
+  {
+   "start": 0.0,
+   "end": 3.408,
+   "src": "centers/batyr/reel.mp4",
+   "from": 1.4
+  },
+  {
+   "start": 3.358,
+   "end": 6.405,
+   "src": "centers/batyr/reel.mp4",
+   "from": 2.63
+  },
+  {
+   "start": 6.355,
+   "end": 9.999,
+   "src": "centers/batyr/reel.mp4",
+   "from": 5.9
+  },
+  {
+   "start": 9.949,
+   "end": 10.538,
+   "src": "centers/batyr/reel.mp4",
+   "from": 8.67
+  },
+  {
+   "start": 10.488,
+   "end": 11.348,
+   "src": "centers/batyr/reel.mp4",
+   "from": 10.77
+  },
+  {
+   "start": 11.298,
+   "end": 12.153,
+   "src": "centers/batyr/reel.mp4",
+   "from": 13.57
+  },
+  {
+   "start": 12.103,
+   "end": 14.12,
+   "src": "centers/batyr/reel.mp4",
+   "from": 17.67
+  },
+  {
+   "start": 14.07,
+   "end": 16.367,
+   "src": "centers/batyr/reel.mp4",
+   "from": 9.9
+  },
+  {
+   "start": 16.317,
+   "end": 18.784,
+   "src": "centers/batyr/reel.mp4",
+   "from": 21.87
+  },
+  {
+   "start": 23.136,
+   "end": 27.69,
+   "src": "centers/batyr/reel.mp4",
+   "from": 21.03
   }
  ],
  "voice": "centers/batyr/voice_d.wav",
@@ -159,57 +221,57 @@
   },
   {
    "src": "whoosh.wav",
-   "at": 5.798,
+   "at": 6.205,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 12.012,
+   "at": 11.953,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 19.142,
+   "at": 18.584,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 23.033,
+   "at": 22.986,
    "volume": 0.35
   },
   {
    "src": "pop.wav",
-   "at": 8.66,
+   "at": 8.852,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 9.906,
+   "at": 9.999,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 10.493,
+   "at": 10.538,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 11.372,
+   "at": 11.348,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 12.784,
+   "at": 12.679,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 14.339,
+   "at": 14.12,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 16.765,
+   "at": 16.367,
    "volume": 0.4
   }
  ]

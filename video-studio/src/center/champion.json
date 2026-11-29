@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 28.0,
+ "duration": 28.71,
  "name": "Champion",
  "district": "Медеу ауданы",
  "kind": "sport",
@@ -9,133 +9,189 @@
   {
    "type": "name",
    "start": 0.0,
-   "end": 3.559
+   "end": 3.419
   },
   {
    "type": "tag",
-   "start": 3.509,
-   "end": 6.149,
-   "text": "Спорттық бағыттағы заманауи кеңістік"
+   "text": "Спорттық бағыттағы заманауи кеңістік",
+   "start": 3.369,
+   "end": 6.115
   },
   {
    "type": "clubs",
-   "start": 6.099,
-   "end": 12.026,
    "count": 5,
+   "start": 6.065,
+   "end": 12.049,
    "clubs": [
     {
      "label": "Каратэ",
      "icon": "karate",
-     "at": 8.717
+     "at": 8.71
     },
     {
      "label": "Кудо",
      "icon": "mma",
-     "at": 9.299
+     "at": 9.298
     },
     {
      "label": "Дзюдо",
      "icon": "judo",
-     "at": 9.735
+     "at": 9.739
     },
     {
      "label": "Айкидо",
      "icon": "aikido",
-     "at": 10.244
+     "at": 10.253
     },
     {
      "label": "Шахмат",
      "icon": "chess",
-     "at": 11.117
+     "at": 11.135
     }
    ]
   },
   {
    "type": "people",
-   "start": 11.976,
-   "end": 15.092,
    "count": 100,
-   "label": "қатысушы спортпен шұғылданады"
+   "label": "қатысушы спортпен шұғылданады",
+   "start": 11.999,
+   "end": 15.232
   },
   {
    "type": "address",
-   "start": 15.042,
-   "end": 19.994,
    "lines": [
     "Алматы қаласы,",
     "Медеу ауданы,",
     "Қонаев көшесі, 1"
-   ]
+   ],
+   "start": 15.182,
+   "end": 20.562
   },
   {
    "type": "leader",
-   "start": 19.944,
-   "end": 23.803,
    "role": "Орталық жетекшісі",
-   "name": "Шолпан Жамбекқызы Бегендикова"
+   "name": "Шолпан Жамбекқызы Бегендикова",
+   "start": 20.512,
+   "end": 24.581
   },
   {
    "type": "end",
-   "start": 23.753,
-   "end": 28.0,
-   "line": "Келіңіздер, біз сіздерді күтеміз!"
+   "line": "Келіңіздер, біз сіздерді күтеміз!",
+   "start": 24.531,
+   "end": 28.71
   }
  ],
  "phrases": [
   {
    "start": 0.6,
-   "end": 3.259,
+   "end": 3.119,
    "text": "Медеу ауданындағы «Champion» демалыс орталығы"
   },
   {
-   "start": 3.609,
-   "end": 5.849,
+   "start": 3.469,
+   "end": 5.815,
    "text": "Спорттық бағыттағы заманауи кеңістік"
   },
   {
-   "start": 6.199,
-   "end": 8.768,
+   "start": 6.165,
+   "end": 8.76,
    "text": "Орталықта 5 үйірме жұмыс істейді:"
   },
   {
-   "start": 8.768,
-   "end": 11.259,
+   "start": 8.76,
+   "end": 11.277,
    "text": "Каратэ, Кудо, Дзюдо, Айкидо және"
   },
   {
-   "start": 11.259,
-   "end": 11.726,
+   "start": 11.277,
+   "end": 11.749,
    "text": "Шахмат"
   },
   {
-   "start": 12.076,
-   "end": 14.792,
+   "start": 12.099,
+   "end": 14.932,
    "text": "100-ге жуық қатысушы спортпен шұғылданады"
   },
   {
-   "start": 15.142,
-   "end": 18.37,
+   "start": 15.282,
+   "end": 18.813,
    "text": "Мекенжайы: Алматы қаласы, Медеу ауданы,"
   },
   {
-   "start": 18.37,
-   "end": 19.694,
+   "start": 18.813,
+   "end": 20.262,
    "text": "Қонаев көшесі, 1"
   },
   {
-   "start": 20.044,
-   "end": 22.71,
+   "start": 20.612,
+   "end": 23.44,
    "text": "Орталық жетекшісі — Шолпан Жамбекқызы"
   },
   {
-   "start": 22.71,
-   "end": 23.503,
+   "start": 23.44,
+   "end": 24.281,
    "text": "Бегендикова"
   },
   {
-   "start": 23.853,
-   "end": 25.804,
+   "start": 24.631,
+   "end": 26.512,
    "text": "Келіңіздер, біз сіздерді күтеміз!"
+  }
+ ],
+ "footage": [
+  {
+   "start": 0.0,
+   "end": 3.419,
+   "src": "centers/champion/reel.mp4",
+   "from": 14.2
+  },
+  {
+   "start": 3.369,
+   "end": 6.115,
+   "src": "centers/champion/reel.mp4",
+   "from": 1.17
+  },
+  {
+   "start": 6.065,
+   "end": 9.298,
+   "src": "centers/champion/reel.mp4",
+   "from": 8.57
+  },
+  {
+   "start": 9.248,
+   "end": 9.739,
+   "src": "centers/champion/reel.mp4",
+   "from": 5.77
+  },
+  {
+   "start": 9.689,
+   "end": 10.253,
+   "src": "centers/champion/reel.mp4",
+   "from": 10.3
+  },
+  {
+   "start": 10.203,
+   "end": 11.135,
+   "src": "centers/champion/reel.mp4",
+   "from": 11.73
+  },
+  {
+   "start": 11.085,
+   "end": 12.049,
+   "src": "centers/champion/reel.mp4",
+   "from": 15.83
+  },
+  {
+   "start": 11.999,
+   "end": 15.232,
+   "src": "centers/champion/reel.mp4",
+   "from": 22.83
+  },
+  {
+   "start": 24.531,
+   "end": 28.71,
+   "src": "centers/champion/reel.mp4",
+   "from": 26.9
   }
  ],
  "voice": "centers/champion/voice_d.wav",
@@ -148,57 +204,57 @@
   },
   {
    "src": "whoosh.wav",
-   "at": 3.359,
+   "at": 3.219,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 5.949,
+   "at": 5.915,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 11.826,
+   "at": 11.849,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 14.892,
+   "at": 15.032,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 19.794,
+   "at": 20.362,
    "volume": 0.35
   },
   {
    "src": "whoosh.wav",
-   "at": 23.603,
+   "at": 24.381,
    "volume": 0.35
   },
   {
    "src": "pop.wav",
-   "at": 8.717,
+   "at": 8.71,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 9.299,
+   "at": 9.298,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 9.735,
+   "at": 9.739,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 10.244,
+   "at": 10.253,
    "volume": 0.4
   },
   {
    "src": "pop.wav",
-   "at": 11.117,
+   "at": 11.135,
    "volume": 0.4
   }
  ]
