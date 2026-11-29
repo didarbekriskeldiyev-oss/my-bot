@@ -23,7 +23,7 @@ export const ListCard: React.FC<ListSpec> = ({start, end, bold, italic, icon, it
         transform: `scale(${interpolate(panel, [0, 1], [1.5, 1])})`, opacity: panel, textShadow: '0 4px 20px rgba(0,0,0,0.5)'}}>
         <span style={{fontFamily: T.sans, fontWeight: 800, fontSize: hs, color: T.white}}>{bold}</span>
         {italic ? <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: hs, color: T.mint, marginLeft: 22}}>{italic}</span> : null}
-        <span style={{color: T.mint, fontSize: hs}}>.</span>
+        {/[?!]$/.test(italic || bold) ? null : <span style={{color: T.mint, fontSize: hs}}>.</span>}
       </div>
       <div style={{position: 'absolute', left: 70, right: 70, top: 430, padding: '34px 38px', borderRadius: 40,
         background: 'rgba(6,40,33,0.72)', border: '3px solid rgba(120,206,183,0.45)', backdropFilter: 'blur(6px)',

@@ -7,9 +7,12 @@ import json, re, difflib, pathlib, subprocess
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
 GAP_CUT, PAD_IN, PAD_OUT = 0.25, 0.06, 0.12
-INTRO = 4.2
+INTRO = 0.0
 SKIP = {'C1': [(11.3, 21.0)], 'C2': [(9.9, 21.9), (33.45, 39.05)]}   # retakes / slips
 CLIPS = [
+    ('C0', 'voiceover', 'voice_C0',
+     'Иығыңыз ауырып, қолыңыз көтерілмей жүр ме? Шаш тарау, киіну, жоғарыдағы затты алу қиындап кетті ме? '
+     'Түнде иығыңыздың ауырғаны ұйқыңызды бұза ма? Мұның бір себебі иық буынының қабынуы, яғни «қатып қалған иық» болуы мүмкін.', (0, 99)),
     ('IMG_2951', 'onscreen', 'voice_IMG_2951',
      'Бұл кезде буын қапшығы қабынып, қалыңдай түседі. Соның салдарынан иық ауырып, қолдың қозғалысы шектеледі. '
      'Бізде, яғни «Asyl Ine» медициналық орталығында дәрігердің тексеруінен кейін кешенді ем таңдалады.', (0, 99)),
@@ -27,7 +30,7 @@ CLIPS = [
      'Ауырсынуға төзіп жүрмеңіз. Иығыңыздың қозғалысын қалпына келтіруге бағытталған емді кеңестен бастаңыз. '
      'Жазылу үшін төмендегі нөмірге байланысуларыңызға болады.', (0, 99)),
 ]
-ALIAS = {'asyl': 'асылын', 'ine': 'емейтсіналық', 'туйна': 'түйна', 'нүктеден': 'нүктелерден', 'бәсеңдейді': 'бәсенгетеді'}
+ALIAS = {'шаш': 'шаштар', 'тарау': 'ау', 'жоғарыдағы': 'жоғардағы', 'asyl': 'асылын', 'ine': 'емейтсіналық', 'туйна': 'түйна', 'нүктеден': 'нүктелерден', 'бәсеңдейді': 'бәсенгетеді'}
 EMPH = {'буын': 'accent', 'қапшығы': 'box', 'қабынып': 'accent', 'шектеледі': 'box', 'asyl': 'box', 'ine': 'box', 'кешенді': 'box',
         'ине': 'box', 'жіңішке': 'accent', 'туйна': 'box', 'жұмсақ': 'accent', 'босаңсытуға': 'accent', 'физиотерапия': 'box',
         'импульстері': 'accent', 'бамбук': 'box', 'вакуум': 'accent', 'қан': 'accent', 'ци': 'box', 'стерильді': 'box',
@@ -39,7 +42,7 @@ INSERTS = {'IMG_2951': [('бізде', 'p19/IMG_2900', 0.0, 0), ('дәрігер
 VO_C1 = [('ине', 'p19/IMG_2902', 0.0, 0), ('ауырсыну', 'p19/IMG_2901', 0.0, 0), ('туйна', 'p19/IMG_2552', 0.0, 0),
       ('айналасына', 'bg:green', 0.0, 0), ('физиотерапия', 'p19/IMG_2900', 0.0, 0), ('тері', 'p19/IMG_2901', 0.4, 0),
       ('азайтуға', 'bg:green', 0.0, 0)]
-VO = {'C1': VO_C1, 'C2': [('бамбук', 'bg:green', 0.0, 0)]}
+VO = {'C0': [('иығыңыз', 'bg:green', 0.0, 0)], 'C1': VO_C1, 'C2': [('бамбук', 'bg:green', 0.0, 0)]}
 
 norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 _len = {}
@@ -87,7 +90,7 @@ def chunk(words):
 spec = {'fps': 30, 'segs': [], 'phrases': [], 'titles': [], 'sfx': [], 'lists': [], 'icons': [], 'stats': []}
 T = INTRO; zoom_flip = False; allw = {}
 # silent opening: the script's first lines were not recorded -> shown as animated text over the green background
-spec['segs'].append({'at': 0.0, 'dur': INTRO, 'video': {'src': 'bg:green', 'from': 0, 'zoom': [1, 1], 'blur': 0}, 'flash': True})
+
 for idx, (cid, mode, voice, script, win) in enumerate(CLIPS):
     words = words_for(cid, script, win)
     runs, cur = [], [words[0]]
@@ -143,13 +146,16 @@ def at(i, prefix, n=1, exact=False):
     return round(hit[n - 1], 3)
 def end_of(i): return round(allw[i][-1]['oe'], 3)
 
-A, V1, V2, B = 0, 1, 2, 3
-spec['bodymaps'] = [dict(start=0.0, end=INTRO - 0.05, bold='ИЫҚ', italic='ауыра ма?', zones=[
-    dict(zone='shoulders', at=0.4, label='Қол көтерілмей ме?'), dict(zone='neck', at=2.2, label='Түнде ауыра ма?')])]
+I, A, V1, V2, B = 0, 1, 2, 3, 4
+spec['bodymaps'] = [dict(start=0.0, end=at(I, 'шаш') - 0.05, bold='ИЫҚ', italic='ауыра ма?', zones=[
+    dict(zone='shoulders', at=at(I, 'иығыңыз'), label='Қол көтерілмей ме?')]),
+    dict(start=at(I, 'түнде') - 0.05, end=at(I, 'мұның') - 0.05, bold='ТҮНДЕ', italic='ауыра ма?', zones=[
+    dict(zone='shoulders', at=at(I, 'иығыңыздың'), label='Ұйқы бұзыла ма?')])]
 spec['bodymaps'] += [dict(start=at(V1, 'айналасына') - 0.05, end=at(V1, 'массаж', exact=True) - 0.05, bold='ТУЙНА', italic='массажы', zones=[
     dict(zone='shoulders', at=at(V1, 'айналасына'), label='Иық'), dict(zone='relief', at=at(V1, 'жұмсақ'), label='Жұмсақ әсер')])]
-spec['slams'] = [dict(start=INTRO - 0.05, end=at(A, 'соның') - 0.05, text='ҚАТЫП ҚАЛҒАН ИЫҚ', sub='иық буынының қабынуы')]
+spec['slams'] = [dict(start=at(I, 'қатып'), end=end_of(I) + 0.2, text='ҚАТЫП ҚАЛҒАН ИЫҚ', sub='иық буынының қабынуы')]
 spec['titles'] = [
+    dict(start=at(I, 'мұның') - 0.05, end=at(I, 'қатып') - 0.05, bold='СЕБЕБІ', italic='не?', y=0.3),
     dict(start=at(A, 'соның'), end=at(A, 'бізде'), bold='ҚОЗҒАЛЫС', italic='шектеледі', y=0.14),
     dict(start=at(A, 'бізде'), end=end_of(A), bold='КЕШЕНДІ', italic='ем', y=0.14),
     dict(start=at(V1, 'ине', exact=True), end=at(V1, 'туйна'), bold='ИНЕ', italic='терапиясы', num='01', y=0.12),
@@ -162,13 +168,15 @@ spec['titles'] = [
 spec['xsections'] = [dict(start=at(V2, 'бамбук'), end=at(V2, 'нүктеден') - 0.05, placeAt=at(V2, 'бамбук') + 0.3,
                           suctionAt=at(V2, 'вакуум'), relaxAt=at(V2, 'бұлшықеттің'), bold='БАМБУК', italic='банка')]
 spec['stages'] = [dict(start=at(V2, 'нүктеден') - 0.05, end=end_of(V2) + 0.05, kind='points', bold='', italic='')]
-spec['lists'] = [dict(start=at(V1, 'массаж', exact=True) - 0.05, end=at(V1, 'физиотерапия') - 0.05, bold='МАССАЖ', italic='пайдасы', icon='num', items=[
+spec['lists'] = [dict(start=at(I, 'шаш') - 0.05, end=at(I, 'түнде') - 0.05, bold='ҚИЫНДАЙ', italic='ма?', icon='warn', items=[
+    dict(text='Шаш тарау', at=at(I, 'шаш')), dict(text='Киіну', at=at(I, 'киіну')), dict(text='Жоғарыдағы затты алу', at=at(I, 'жоғарыдағы'))]),
+    dict(start=at(V1, 'массаж', exact=True) - 0.05, end=at(V1, 'физиотерапия') - 0.05, bold='МАССАЖ', italic='пайдасы', icon='num', items=[
     dict(text='Бұлшықетті босаңсытады', at=at(V1, 'босаңсытуға')), dict(text='Қозғалысты арттырады', at=at(V1, 'қозғалысты'))]),
     dict(start=at(V1, 'азайтуға') - 0.05, end=end_of(V1) + 0.05, bold='ФИЗИО', italic='пайдасы', icon='num', items=[
     dict(text='Ауырсынуды азайтады', at=at(V1, 'азайтуға'))])]
 starts = [t['start'] for t in spec['titles']] + [x['start'] for x in spec['xsections']] + [x['start'] for x in spec['stages']]
 pops = [it['at'] for l in spec['lists'] for it in l['items']] + [z['at'] for z in spec['bodymaps'][0]['zones']]
-hits = [x['start'] for x in spec['slams']] + [0.05]
+hits = [x['start'] for x in spec['slams']]
 spec['sfx'] = [{'src': 'whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 0.35} for s in starts] + \
               [{'src': 'pop.wav', 'at': round(p, 3), 'volume': 0.4} for p in pops] + \
               [{'src': 'impact.wav', 'at': round(h, 3), 'volume': 0.45} for h in hits]
