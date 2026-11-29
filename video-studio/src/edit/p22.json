@@ -1,0 +1,890 @@
+{
+ "fps": 30,
+ "segs": [
+  {
+   "at": 0.0,
+   "dur": 2.72,
+   "voice": {
+    "src": "p22/voice_IMG_3058.wav",
+    "from": 0.9
+   },
+   "video": {
+    "src": "p22/IMG_3058.mp4",
+    "from": 0.9,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 2.72,
+   "dur": 1.74,
+   "voice": {
+    "src": "p22/voice_IMG_3058.wav",
+    "from": 3.62
+   },
+   "video": {
+    "src": "p22/IMG_3058.mp4",
+    "from": 3.62,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 4.46,
+   "dur": 1.72,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 0
+   },
+   "video": {
+    "src": "p22/IMG_3073.mp4",
+    "from": 0,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 6.18,
+   "dur": 1.56,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 1.72
+   },
+   "video": {
+    "src": "p22/IMG_3079.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 7.74,
+   "dur": 1.0,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 3.28
+   },
+   "video": {
+    "src": "p22/IMG_3073.mp4",
+    "from": 3.28,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 8.74,
+   "dur": 0.96,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 4.28
+   },
+   "video": {
+    "src": "p22/IMG_3073.mp4",
+    "from": 4.28,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   }
+  },
+  {
+   "at": 9.7,
+   "dur": 2.14,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 5.24
+   },
+   "video": {
+    "src": "p22/IMG_3073.mp4",
+    "from": 5.24,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 11.84,
+   "dur": 2.22,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 7.72
+   },
+   "video": {
+    "src": "p22/IMG_3073.mp4",
+    "from": 7.72,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   }
+  },
+  {
+   "at": 14.06,
+   "dur": 2.22,
+   "voice": {
+    "src": "p22/voice_IMG_3073.wav",
+    "from": 9.94
+   },
+   "video": {
+    "src": "p22/IMG_3073.mp4",
+    "from": 9.94,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 16.28,
+   "dur": 3.36,
+   "voice": {
+    "src": "p22/voice_IMG_3076.wav",
+    "from": 1.06
+   },
+   "video": {
+    "src": "p22/IMG_3076.mp4",
+    "from": 1.06,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 19.64,
+   "dur": 1.64,
+   "voice": {
+    "src": "p22/voice_IMG_3076.wav",
+    "from": 4.42
+   },
+   "video": {
+    "src": "p22/IMG_3076.mp4",
+    "from": 4.42,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 21.28,
+   "dur": 2.18,
+   "voice": {
+    "src": "p22/voice_IMG_3076.wav",
+    "from": 6.06
+   },
+   "video": {
+    "src": "p22/IMG_3076.mp4",
+    "from": 6.06,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   }
+  },
+  {
+   "at": 23.46,
+   "dur": 1.88,
+   "voice": {
+    "src": "p22/voice_IMG_3077.wav",
+    "from": 0
+   },
+   "video": {
+    "src": "p22/IMG_3077.mp4",
+    "from": 0,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   },
+   "flash": true
+  },
+  {
+   "at": 25.34,
+   "dur": 2.28,
+   "voice": {
+    "src": "p22/voice_IMG_3077.wav",
+    "from": 1.88
+   },
+   "video": {
+    "src": "p22/IMG_3077.mp4",
+    "from": 1.88,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   }
+  },
+  {
+   "at": 27.62,
+   "dur": 1.797,
+   "voice": {
+    "src": "p22/voice_IMG_3077.wav",
+    "from": 4.16
+   },
+   "video": {
+    "src": "p22/IMG_3078.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  },
+  {
+   "at": 29.417,
+   "dur": 3.163,
+   "voice": {
+    "src": "p22/voice_IMG_3077.wav",
+    "from": 5.957
+   },
+   "video": {
+    "src": "p22/IMG_3080.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "flash": true
+  }
+ ],
+ "phrases": [
+  {
+   "start": 0.06,
+   "end": 1.8,
+   "words": [
+    {
+     "text": "Біздің",
+     "start": 0.06,
+     "end": 0.86
+    },
+    {
+     "text": "мекенжайды",
+     "start": 0.86,
+     "end": 1.42,
+     "style": "box"
+    },
+    {
+     "text": "қалай",
+     "start": 1.42,
+     "end": 1.8
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 1.8,
+   "end": 2.76,
+   "words": [
+    {
+     "text": "табуға",
+     "start": 1.8,
+     "end": 2.2
+    },
+    {
+     "text": "болады?",
+     "start": 2.2,
+     "end": 2.6
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 2.76,
+   "end": 3.34,
+   "words": [
+    {
+     "text": "Кеттік",
+     "start": 2.76,
+     "end": 3.34,
+     "style": "pop"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 3.34,
+   "end": 4.46,
+   "words": [
+    {
+     "text": "бірге",
+     "start": 3.34,
+     "end": 3.72
+    },
+    {
+     "text": "көрсетейін!",
+     "start": 3.72,
+     "end": 4.34
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 4.46,
+   "end": 6.22,
+   "words": [
+    {
+     "text": "Құрметті",
+     "start": 4.46,
+     "end": 5.5
+    },
+    {
+     "text": "оқырмандар",
+     "start": 5.5,
+     "end": 6.12
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 6.22,
+   "end": 6.68,
+   "words": [
+    {
+     "text": "Asyl",
+     "start": 6.22,
+     "end": 6.46,
+     "style": "box"
+    },
+    {
+     "text": "Ine",
+     "start": 6.46,
+     "end": 6.68,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 6.68,
+   "end": 8.2,
+   "words": [
+    {
+     "text": "медициналық",
+     "start": 6.68,
+     "end": 7.3
+    },
+    {
+     "text": "орталығы",
+     "start": 7.3,
+     "end": 7.78
+    },
+    {
+     "text": "Алматы",
+     "start": 7.78,
+     "end": 8.2
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 8.2,
+   "end": 8.78,
+   "words": [
+    {
+     "text": "қаласы",
+     "start": 8.2,
+     "end": 8.78
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 8.78,
+   "end": 9.74,
+   "words": [
+    {
+     "text": "Әуезов",
+     "start": 8.78,
+     "end": 9.38,
+     "style": "accent"
+    },
+    {
+     "text": "ауданы",
+     "start": 9.38,
+     "end": 9.74
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 9.74,
+   "end": 11.9,
+   "words": [
+    {
+     "text": "Саин",
+     "start": 9.74,
+     "end": 10.22,
+     "style": "box"
+    },
+    {
+     "text": "197А",
+     "start": 10.22,
+     "end": 10.56,
+     "style": "box"
+    },
+    {
+     "text": "көшесінде",
+     "start": 10.56,
+     "end": 11.46
+    },
+    {
+     "text": "орналасқан",
+     "start": 11.46,
+     "end": 11.72
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 11.9,
+   "end": 13.06,
+   "words": [
+    {
+     "text": "Осы",
+     "start": 11.9,
+     "end": 12.4
+    },
+    {
+     "text": "көшенің",
+     "start": 12.4,
+     "end": 12.8
+    },
+    {
+     "text": "бойымен",
+     "start": 12.8,
+     "end": 13.06
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 13.06,
+   "end": 14.72,
+   "words": [
+    {
+     "text": "жүретін",
+     "start": 13.06,
+     "end": 13.46
+    },
+    {
+     "text": "болсаңыздар",
+     "start": 13.46,
+     "end": 14.1
+    },
+    {
+     "text": "Мамыр",
+     "start": 14.1,
+     "end": 14.72,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 14.72,
+   "end": 16.34,
+   "words": [
+    {
+     "text": "сауда",
+     "start": 14.72,
+     "end": 14.98
+    },
+    {
+     "text": "орталығын",
+     "start": 14.98,
+     "end": 15.64
+    },
+    {
+     "text": "көресіздер",
+     "start": 15.64,
+     "end": 16.16
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 16.34,
+   "end": 18.02,
+   "words": [
+    {
+     "text": "Сауда",
+     "start": 16.34,
+     "end": 17.06
+    },
+    {
+     "text": "орталығына",
+     "start": 17.06,
+     "end": 17.5
+    },
+    {
+     "text": "кіргеннен",
+     "start": 17.5,
+     "end": 18.02
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 18.02,
+   "end": 19.68,
+   "words": [
+    {
+     "text": "кейін",
+     "start": 18.02,
+     "end": 18.28
+    },
+    {
+     "text": "оң",
+     "start": 18.28,
+     "end": 18.56,
+     "style": "accent"
+    },
+    {
+     "text": "жаққа",
+     "start": 18.56,
+     "end": 18.86
+    },
+    {
+     "text": "бұрылсаңыз",
+     "start": 18.86,
+     "end": 19.56
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 19.68,
+   "end": 21.32,
+   "words": [
+    {
+     "text": "сіздерді",
+     "start": 19.68,
+     "end": 20.36
+    },
+    {
+     "text": "лифт",
+     "start": 20.36,
+     "end": 20.72,
+     "style": "box"
+    },
+    {
+     "text": "күтеді",
+     "start": 20.72,
+     "end": 21.12
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 21.32,
+   "end": 23.46,
+   "words": [
+    {
+     "text": "Лифтпен",
+     "start": 21.32,
+     "end": 21.9
+    },
+    {
+     "text": "3-қабатқа",
+     "start": 21.9,
+     "end": 22.08,
+     "style": "box"
+    },
+    {
+     "text": "көтеріліңіздер",
+     "start": 22.08,
+     "end": 23.34
+    }
+   ],
+   "dot": true
+  },
+  {
+   "start": 23.46,
+   "end": 25.38,
+   "words": [
+    {
+     "text": "Үшінші",
+     "start": 23.46,
+     "end": 24.18
+    },
+    {
+     "text": "этажға",
+     "start": 24.18,
+     "end": 24.48
+    },
+    {
+     "text": "көтерілген",
+     "start": 24.48,
+     "end": 25.14
+    },
+    {
+     "text": "соң",
+     "start": 25.14,
+     "end": 25.38
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 25.38,
+   "end": 26.38,
+   "words": [
+    {
+     "text": "дәліз",
+     "start": 25.38,
+     "end": 25.7,
+     "style": "accent"
+    },
+    {
+     "text": "бойымен",
+     "start": 25.7,
+     "end": 26.14
+    },
+    {
+     "text": "тіке",
+     "start": 26.14,
+     "end": 26.38,
+     "style": "accent"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 26.38,
+   "end": 27.66,
+   "words": [
+    {
+     "text": "жүре",
+     "start": 26.38,
+     "end": 26.62
+    },
+    {
+     "text": "беретін",
+     "start": 26.62,
+     "end": 26.94
+    },
+    {
+     "text": "болсаңыздар",
+     "start": 26.94,
+     "end": 27.54
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 27.66,
+   "end": 29.457,
+   "words": [
+    {
+     "text": "316-кабинетте",
+     "start": 27.66,
+     "end": 28.54,
+     "style": "box"
+    },
+    {
+     "text": "Asyl",
+     "start": 28.54,
+     "end": 29.05,
+     "style": "box"
+    },
+    {
+     "text": "Ine",
+     "start": 29.05,
+     "end": 29.457,
+     "style": "box"
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 29.457,
+   "end": 32.02,
+   "words": [
+    {
+     "text": "медициналық",
+     "start": 29.457,
+     "end": 30.68
+    },
+    {
+     "text": "орталығы",
+     "start": 30.68,
+     "end": 31.32
+    },
+    {
+     "text": "сіздерді",
+     "start": 31.32,
+     "end": 32.02
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 32.02,
+   "end": 32.96,
+   "words": [
+    {
+     "text": "күтеді",
+     "start": 32.02,
+     "end": 32.46
+    }
+   ],
+   "dot": true
+  }
+ ],
+ "titles": [
+  {
+   "start": 0.0,
+   "end": 2.71,
+   "bold": "МЕКЕНЖАЙ",
+   "italic": "қалай табамыз?",
+   "y": 0.14
+  },
+  {
+   "start": 7.78,
+   "end": 11.85,
+   "bold": "САИН КӨШЕСІ,",
+   "italic": "197А",
+   "num": "01",
+   "y": 0.12
+  },
+  {
+   "start": 11.9,
+   "end": 16.16,
+   "bold": "«МАМЫР»",
+   "italic": "сауда орталығы",
+   "num": "02",
+   "y": 0.12
+  },
+  {
+   "start": 16.34,
+   "end": 21.27,
+   "bold": "ОҢ ЖАҚТА",
+   "italic": "лифт",
+   "num": "03",
+   "y": 0.12
+  },
+  {
+   "start": 21.32,
+   "end": 23.34,
+   "bold": "3-ҚАБАТ",
+   "italic": "лифтпен",
+   "num": "04",
+   "y": 0.12
+  },
+  {
+   "start": 23.46,
+   "end": 27.61,
+   "bold": "ДӘЛІЗ",
+   "italic": "бойымен тіке",
+   "num": "05",
+   "y": 0.12
+  },
+  {
+   "start": 29.457,
+   "end": 32.46,
+   "bold": "Asyl Ine",
+   "italic": "сізді күтеді",
+   "y": 0.14
+  }
+ ],
+ "sfx": [
+  {
+   "src": "whoosh.wav",
+   "at": 7.58,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 11.7,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 16.14,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 21.12,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 23.26,
+   "volume": 0.35
+  },
+  {
+   "src": "whoosh.wav",
+   "at": 29.257,
+   "volume": 0.35
+  },
+  {
+   "src": "impact.wav",
+   "at": 2.76,
+   "volume": 0.45
+  },
+  {
+   "src": "impact.wav",
+   "at": 27.66,
+   "volume": 0.45
+  }
+ ],
+ "lists": [],
+ "icons": [],
+ "stats": [],
+ "slams": [
+  {
+   "start": 2.76,
+   "end": 4.4399999999999995,
+   "text": "КЕТТІК!"
+  },
+  {
+   "start": 27.66,
+   "end": 29.407,
+   "text": "316",
+   "sub": "кабинет"
+  }
+ ],
+ "endCard": {
+  "at": 32.88,
+  "brand": "Asyl Ine",
+  "tagline": "ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ",
+  "line": "Саин к-сі, 197А · «Мамыр» СО · 3-қабат · 316",
+  "wish": "Біз сізді күтеміз!",
+  "logo": true
+ },
+ "duration": 35.88,
+ "music": {
+  "src": "p22/music.wav",
+  "volume": 0.3,
+  "duckTo": 0.33,
+  "duck": [
+   [
+    -0.02,
+    32.58
+   ]
+  ]
+ }
+}
