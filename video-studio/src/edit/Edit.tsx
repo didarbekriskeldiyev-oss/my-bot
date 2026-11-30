@@ -96,7 +96,13 @@ const cardWindows = (spec: EditSpec) => {
 const Footage: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, children}) => {
   const f = useCurrentFrame();
   if (!spec.v2) return <>{children}</>;
-  return <CardStage k={cardAmount(f / spec.fps, spec.fps, cardWindows(spec))}>{children}</CardStage>;
+  const t = f / spec.fps;
+  // a list over real footage: footage goes into a low card so the panel never covers a face (user 2026-11-30)
+  const onPaper = (x: number) => spec.segs.some((g) => g.video.src === 'bg:green' && x >= g.at && x < g.at + g.dur);
+  const lists = (spec.lists ?? []).filter((w) => !onPaper((w.start + w.end) / 2));
+  const kl = cardAmount(t, spec.fps, lists);
+  if (kl > 0) return <CardStage k={kl} low>{children}</CardStage>;
+  return <CardStage k={cardAmount(t, spec.fps, cardWindows(spec))}>{children}</CardStage>;
 };
 
 /** v2: marks the overlay layer 'paper' while the footage under it is the white stage, so tagged text turns dark. */

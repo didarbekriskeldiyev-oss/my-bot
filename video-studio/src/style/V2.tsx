@@ -54,15 +54,17 @@ export const cardAmount = (t: number, fps: number, wins: {start: number; end: nu
 };
 
 /** Wraps the footage: at k=0 full screen; at k=1 a rounded card in the lower part of a light "paper" stage. */
-export const CardStage: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => {
+/** low: smaller card at the bottom (a list panel sits above it, so it never covers the speaker's face). */
+export const CardStage: React.FC<{k: number; low?: boolean; children: React.ReactNode}> = ({k, low, children}) => {
   const frame = useCurrentFrame();
   if (k <= 0) return <>{children}</>;
-  const s = 1 - 0.36 * k;
+  const s = 1 - (low ? 0.56 : 0.36) * k;
+  const ty = (low ? 510 : 240) * k;
   return (
     <AbsoluteFill style={{background: V2.paper}}>
       <AbsoluteFill style={{background: `radial-gradient(circle at ${85 + 4 * Math.sin(frame / 30)}% 92%, rgba(120,206,183,0.55) 0%, rgba(120,206,183,0) 32%),
         radial-gradient(circle at 8% 8%, rgba(120,206,183,0.25) 0%, rgba(120,206,183,0) 25%)`}} />
-      <AbsoluteFill style={{transform: `translateY(${240 * k}px) scale(${s})`, borderRadius: 64 / s * k, overflow: 'hidden',
+      <AbsoluteFill style={{transform: `translateY(${ty}px) scale(${s})`, borderRadius: 64 / s * k, overflow: 'hidden',
         boxShadow: `0 ${30 * k}px ${80 * k}px rgba(15,31,26,${0.25 * k})`, filter: k < 1 ? `blur(${Math.sin(k * Math.PI) * 6}px)` : undefined}}>
         {children}
       </AbsoluteFill>
