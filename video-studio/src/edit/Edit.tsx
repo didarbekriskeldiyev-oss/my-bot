@@ -88,7 +88,10 @@ const QuietTitle: React.FC<{t: TitleSpec; spec: EditSpec}> = ({t, spec}) => {
 const cardWindows = (spec: EditSpec) => {
   const busy = busyWindows(spec);
   const free = spec.titles.filter((t) => !busy.some((w) => t.start < w.end && w.start < t.end));
-  return free.filter((_, i) => i % 2 === 0).map((t) => ({start: t.start, end: Math.min(t.end, t.start + 3.2)}));
+  // no card over the white stage itself (a white card on white looks empty)
+  const onPaper = (t: number) => spec.segs.some((g) => g.video.src === 'bg:green' && t >= g.at && t < g.at + g.dur);
+  return free.filter((_, i) => i % 2 === 0).filter((t) => !onPaper(t.start + 0.3) && !onPaper(Math.min(t.end, t.start + 3.2) - 0.3))
+    .map((t) => ({start: t.start, end: Math.min(t.end, t.start + 3.2)}));
 };
 const Footage: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, children}) => {
   const f = useCurrentFrame();
