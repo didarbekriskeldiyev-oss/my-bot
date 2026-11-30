@@ -41,6 +41,7 @@ export type EditSpec = {
   bodymaps?: BodyMapSpec[];
   xsections?: XSectionSpec[];
   spines?: SpineSpec[];
+  hook?: {text: string; sub?: string; end?: number};   // big first-second hook (slam) to stop the scroll
   stages?: StageSpec[];
   faces?: FaceSpec[];
   stats?: {start: number; end: number; from: number; to: number; caption: string}[];
@@ -65,6 +66,20 @@ const Clip: React.FC<{s: Seg}> = ({s}) => {
   );
 };
 
+/** One message per screen: a header title is hidden while a list / big word / card / animation panel is on screen. */
+const busyWindows = (spec: EditSpec) => [
+  ...(spec.lists ?? []), ...(spec.slams ?? []), ...(spec.adv ?? []), ...(spec.bodymaps ?? []), ...(spec.spines ?? []),
+  ...(spec.stages ?? []), ...(spec.faces ?? []), ...(spec.xsections ?? []), ...(spec.kaspi ?? []), ...(spec.exercises ?? []),
+  ...(spec.hook ? [{start: 0, end: spec.hook.end ?? 1.6}] : []),
+] as {start: number; end: number}[];
+const QuietTitle: React.FC<{t: TitleSpec; spec: EditSpec}> = ({t, spec}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const now = f / fps;
+  if (busyWindows(spec).some((w) => now >= w.start && now < w.end)) return null;
+  return <Title {...t} />;
+};
+
 const Flash: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{background: '#E8FFF7', opacity: interpolate(f, [0, 5], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />;
@@ -84,7 +99,8 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
       ))}
       <Sequence durationInFrames={fr(spec.endCard.at)}>
         {(spec.stats ?? []).map((st, i) => <Stat key={i} {...st} />)}
-        {spec.titles.map((t, i) => <Title key={i} {...t} />)}
+        {spec.titles.map((t, i) => <QuietTitle key={i} t={t} spec={spec} />)}
+        {spec.hook ? <SlamText start={0} end={spec.hook.end ?? 1.6} text={spec.hook.text} sub={spec.hook.sub} /> : null}
         {(spec.exercises ?? []).map((x, i) => <Exercise key={i} {...x} />)}
         {(spec.lists ?? []).map((x, i) => <ListCard key={i} {...x} />)}
         {(spec.icons ?? []).map((x, i) => <ActivityIcons key={i} {...x} />)}

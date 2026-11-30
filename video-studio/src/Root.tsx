@@ -32,6 +32,8 @@ import {Promo, PromoSpec} from './promo/Promo';
 import {Center, CenterSpec} from './center/Center';
 import centerDemo from './center/demo.json';
 
+/** total length with a short (2 s) end card — people swipe away from long outros */
+const endLen = (s: EditSpec) => Math.min(s.duration, s.endCard.at + 2.0);
 const spec01 = p01 as unknown as EditSpec;
 const spec02 = p02 as unknown as EditSpec;
 const spec03 = p03 as unknown as PromoSpec;
@@ -65,59 +67,59 @@ export const Root = () => (
     <Composition id="AsylDemo" component={AsylDemo} durationInFrames={486} fps={30} width={1080} height={1920} />
     <Composition id="TitlesDemo" component={TitlesDemo} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="P01" component={Edit} defaultProps={{spec: spec01}}
-      durationInFrames={Math.round(spec01.duration * spec01.fps)} fps={spec01.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec01) * spec01.fps)} fps={spec01.fps} width={1080} height={1920} />
     <Composition id="P02" component={Edit} defaultProps={{spec: spec02}}
-      durationInFrames={Math.round(spec02.duration * spec02.fps)} fps={spec02.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec02) * spec02.fps)} fps={spec02.fps} width={1080} height={1920} />
     <Composition id="P03" component={Promo} defaultProps={{spec: spec03}}
       durationInFrames={Math.round(spec03.duration * spec03.fps)} fps={spec03.fps} width={1080} height={1920} />
     <Composition id="P04" component={Edit} defaultProps={{spec: spec04}}
-      durationInFrames={Math.round(spec04.duration * spec04.fps)} fps={spec04.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec04) * spec04.fps)} fps={spec04.fps} width={1080} height={1920} />
     <Composition id="P05" component={Edit} defaultProps={{spec: spec05}}
-      durationInFrames={Math.round(spec05.duration * spec05.fps)} fps={spec05.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec05) * spec05.fps)} fps={spec05.fps} width={1080} height={1920} />
     <Composition id="P06" component={Edit} defaultProps={{spec: spec06}}
-      durationInFrames={Math.round(spec06.duration * spec06.fps)} fps={spec06.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec06) * spec06.fps)} fps={spec06.fps} width={1080} height={1920} />
     <Composition id="P07" component={Edit} defaultProps={{spec: spec07}}
-      durationInFrames={Math.round(spec07.duration * spec07.fps)} fps={spec07.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec07) * spec07.fps)} fps={spec07.fps} width={1080} height={1920} />
     <Composition id="P08" component={Edit} defaultProps={{spec: spec08}}
-      durationInFrames={Math.round(spec08.duration * spec08.fps)} fps={spec08.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec08) * spec08.fps)} fps={spec08.fps} width={1080} height={1920} />
     <Composition id="P09" component={Edit} defaultProps={{spec: spec09}}
-      durationInFrames={Math.round(spec09.duration * spec09.fps)} fps={spec09.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec09) * spec09.fps)} fps={spec09.fps} width={1080} height={1920} />
     <Composition id="P10" component={Edit} defaultProps={{spec: spec10}}
-      durationInFrames={Math.round(spec10.duration * spec10.fps)} fps={spec10.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec10) * spec10.fps)} fps={spec10.fps} width={1080} height={1920} />
     <Composition id="P11" component={Edit} defaultProps={{spec: spec11}}
-      durationInFrames={Math.round(spec11.duration * spec11.fps)} fps={spec11.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec11) * spec11.fps)} fps={spec11.fps} width={1080} height={1920} />
     <Composition id="P12" component={Edit} defaultProps={{spec: spec12}}
-      durationInFrames={Math.round(spec12.duration * spec12.fps)} fps={spec12.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec12) * spec12.fps)} fps={spec12.fps} width={1080} height={1920} />
     <Composition id="P13" component={Edit} defaultProps={{spec: spec13}}
-      durationInFrames={Math.round(spec13.duration * spec13.fps)} fps={spec13.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec13) * spec13.fps)} fps={spec13.fps} width={1080} height={1920} />
     <Composition id="P14" component={Edit} defaultProps={{spec: spec14}}
-      durationInFrames={Math.round(spec14.duration * spec14.fps)} fps={spec14.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec14) * spec14.fps)} fps={spec14.fps} width={1080} height={1920} />
     <Composition id="P15" component={Edit} defaultProps={{spec: spec15}}
-      durationInFrames={Math.round(spec15.duration * spec15.fps)} fps={spec15.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec15) * spec15.fps)} fps={spec15.fps} width={1080} height={1920} />
     <Composition id="P16" component={Edit} defaultProps={{spec: spec16}}
-      durationInFrames={Math.round(spec16.duration * spec16.fps)} fps={spec16.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec16) * spec16.fps)} fps={spec16.fps} width={1080} height={1920} />
     <Composition id="Center" component={Center} defaultProps={{spec: centerDemo as unknown as CenterSpec}}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.spec.duration * props.spec.fps), fps: props.spec.fps})}
       durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="P18" component={Edit} defaultProps={{spec: spec18}}
-      durationInFrames={Math.round(spec18.duration * spec18.fps)} fps={spec18.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec18) * spec18.fps)} fps={spec18.fps} width={1080} height={1920} />
     <Composition id="P19" component={Edit} defaultProps={{spec: spec19}}
-      durationInFrames={Math.round(spec19.duration * spec19.fps)} fps={spec19.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec19) * spec19.fps)} fps={spec19.fps} width={1080} height={1920} />
     <Composition id="P20" component={Edit} defaultProps={{spec: spec20}}
-      durationInFrames={Math.round(spec20.duration * spec20.fps)} fps={spec20.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec20) * spec20.fps)} fps={spec20.fps} width={1080} height={1920} />
     <Composition id="P21" component={Edit} defaultProps={{spec: spec21}}
-      durationInFrames={Math.round(spec21.duration * spec21.fps)} fps={spec21.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec21) * spec21.fps)} fps={spec21.fps} width={1080} height={1920} />
     <Composition id="P22" component={Edit} defaultProps={{spec: spec22}}
-      durationInFrames={Math.round(spec22.duration * spec22.fps)} fps={spec22.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec22) * spec22.fps)} fps={spec22.fps} width={1080} height={1920} />
     <Composition id="P23" component={Edit} defaultProps={{spec: spec23}}
-      durationInFrames={Math.round(spec23.duration * spec23.fps)} fps={spec23.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec23) * spec23.fps)} fps={spec23.fps} width={1080} height={1920} />
     <Composition id="P24" component={Edit} defaultProps={{spec: spec24}}
-      durationInFrames={Math.round(spec24.duration * spec24.fps)} fps={spec24.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec24) * spec24.fps)} fps={spec24.fps} width={1080} height={1920} />
     <Composition id="P25" component={Edit} defaultProps={{spec: spec25}}
-      durationInFrames={Math.round(spec25.duration * spec25.fps)} fps={spec25.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec25) * spec25.fps)} fps={spec25.fps} width={1080} height={1920} />
     <Composition id="P26" component={Edit} defaultProps={{spec: spec26}}
-      durationInFrames={Math.round(spec26.duration * spec26.fps)} fps={spec26.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec26) * spec26.fps)} fps={spec26.fps} width={1080} height={1920} />
     <Composition id="P27" component={Edit} defaultProps={{spec: spec27}}
-      durationInFrames={Math.round(spec27.duration * spec27.fps)} fps={spec27.fps} width={1080} height={1920} />
+      durationInFrames={Math.round(endLen(spec27) * spec27.fps)} fps={spec27.fps} width={1080} height={1920} />
   </>
 );

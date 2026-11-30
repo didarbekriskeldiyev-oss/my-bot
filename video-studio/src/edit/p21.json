@@ -60,13 +60,12 @@
     "from": 23.04
    },
    "video": {
-    "src": "lib/IMG_1889.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
@@ -78,13 +77,12 @@
     "from": 25.72
    },
    "video": {
-    "src": "p09/IMG_2295.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
@@ -96,13 +94,12 @@
     "from": 28.12
    },
    "video": {
-    "src": "p09/NEW2.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
@@ -114,13 +111,12 @@
     "from": 30.68
    },
    "video": {
-    "src": "p09/IMG_2554.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
@@ -132,13 +128,12 @@
     "from": 33.84
    },
    "video": {
-    "src": "p09/IMG_2558.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
@@ -150,13 +145,12 @@
     "from": 36.18
    },
    "video": {
-    "src": "p09/IMG_2556.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },

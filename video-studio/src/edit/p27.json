@@ -161,13 +161,12 @@
     "from": 3.62
    },
    "video": {
-    "src": "lib/IMG_1889.mp4",
-    "from": 0.0,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },

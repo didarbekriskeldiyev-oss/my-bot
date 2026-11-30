@@ -106,13 +106,12 @@
     "from": 14.04
    },
    "video": {
-    "src": "p01/IMG_1865.mp4",
-    "from": 0.3,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
@@ -124,13 +123,12 @@
     "from": 16.5
    },
    "video": {
-    "src": "p01/IMG_1869.mp4",
-    "from": 0.2,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },

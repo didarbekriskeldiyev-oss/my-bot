@@ -109,13 +109,12 @@
     "from": 12.34
    },
    "video": {
-    "src": "p13/BROLL_new.mp4",
-    "from": 1.657,
+    "src": "bg:green",
+    "from": 0,
     "zoom": [
-     1.0,
-     1.06
-    ],
-    "blur": 0
+     1,
+     1
+    ]
    },
    "flash": true
   },
