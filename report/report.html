@@ -1,0 +1,85 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><title>my-bot жоба отчеті</title>
+<style>
+:root{--ink:#2a2420;--gold:#b08a3e;--soft:#f7f2e8;--line:#e3d7bf;--red:#a8322d}
+@page{size:A4;margin:16mm 15mm}
+body{margin:0;background:#fff;color:var(--ink);font:11pt/1.55 'DejaVu Serif',Georgia,serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px}
+.cover{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;padding:40px 32px;text-align:center;margin-bottom:28px;background:var(--soft)}
+.cover .orn{color:var(--gold);letter-spacing:.4em;font-size:12pt}
+.cover h1{font-size:24pt;margin:14px 0 6px;letter-spacing:.02em}
+.cover p{margin:4px 0;color:#6b5d4f}
+h2{color:var(--gold);font-size:15pt;border-bottom:1px solid var(--line);padding-bottom:4px;margin:30px 0 12px;break-after:avoid}
+h2::before{content:"◆ ";font-size:10pt;vertical-align:2px}
+table{border-collapse:collapse;width:100%;font-size:10pt}
+td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+figure{margin:16px 0;text-align:center;break-inside:avoid}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:9.5pt;color:#6b5d4f;margin-top:6px;font-style:italic}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.row figure{flex:1 1 220px;margin:8px 0}.row img{max-height:340px;width:auto}
+.warn{border-left:4px solid var(--red);background:#fbeeed;padding:10px 14px;margin:12px 0;break-inside:avoid}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:9.5pt;background:var(--soft);padding:1px 4px;border-radius:3px}
+.foot{text-align:center;color:var(--gold);margin-top:36px;letter-spacing:.4em}
+</style></head><body><div class="wrap">
+
+<div class="cover">
+<div class="orn">❖ ❖ ❖</div>
+<h1>Telegram AI-бот жобасы<br>бойынша отчет</h1>
+<p>Репозиторий: <b>my-bot</b> · Файл: <code>bot.py</code></p>
+<p>Күні: 30.11.2026</p>
+<div class="orn">❖ ❖ ❖</div>
+</div>
+
+<h2>1. Жобаның мақсаты</h2>
+<p>Жоба — пайдаланушының сұрағына жасанды интеллект арқылы жылы, эмоциялы мұғалім мәнерінде жауап беретін Telegram-бот. Пайдаланушы жауаптың форматын өзі таңдайды: <b>қысқа</b> немесе <b>толық түсіндірумен</b>.</p>
+
+<h2>2. Қолданылған технологиялар</h2>
+<table>
+<tr><th>Құрал</th><th>Қызметі</th></tr>
+<tr><td>Python</td><td>Негізгі бағдарламалау тілі</td></tr>
+<tr><td>python-telegram-bot</td><td>Telegram API-мен жұмыс: командалар, хабарламалар, inline-батырмалар</td></tr>
+<tr><td>openai (OpenRouter арқылы)</td><td>AI-модельге (<code>gpt-5-mini</code>) сұрау жіберу</td></tr>
+<tr><td>Procfile</td><td><code>worker: python bot.py</code> — хостингте (Heroku/Railway) іске қосу</td></tr>
+</table>
+
+<h2>3. Жұмыс алгоритмі</h2>
+<ol>
+<li>Пайдаланушы <code>/start</code> жазады — бот сәлемдеседі.</li>
+<li>Пайдаланушы сұрақ жазады — бот оны <code>user_data</code>-ға сақтап, «Қысқа 📝 / Ұзақ 📚» батырмаларын шығарады.</li>
+<li>Батырма басылғанда бот промпт құрып, AI-модельге жібереді.</li>
+<li>Жауапқа кездейсоқ эмодзи қосылып (<code>add_flair</code>), хабарлама жаңартылады.</li>
+<li>Қате болса — «Қате 😢: …» деген хабар шығады.</li>
+</ol>
+
+<h2>4. Бот жұмысының скриншоттары</h2>
+<div class="row">
+<figure><img src="img/chat1.png"><figcaption>1-сурет. /start командасы</figcaption></figure>
+<figure><img src="img/chat2.png"><figcaption>2-сурет. Жауап форматын таңдау</figcaption></figure>
+</div>
+<div class="row">
+<figure><img src="img/chat3.png"><figcaption>3-сурет. AI жауабы және келесі сұрақ</figcaption></figure>
+<figure><img src="img/chat4.png"><figcaption>4-сурет. Қате жағдайындағы хабарлама</figcaption></figure>
+</div>
+<p style="font-size:9.5pt;color:#6b5d4f">Ескерту: чат скриншоттары — кодтағы мәтіндер негізінде жасалған интерфейс макеттері; AI жауабының мәтіні мысал ретінде берілген.</p>
+
+<h2>5. Бағдарлама коды</h2>
+<figure><img src="img/code1.png"><figcaption>5-сурет. Кітапханаларды қосу және баптау (кілттер жасырылған)</figcaption></figure>
+<figure><img src="img/code2.png"><figcaption>6-сурет. /start және жауап форматын таңдау функциялары</figcaption></figure>
+<figure><img src="img/code3.png"><figcaption>7-сурет. AI-дан жауап алу функциясы</figcaption></figure>
+<figure><img src="img/code4.png"><figcaption>8-сурет. Ботты іске қосу</figcaption></figure>
+
+<h2>6. Анықталған кемшіліктер және ұсыныстар</h2>
+<div class="warn"><b>Маңызды:</b> <code>bot.py</code> ішінде OpenRouter API кілті мен Telegram токені ашық жазылған және GitHub-қа жүктелген. Оларды дереу ауыстыру (revoke) керек, ал кодта <code>os.environ</code> арқылы алу қажет.</div>
+<table>
+<tr><th>Мәселе</th><th>Ұсыныс</th></tr>
+<tr><td><code>openai.ChatCompletion</code> — ескі API (openai&lt;1.0)</td><td><code>requirements.txt</code>-те нұсқаны бекіту немесе жаңа <code>OpenAI()</code> клиентіне көшу</td></tr>
+<tr><td>Синхронды AI сұрауы async функцияда</td><td>Асинхронды клиент немесе <code>asyncio.to_thread</code> қолдану</td></tr>
+<tr><td><code>user_data["question"]</code> жоқ болса KeyError</td><td><code>.get()</code> арқылы тексеру</td></tr>
+<tr><td><code>requirements.txt</code> жоқ</td><td>Тәуелділіктер тізімін қосу</td></tr>
+<tr><td>Қате мәтіні пайдаланушыға толық көрсетіледі</td><td>Қысқа хабар шығарып, толық қатені логқа жазу</td></tr>
+</table>
+
+<h2>7. Қорытынды</h2>
+<p>Бот негізгі функцияларды орындайды: сұрақ қабылдайды, жауап форматын таңдатады және AI арқылы мұғалім мәнерінде жауап береді. Жоба қарапайым әрі түсінікті құрылымда жазылған. Келесі қадам — құпия кілттерді қорғау, тәуелділіктерді ретке келтіру және қателерді өңдеуді жақсарту.</p>
+<div class="foot">❖ ❖ ❖</div>
+</div></body></html>
