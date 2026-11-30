@@ -103,7 +103,9 @@ const Footage: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, c
 const PaperMark: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, children}) => {
   const f = useCurrentFrame(); const t = f / spec.fps;
   const seg = spec.segs.find((s) => t >= s.at && t < s.at + s.dur);
-  const paper = !!spec.v2 && seg?.video.src === 'bg:green' && cardAmount(t, spec.fps, cardWindows(spec)) === 0;
+  // full-screen white cards (AdvCard, Kaspi, cross-section) also need dark subtitles
+  const fullWhite = [...(spec.adv ?? []), ...(spec.kaspi ?? []), ...(spec.xsections ?? [])].some((w) => t >= w.start && t < w.end);
+  const paper = !!spec.v2 && (fullWhite || (seg?.video.src === 'bg:green' && cardAmount(t, spec.fps, cardWindows(spec)) === 0));
   return <AbsoluteFill className={paper ? 'paper' : undefined}>{children}</AbsoluteFill>;
 };
 

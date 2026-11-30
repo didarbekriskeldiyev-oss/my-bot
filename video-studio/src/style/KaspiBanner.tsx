@@ -33,13 +33,13 @@ export const KaspiBanner: React.FC<KaspiSpec> = ({start, end, numbersAt, darkAt,
   if (!dark) {
     const nums = sp(numbersAt, 8);
     return (
-      <AbsoluteFill style={{background: RED, opacity: out, clipPath: `circle(${interpolate(enter, [0, 1], [0, 150])}% at 50% 50%)`}}>
+      <AbsoluteFill data-bg style={{background: RED, opacity: out, clipPath: `circle(${interpolate(enter, [0, 1], [0, 150])}% at 50% 50%)`}}>
         <div style={{position: 'absolute', top: 470, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          <Img src={staticFile('kaspi/logo_white.png')} style={{width: logoW, height: kaspiAssets.logo_white.h * k,
+          <Img data-darkimg src={staticFile('kaspi/logo_white.png')} style={{width: logoW, height: kaspiAssets.logo_white.h * k,
             transform: `scale(${interpolate(enter, [0, 1], [0.5, 1])})`}} />
           <div style={{display: 'flex', alignItems: 'center', marginTop: 100, opacity: nums,
             transform: `scale(${interpolate(nums, [0, 1], [2.4, 1])})`}}>
-            <span style={rubik(250)}>0</span><Star size={70} /><span style={rubik(250)}>0</span><Star size={70} /><span style={rubik(250)}>24</span>
+            <span data-ink style={rubik(250)}>0</span><Star size={70} /><span data-ink style={rubik(250)}>0</span><Star size={70} /><span data-ink style={rubik(250)}>24</span>
           </div>
         </div>
         <AbsoluteFill style={{background: '#fff', opacity: flash}} />
@@ -56,7 +56,7 @@ export const KaspiBanner: React.FC<KaspiSpec> = ({start, end, numbersAt, darkAt,
     </g>
   );
   return (
-    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, #4A0E05 0%, ${DARK} 60%)`, opacity: out}}>
+    <AbsoluteFill data-bg style={{background: `radial-gradient(circle at 50% 45%, #4A0E05 0%, ${DARK} 60%)`, opacity: out}}>
       <svg width="1080" height="1920" style={{position: 'absolute'}}>
         <defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFD2B8" /><stop offset="0.45" stopColor={RED} /><stop offset="1" stopColor="#5A0D04" /></linearGradient></defs>
         {ring(-40, 200, 420, -25, 0)}{ring(1130, 1760, 460, 20, 1)}
@@ -64,11 +64,11 @@ export const KaspiBanner: React.FC<KaspiSpec> = ({start, end, numbersAt, darkAt,
       <div style={{position: 'absolute', top: 470, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 28, opacity: d}}>
           <Img src={staticFile('kaspi/icon_red.png')} style={{width: 150, height: 150}} />
-          <Img src={staticFile('kaspi/text_white.png')} style={{height: 93}} />
+          <Img data-darkimg src={staticFile('kaspi/text_white.png')} style={{height: 93}} />
         </div>
         <div style={{display: 'flex', alignItems: 'baseline', gap: 24, marginTop: 80, opacity: d, transform: `scale(${interpolate(d, [0, 1], [1.6, 1])})`}}>
-          <span style={{...rubik(300), textShadow: `0 0 ${30 + glow * 40}px rgba(241,70,53,${0.4 + glow * 0.3})`}}>24</span>
-          <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 130, color: T.white}}>ай</span>
+          <span data-ink style={{...rubik(300), textShadow: `0 0 ${30 + glow * 40}px rgba(241,70,53,${0.4 + glow * 0.3})`}}>24</span>
+          <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 130, color: T.white}} data-accent>ай</span>
         </div>
         <div style={{marginTop: 50, background: RED, borderRadius: 24, padding: '14px 44px', opacity: z, transform: `scale(${interpolate(z, [0, 1], [0.4, 1])})`}}>
           <span style={{...rubik(80)}}>0% · пайызсыз</span>

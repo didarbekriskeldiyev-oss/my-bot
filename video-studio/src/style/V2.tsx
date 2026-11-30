@@ -89,5 +89,8 @@ export const PAPER_CSS = `
 .v2 [data-bg] [data-accent], .v2 .paper [data-accent] { color: ${V2.accent} !important; text-shadow: none !important; }
 .v2 [data-logo] { background: #1A6C56; padding: 56px 64px 48px; border-radius: 24px; box-shadow: 0 24px 60px rgba(15,31,26,0.25); }  /* green box behind the white logo (user 2026-11-30) */
 .v2 [data-vignette] { display: none !important; }
+.v2 [data-bg] [data-inksvg] { fill: ${V2.ink} !important; }
+.v2 [data-bg] [data-inkline] { stroke: ${V2.ink} !important; }
+.v2 [data-bg] [data-darkimg] { filter: brightness(0) !important; }
 .v2 [data-panel] { background: radial-gradient(circle at 50% 40%, #1F8A70 0%, #0E5A47 70%, #0B4A3C 100%) !important; }
 `;

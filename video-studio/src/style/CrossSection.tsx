@@ -62,14 +62,14 @@ export const CrossSection: React.FC<XSectionSpec> = ({start, end, placeAt, sucti
     const p = sp(at, 12);
     return labels ? (
       <g opacity={p} transform={`translate(${(1 - p) * 60} 0)`}>
-        <line x1="720" y1={y} x2="780" y2={y} stroke={T.white} strokeWidth="3" />
+        <line data-inkline x1="720" y1={y} x2="780" y2={y} stroke={T.white} strokeWidth="3" />
         <rect x="780" y={y - 32} width="200" height="64" rx="32" fill="rgba(6,40,33,0.88)" stroke={T.mint} strokeWidth="3" />
         <text x="880" y={y + 12} textAnchor="middle" fontFamily={T.sans} fontWeight={800} fontSize="34" fill={T.white}>{txt}</text>
       </g>
     ) : null;
   };
   return (
-    <AbsoluteFill style={{opacity: out * a, background: 'radial-gradient(circle at 50% 45%, #2A2420 0%, #0E0B0A 75%)'}}>
+    <AbsoluteFill data-bg style={{opacity: out * a, background: 'radial-gradient(circle at 50% 45%, #2A2420 0%, #0E0B0A 75%)'}}>
       <svg width="1080" height="1920" viewBox="0 0 1080 1920">
         <defs>
           <clipPath id="xs-block"><rect x={X0} y="300" width={X1 - X0} height={yBottom - 300} rx="40" /></clipPath>
