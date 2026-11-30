@@ -392,11 +392,11 @@ export const BrandEnd: React.FC<{line: string; wish: string; kaspi?: boolean}> =
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const b = spring({frame: f - 24, fps, config: {damping: 14}});
   return (
-    <AbsoluteFill style={{background: T.greenDeep, alignItems: 'center'}}>
+    <AbsoluteFill data-bg style={{background: T.greenDeep, alignItems: 'center'}}>
       <Particles />
       <div style={{position: 'absolute', top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <LogoAnim width={860} startFrame={2} />
-        <div style={{...sans(50, T.white), marginTop: 70, opacity: b, transform: `translateY(${(1 - b) * 30}px)`, textAlign: 'center',
+        <div data-logo><LogoAnim width={860} startFrame={2} /></div>
+        <div data-ink style={{...sans(50, T.white), marginTop: 70, opacity: b, transform: `translateY(${(1 - b) * 30}px)`, textAlign: 'center',
           whiteSpace: 'normal', width: 820, lineHeight: 1.25}}>{line}</div>
         {kaspi ? (
           <div style={{marginTop: 40, display: 'flex', alignItems: 'center', gap: 26, background: KASPI_RED, borderRadius: 26,
@@ -404,7 +404,7 @@ export const BrandEnd: React.FC<{line: string; wish: string; kaspi?: boolean}> =
             <KaspiLogo width={300} /><span style={rubik(64)}>0·0·24</span>
           </div>
         ) : null}
-        <div style={{...serif(78), marginTop: 30, opacity: b}}>{wish}</div>
+        <div data-accent style={{...serif(78), marginTop: 30, opacity: b}}>{wish}</div>
       </div>
     </AbsoluteFill>
   );

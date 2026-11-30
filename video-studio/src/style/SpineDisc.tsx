@@ -37,10 +37,10 @@ export const SpineDisc: React.FC<SpineSpec> = ({start, end, bold, italic, painAt
     <AbsoluteFill style={{opacity: out}}>
       <div style={{position: 'absolute', top: 230, width: '100%', textAlign: 'center', whiteSpace: 'nowrap', opacity: a,
         transform: `scale(${interpolate(a, [0, 1], [1.4, 1])})`, textShadow: '0 4px 20px rgba(0,0,0,0.55)'}}>
-        <span style={{fontFamily: T.sans, fontWeight: 800, fontSize: hs, color: T.white}}>{bold}</span>
-        <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: hs, color: T.mint, marginLeft: 22}}>{italic}</span>
+        <span data-ink style={{fontFamily: T.sans, fontWeight: 800, fontSize: hs, color: T.white}}>{bold}</span>
+        <span data-accent style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: hs, color: T.mint, marginLeft: 22}}>{italic}</span>
       </div>
-      <div style={{position: 'absolute', left: 140, top: 380, width: 800, height: 960, borderRadius: 60, overflow: 'hidden',
+      <div data-panel style={{position: 'absolute', left: 140, top: 380, width: 800, height: 960, borderRadius: 60, overflow: 'hidden',
         background: 'radial-gradient(circle at 50% 40%, rgba(31,138,112,0.55), rgba(6,40,33,0.88))', border: `4px solid ${T.mint}`,
         transform: `translateX(${shake}px) scale(${interpolate(a, [0, 1], [0.85, 1])})`, opacity: a, boxShadow: '0 20px 60px rgba(0,0,0,0.45)'}}>
         <svg viewBox="0 0 400 480" width="800" height="960">

@@ -28,7 +28,7 @@ export const ListCard: React.FC<ListSpec> = ({start, end, bold, italic, icon, it
         {/[?!]$/.test(italic || bold) ? null : <span style={{color: T.mint, fontSize: hs}}>.</span>}
         </div>
       </div>
-      <div style={{position: 'absolute', left: 70, right: 70, top: 430, padding: '34px 38px', borderRadius: 40,
+      <div data-panel style={{position: 'absolute', left: 70, right: 70, top: 430, padding: '34px 38px', borderRadius: 40,
         background: 'rgba(6,40,33,0.72)', border: '3px solid rgba(120,206,183,0.45)', backdropFilter: 'blur(6px)',
         transform: `translateY(${(1 - panel) * 120}px)`, opacity: panel}}>
         {items.map((it, i) => {

@@ -30,7 +30,7 @@ const WordView: React.FC<{w: Word; t: number; fps: number; frame: number}> = ({w
   };
   if (style === 'accent') {
     const p = interpolate(frame - appearFrame, [3, 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    return <span style={{...base, fontFamily: T.serif, fontStyle: 'italic', fontWeight: 600, color: T.mint, fontSize: '1.08em'}}>
+    return <span data-accent style={{...base, fontFamily: T.serif, fontStyle: 'italic', fontWeight: 600, color: T.mint, fontSize: '1.08em'}}>
       {w.text}<Underline progress={p} /></span>;
   }
   if (style === 'box') {
@@ -59,7 +59,7 @@ export const Subtitles: React.FC<{phrases: Phrase[]}> = ({phrases}) => {
   return (
     <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center'}}>
       <div style={{position: 'absolute', top: height * T.subY, transform: 'translateY(-50%)', width: '86%',
-        textAlign: 'center', fontFamily: T.sans, fontWeight: 800, fontSize: ph.big ? T.subSize * 1.45 : T.subSize, color: T.white, lineHeight: 1.3}}>
+        textAlign: 'center', fontFamily: T.sans, fontWeight: 800, fontSize: ph.big ? T.subSize * 1.45 : T.subSize, color: T.white, lineHeight: 1.3}} data-ink>
         {shown.map((w, i) => <WordView key={i} w={w} t={t} fps={fps} frame={frame} />)}
         {ph.dot && allShown ? <span style={{color: T.mint, marginLeft: -6}}>.</span> : null}
       </div>

@@ -15,7 +15,7 @@ import {CrossSection, XSectionSpec} from '../style/CrossSection';
 import {SpineDisc, SpineSpec} from '../style/SpineDisc';
 import {StageAnim, StageSpec} from '../style/StageAnim';
 import {FaceNerve, FaceSpec} from '../style/FaceNerve';
-import {TriTitle, CardStage, cardAmount} from '../style/V2';
+import {TriTitle, CardStage, cardAmount, Paper, PAPER_CSS} from '../style/V2';
 
 ensureFonts();
 
@@ -52,10 +52,11 @@ export type EditSpec = {
   endCard: {at: number; brand: string; tagline: string; line: string; wish: string; logo?: boolean; kaspi?: boolean};
 };
 
-const Clip: React.FC<{s: Seg}> = ({s}) => {
+const Clip: React.FC<{s: Seg; v2?: boolean}> = ({s, v2}) => {
   const f = useCurrentFrame();
   if (s.video.card) return <ReviewClip src={s.video.src} from={s.video.from} card={s.video.card} shake={s.video.shake} />;
   // 'bg:green' = no footage, branded animated background (used when there is no fresh B-roll left)
+  if (s.video.src === 'bg:green' && v2) return <Paper />;
   if (s.video.src === 'bg:green') return <AbsoluteFill style={{background: `radial-gradient(circle at ${50 + 10 * Math.sin(f / 40)}% 40%, #22947A 0%, #156E5A 50%, #0B3F33 100%)`}} />;
   const {fps} = useVideoConfig();
   const [z0, z1] = s.video.zoom ?? [1, 1];
@@ -72,6 +73,7 @@ const Clip: React.FC<{s: Seg}> = ({s}) => {
 const busyWindows = (spec: EditSpec) => [
   ...(spec.lists ?? []), ...(spec.slams ?? []), ...(spec.adv ?? []), ...(spec.bodymaps ?? []), ...(spec.spines ?? []),
   ...(spec.stages ?? []), ...(spec.faces ?? []), ...(spec.xsections ?? []), ...(spec.kaspi ?? []), ...(spec.exercises ?? []),
+  ...(spec.icons ?? []),
   ...(spec.hook ? [{start: 0, end: spec.hook.end ?? 1.6}] : []),
 ] as {start: number; end: number}[];
 const QuietTitle: React.FC<{t: TitleSpec; spec: EditSpec}> = ({t, spec}) => {
@@ -94,6 +96,14 @@ const Footage: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, c
   return <CardStage k={cardAmount(f / spec.fps, spec.fps, cardWindows(spec))}>{children}</CardStage>;
 };
 
+/** v2: marks the overlay layer 'paper' while the footage under it is the white stage, so tagged text turns dark. */
+const PaperMark: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, children}) => {
+  const f = useCurrentFrame(); const t = f / spec.fps;
+  const seg = spec.segs.find((s) => t >= s.at && t < s.at + s.dur);
+  const paper = !!spec.v2 && seg?.video.src === 'bg:green' && cardAmount(t, spec.fps, cardWindows(spec)) === 0;
+  return <AbsoluteFill className={paper ? 'paper' : undefined}>{children}</AbsoluteFill>;
+};
+
 const Flash: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{background: '#E8FFF7', opacity: interpolate(f, [0, 5], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />;
@@ -103,11 +113,12 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
   const {fps} = spec;
   const fr = (t: number) => Math.round(t * fps);
   return (
-    <AbsoluteFill style={{background: '#000'}}>
+    <AbsoluteFill style={{background: '#000'}} className={spec.v2 ? 'v2' : undefined}>
+      {spec.v2 ? <style>{PAPER_CSS}</style> : null}
       <Footage spec={spec}>
       {spec.segs.map((s, i) => (
         <Sequence key={i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at))}>
-          <Clip s={s} />
+          <Clip s={s} v2={spec.v2} />
           {s.flash ? <Flash /> : null}
         </Sequence>
       ))}
@@ -118,6 +129,7 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
         </Sequence>
       ) : null)}
       <Sequence durationInFrames={fr(spec.endCard.at)}>
+      <PaperMark spec={spec}>
         {(spec.stats ?? []).map((st, i) => <Stat key={i} {...st} />)}
         {spec.titles.map((t, i) => <QuietTitle key={i} t={t} spec={spec} />)}
         {spec.hook ? <SlamText start={0} end={spec.hook.end ?? 1.6} text={spec.hook.text} sub={spec.hook.sub} /> : null}
@@ -135,6 +147,7 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
         {(spec.faces ?? []).map((x, i) => <FaceNerve key={i} {...x} />)}
         {(spec.kaspi ?? []).map((x, i) => <KaspiBanner key={i} {...x} />)}
         <Subtitles phrases={spec.phrases} />
+      </PaperMark>
       </Sequence>
       <Sequence from={fr(spec.endCard.at)}>
         {spec.endCard.logo ? <BrandEnd line={spec.endCard.line} wish={spec.endCard.wish} kaspi={spec.endCard.kaspi} /> : <EndCard {...spec.endCard} />}

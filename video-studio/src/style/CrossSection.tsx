@@ -116,8 +116,8 @@ export const CrossSection: React.FC<XSectionSpec> = ({start, end, placeAt, sucti
       {bold ? (
         <div style={{position: 'absolute', top: 200, width: '100%', textAlign: 'center', whiteSpace: 'nowrap', textShadow: '0 4px 20px rgba(0,0,0,0.6)',
           opacity: a, transform: `scale(${interpolate(a, [0, 1], [1.3, 1])})`}}>
-          <span style={{fontFamily: T.sans, fontWeight: 800, fontSize: 84, color: T.white}}>{bold}</span>
-          {italic ? <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 84, color: T.mint, marginLeft: 20}}>{italic}</span> : null}
+          <span data-ink style={{fontFamily: T.sans, fontWeight: 800, fontSize: 84, color: T.white}}>{bold}</span>
+          {italic ? <span data-accent style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 84, color: T.mint, marginLeft: 20}}>{italic}</span> : null}
         </div>
       ) : null}
     </AbsoluteFill>

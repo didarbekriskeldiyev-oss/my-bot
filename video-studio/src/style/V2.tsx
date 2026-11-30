@@ -68,3 +68,25 @@ export const CardStage: React.FC<{k: number; children: React.ReactNode}> = ({k, 
     </AbsoluteFill>
   );
 };
+
+/** White "paper" stage used instead of the old green background (user 2026-11-30: «енді бүкіл фондар ақ болады»). */
+export const Paper: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: V2.paper}}>
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${85 + 4 * Math.sin(frame / 30)}% 92%, rgba(120,206,183,0.55) 0%, rgba(120,206,183,0) 32%),
+        radial-gradient(circle at 8% 8%, rgba(120,206,183,0.25) 0%, rgba(120,206,183,0) 25%)`}} />
+    </AbsoluteFill>
+  );
+};
+
+/** CSS that recolours tagged text on white: data-ink -> dark, data-accent -> green, data-bg -> paper, data-logo -> dark logo. */
+export const PAPER_CSS = `
+.v2 [data-bg] { background: ${V2.paper} radial-gradient(circle at 85% 92%, rgba(120,206,183,0.55) 0%, rgba(120,206,183,0) 32%) !important; }
+.v2 [data-bg] [data-ink], .v2 .paper [data-ink] { color: ${V2.ink} !important; text-shadow: none !important; }
+.v2 .paper [data-ink] span { text-shadow: none !important; }
+.v2 [data-bg] [data-accent], .v2 .paper [data-accent] { color: ${V2.accent} !important; text-shadow: none !important; }
+.v2 [data-logo] { filter: invert(1) hue-rotate(180deg) brightness(0.85); }
+.v2 [data-vignette] { display: none !important; }
+.v2 [data-panel] { background: radial-gradient(circle at 50% 40%, #1F8A70 0%, #0E5A47 70%, #0B4A3C 100%) !important; }
+`;

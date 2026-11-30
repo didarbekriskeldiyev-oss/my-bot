@@ -56,20 +56,20 @@ export const AdvCard: React.FC<AdvSpec> = ({start, end, num, big, unit, title, i
   const ts = Math.min(big ? 84 : 110, 1000 / (0.68 * (title.length + italic.length + 1)));  // one line, always fits
   const n = big && /^\d+$/.test(big) ? Math.round(interpolate(t - start - 0.1, [0, 0.6], [1, Number(big)], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) : big;
   return (
-    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 42%, #1F8A70 0%, ${T.greenDeep} 55%, #0B4A3C 100%)`, opacity: out}}>
+    <AbsoluteFill data-bg style={{background: `radial-gradient(circle at 50% 42%, #1F8A70 0%, ${T.greenDeep} 55%, #0B4A3C 100%)`, opacity: out}}>
       <div style={{position: 'absolute', top: 430, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
-        <div style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 70, color: T.mint, opacity: a}}>{num}</div>
+        <div data-accent style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 70, color: T.mint, opacity: a}}>{num}</div>
         {big ? (
           <div style={{display: 'flex', alignItems: 'baseline', gap: 18, transform: `scale(${interpolate(b, [0, 1], [2, 1])})`, opacity: b}}>
-            <span style={{fontFamily: 'Rubik', fontWeight: 800, fontSize: 300, color: T.white, lineHeight: 1}}>{n}</span>
-            {unit ? <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 110, color: T.mint}}>{unit}</span> : null}
+            <span data-ink style={{fontFamily: 'Rubik', fontWeight: 800, fontSize: 300, color: T.white, lineHeight: 1}}>{n}</span>
+            {unit ? <span data-accent style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 110, color: T.mint}}>{unit}</span> : null}
           </div>
         ) : null}
         <div style={{marginTop: big ? 40 : 60, opacity: c, transform: `translateY(${(1 - c) * 40}px)`, whiteSpace: 'nowrap'}}>
-          <span style={{fontFamily: T.sans, fontWeight: 800, fontSize: ts, color: T.white}}>{title}</span>
-          <span style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: ts, color: T.mint, marginLeft: 20}}>{italic}</span>
+          <span data-ink style={{fontFamily: T.sans, fontWeight: 800, fontSize: ts, color: T.white}}>{title}</span>
+          <span data-accent style={{fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: ts, color: T.mint, marginLeft: 20}}>{italic}</span>
         </div>
-        <div style={{marginTop: 34, width: 900, fontFamily: T.sans, fontWeight: big ? 700 : 800, fontSize: big ? 46 : 66, lineHeight: 1.25,
+        <div data-ink style={{marginTop: 34, width: 900, fontFamily: T.sans, fontWeight: big ? 700 : 800, fontSize: big ? 46 : 66, lineHeight: 1.25,
           color: big ? '#D7EFE7' : T.white, opacity: c, transform: `translateY(${(1 - c) * 30}px)`}}>{line}</div>
       </div>
       <AbsoluteFill style={{background: '#E8FFF7', opacity: flash}} />
@@ -91,14 +91,14 @@ export const SlamText: React.FC<SlamSpec> = ({start, end, text, sub}) => {
   const size = Math.min(150, 900 / (0.92 * text.length));  // wide Kazakh caps must fit
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 55%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.45) 100%)'}} />
+      <AbsoluteFill data-vignette style={{background: 'radial-gradient(circle at 50% 55%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.45) 100%)'}} />
       <div style={{position: 'absolute', top: 1050, width: '100%', textAlign: 'center',
         transform: `translate(${Math.sin(d * 95) * shake}px, ${Math.cos(d * 80) * shake * 0.6}px) scale(${interpolate(p, [0, 1], [3, 1])}) rotate(${interpolate(p, [0, 1], [-6, -2])}deg)`,
         opacity: interpolate(p, [0, 0.3], [0, 1], {extrapolateRight: 'clamp'})}}>
         <span style={{display: 'inline-block', background: T.green, padding: '6px 34px 14px', borderRadius: 18, border: `6px solid ${T.mint}`,
           fontFamily: T.sans, fontWeight: 800, fontSize: size, color: T.white, lineHeight: 1.05, whiteSpace: 'nowrap',
           boxShadow: '0 18px 50px rgba(0,0,0,0.55)'}}>{text}</span>
-        {sub ? <div style={{marginTop: 14, fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 52, color: T.mint,
+        {sub ? <div data-accent style={{marginTop: 14, fontFamily: T.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 52, color: T.mint,
           textShadow: '0 4px 16px rgba(0,0,0,0.7)'}}>{sub}</div> : null}
       </div>
       <AbsoluteFill style={{background: '#FFFFFF', opacity: flash}} />
