@@ -1667,149 +1667,149 @@
  ],
  "sfx": [
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 0,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 5.688,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 10.47,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 13.47,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 19.48,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 39.49,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 52.7,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 68.24,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 77.234,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 32.96,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 42.34,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 60.21,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 29.737,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 33.5,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 34.46,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 35.84,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 38.04,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 43.21,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 45.17,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 47.59,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 49.05,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 61.56,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 62.9,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 64.4,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 65.74,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 8.22,
-   "volume": 0.45
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 23.72,
-   "volume": 0.45
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 71.91,
-   "volume": 0.45
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 30.92,
-   "volume": 0.45
+   "volume": 0.5
   }
  ],
  "lists": [

@@ -1009,89 +1009,89 @@
  ],
  "sfx": [
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 39.91,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 45.79,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 48.37,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 13.32,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 24.94,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 3.86,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 14.87,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 15.23,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 27.87,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 30.27,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 32.83,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 38.33,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 4.11,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 6.87,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 11.19,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 3.16,
-   "volume": 0.45
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 16.56,
-   "volume": 0.45
+   "volume": 0.5
   }
  ],
  "lists": [

@@ -180,9 +180,9 @@ spec['kaspi'] = [dict(start=at(A5, '0024') - 0.12, end=at(A5, 'сол') - 0.05, 
 starts = [t['start'] for t in spec['titles'][1:]] + [x['start'] for x in spec['lists']] + [x['start'] for x in spec['stages']]
 pops = [it['at'] for l in spec['lists'] for it in l['items']]
 hits = [x['start'] for x in spec['adv']] + [x['start'] for x in spec['slams']] + [spec['kaspi'][0]['start']]
-spec['sfx'] = [{'src': 'whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 0.35} for s in starts] + \
-              [{'src': 'pop.wav', 'at': round(p, 3), 'volume': 0.4} for p in pops] + \
-              [{'src': 'impact.wav', 'at': round(h, 3), 'volume': 0.45} for h in hits]
+spec['sfx'] = [{'src': 'sfx/soft_whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 0.5} for s in starts] + \
+              [{'src': 'sfx/soft_pop.wav', 'at': round(p, 3), 'volume': 0.5} for p in pops] + \
+              [{'src': 'sfx/soft_chime.wav', 'at': round(h, 3), 'volume': 0.5} for h in hits]
 end_at = round(T + 0.3, 3)
 spec['endCard'] = {'at': end_at, 'brand': 'Asyl Ine', 'tagline': 'ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ',
                    'line': '24 айға пайызсыз бөліп төлеу', 'wish': 'Деніңіз сау болсын!', 'logo': True, 'kaspi': True}

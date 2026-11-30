@@ -151,9 +151,9 @@ spec['slams'] = [dict(start=at(Z, 'шұғыл'), end=at(Z, 'asyl') - 0.05, text=
 starts = [t['start'] for t in spec['titles'][1:]] + [x['start'] for x in spec['faces']]
 pops = [l['at'] for f in spec['faces'] for l in f.get('labels', [])]
 hits = [x['start'] for x in spec['slams']]
-spec['sfx'] = [{'src': 'whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 0.35} for s in starts] + \
-              [{'src': 'pop.wav', 'at': round(p, 3), 'volume': 0.4} for p in pops] + \
-              [{'src': 'impact.wav', 'at': round(h, 3), 'volume': 0.45} for h in hits]
+spec['sfx'] = [{'src': 'sfx/soft_whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 0.5} for s in starts] + \
+              [{'src': 'sfx/soft_pop.wav', 'at': round(p, 3), 'volume': 0.5} for p in pops] + \
+              [{'src': 'sfx/soft_chime.wav', 'at': round(h, 3), 'volume': 0.5} for h in hits]
 end_at = round(T + 0.3, 3)
 spec['endCard'] = {'at': end_at, 'brand': 'Asyl Ine', 'tagline': 'ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ',
                    'line': 'Бет жүйкесі — маман кеңесі', 'wish': 'Деніңіз сау болсын!', 'logo': True}

@@ -858,59 +858,59 @@
  ],
  "sfx": [
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 8.51,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 22.39,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 31.05,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 37.66,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 5.43,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "whoosh.wav",
+   "src": "sfx/soft_whoosh.wav",
    "at": 12.45,
-   "volume": 0.35
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 14.7,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 15.8,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 17.99,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "pop.wav",
+   "src": "sfx/soft_pop.wav",
    "at": 20.078,
-   "volume": 0.4
+   "volume": 0.5
   },
   {
-   "src": "impact.wav",
+   "src": "sfx/soft_chime.wav",
    "at": 28.87,
-   "volume": 0.45
+   "volume": 0.5
   }
  ],
  "lists": [],
