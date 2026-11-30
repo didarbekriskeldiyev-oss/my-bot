@@ -23,8 +23,9 @@ export const TriTitle: React.FC<{start: number; end: number; bold: string; itali
   const big = interpolate(f, [d1, d1 + 6], [0, 1], clamp);
   const acc = interpolate(f, [d1 + 5, d1 + 5 + Math.max(8, (italic?.length ?? 0) * 1.2)], [0, 1], clamp);   // handwriting reveal
   const word = bold.toUpperCase();
-  const size = Math.min(150, 990 / (0.7 * word.length));
-  const noDot = /[?!.]$/.test(word);
+  const phone = /^\+?\d[\d ()-]{6,}$/.test(word);   // a phone number: bigger digits, no full stop after it
+  const size = Math.min(150, 990 / ((phone ? 0.6 : 0.7) * word.length));
+  const noDot = phone || /[?!.]$/.test(word);
   return (
     <AbsoluteFill style={{opacity: out}}>
       <AbsoluteFill style={{opacity: fog, background:

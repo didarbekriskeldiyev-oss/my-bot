@@ -157,7 +157,7 @@ spec['titles'] = [
     dict(start=at(Z, 'сондықтан'), end=at(Z, 'егер') - 0.05, bold='ЖЕКЕ', italic='бағалау қажет', y=0.14),
     dict(start=at(C, 'біздің'), end=at(C, 'атап') - 0.05, bold='КЕШЕНДІ', italic='ем', y=0.14),
     dict(start=at(C, 'бағдарламасы') - 0.1, end=end_of(C), bold='ЖЕКЕ', italic='бағдарлама', y=0.14),
-    dict(start=at(E, 'толық'), end=end_of(E), bold='+7 775 680 30 00', italic='', y=0.14),
+    dict(start=at(E, 'толық'), end=end_of(E), bold='+7 (700) 616-30-00', italic='', y=0.14),
 ]
 spec['slams'] = [dict(start=at(M1, 'бұл', exact=True), end=end_of(M1) + 0.1, text='ҚАТЕ ТҮСІНІК', sub='медициналық тұрғыдан'),
                  dict(start=at(Z, 'бірақ'), end=at(Z, 'омыртқааралық') - 0.05, text='БАРЛЫҒЫНА ЕМЕС', sub='әр жаттығу пайдалы емес'),
@@ -184,7 +184,7 @@ spec['sfx'] = [{'src': 'whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 
               [{'src': 'impact.wav', 'at': round(h, 3), 'volume': 0.45} for h in hits]
 end_at = round(T + 0.3, 3)
 spec['endCard'] = {'at': end_at, 'brand': 'Asyl Ine', 'tagline': 'ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ',
-                   'line': 'Жазылу үшін: +7 775 680 30 00', 'wish': 'Деніңіз сау болсын!', 'logo': True}
+                   'line': 'Жазылу үшін: +7 (700) 616-30-00', 'wish': 'Деніңіз сау болсын!', 'logo': True}
 spec['duration'] = round(end_at + 3.0, 3)
 iv = []
 for ws in allw.values():

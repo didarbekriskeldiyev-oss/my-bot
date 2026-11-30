@@ -166,7 +166,7 @@ spec['titles'] = [
     dict(start=at(V2, 'бамбук'), end=at(V2, 'сол', exact=True) - 0.05, bold='БАМБУК', italic='банка', num='04', y=0.12),
     dict(start=at(V2, 'нүктеден'), end=end_of(V2), bold='ҚАН АЛУ', italic='нүктеден', num='05', y=0.12),
     dict(start=at(B, 'ауырсынуға'), end=at(B, 'иығыңыздың'), bold='ТӨЗІП', italic='жүрмеңіз!', y=0.14),
-    dict(start=at(B, 'жазылу'), end=end_of(B), bold='+7 775 680 30 00', italic='', y=0.14),
+    dict(start=at(B, 'жазылу'), end=end_of(B), bold='+7 (700) 616-30-00', italic='', y=0.14),
 ]
 spec['xsections'] = [dict(start=at(V2, 'сол', exact=True), end=at(V2, 'нүктеден') - 0.05, placeAt=at(V2, 'сол', exact=True) + 0.3,
                           suctionAt=at(V2, 'сол', exact=True) + 0.8, relaxAt=at(V2, 'бұлшықеттің'), bold='БАМБУК', italic='банка')]
@@ -185,7 +185,7 @@ spec['sfx'] = [{'src': 'whoosh.wav', 'at': round(max(0, s - 0.2), 3), 'volume': 
               [{'src': 'impact.wav', 'at': round(h, 3), 'volume': 0.45} for h in hits]
 end_at = round(T + 0.3, 3)
 spec['endCard'] = {'at': end_at, 'brand': 'Asyl Ine', 'tagline': 'ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ',
-                   'line': 'Жазылу үшін: +7 775 680 30 00', 'wish': 'Деніңіз сау болсын!', 'logo': True}
+                   'line': 'Жазылу үшін: +7 (700) 616-30-00', 'wish': 'Деніңіз сау болсын!', 'logo': True}
 spec['duration'] = round(end_at + 3.0, 3)
 iv = []
 for ws in allw.values():
