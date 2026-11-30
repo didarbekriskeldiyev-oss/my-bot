@@ -4,7 +4,7 @@ import json, re, difflib, pathlib, subprocess
 
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
-GAP_CUT, PAD_IN, PAD_OUT = 0.25, 0.06, 0.12
+GAP_CUT, PAD_IN, PAD_OUT = 0.45, 0.18, 0.25   # wider: never clip a word start/end (user 2026-11-30)
 INTRO = 0.0
 SKIP = {}
 CLIPS = [
@@ -23,7 +23,7 @@ EMPH = {'мойныңыз': 'box', 'оңға': 'accent', 'солға': 'accent',
         'кернеуі': 'box', 'дегенеративті': 'box', 'жарық': 'box', 'протрузия': 'accent', 'asyl': 'box', 'ine': 'box', 'кешенді': 'box',
         'нөмірге': 'accent'}
 PUNCH = {'басыңызды', 'мұндай', 'толық'}
-INSERTS = {'IMG_3023': [('asyl', 'lib/IMG_1889', 0.0, 0), ('толық', 'speaker', 0)]}
+INSERTS = {'IMG_3023': [('asyl', 'lib2/B22', 0.0, 0), ('толық', 'speaker', 0)]}
 VO = {'C1': [('телефонға', 'bg:green', 0.0, 0)]}
 
 norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
@@ -41,7 +41,10 @@ def words_for(cid, script, win):
     a = [norm(w['word']) for w in hw]; b = [norm(ALIAS.get(norm(w), w)) for w in sw]
     out = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op == 'delete': continue
+        if op == 'delete':
+            # a hyphenated script word («Иық-жауырын», «бір-екі») matches only Whisper's first part: keep the rest of its sound
+            if out and '-' in out[-1]['text']: out[-1]['end'] = max(out[-1]['end'], hw[i2 - 1]['end'])
+            continue
         if op == 'equal':
             out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
         t0 = hw[i1]['start'] if i2 > i1 else (out[-1]['end'] if out else hw[0]['start'])
@@ -100,7 +103,7 @@ for idx, (cid, mode, voice, script, win) in enumerate(CLIPS):
                     on = list(trig[k]); trig[k] = None; flash = True; break
             if on and on[0] == 'speaker': on = None
             if mode == 'voiceover' or on:
-                if on is None: on = ['p09/IMG_2557', 0.0, 0]
+                if on is None: on = ['lib2/B02', 0.0, 0]
                 src, s0 = (on[0] if on[0].startswith('bg:') else on[0] + '.mp4'), on[1]; bl = on[2] if len(on) > 2 else 0
                 if not src.startswith('bg:'): s0 = min(s0, max(0, clip_len(src) - (x1 - x0) - 0.05))
                 vid = {'src': src, 'from': round(s0, 3), 'zoom': [1.1, 1.14] if bl else [1.0, 1.06], 'blur': bl}
@@ -158,7 +161,8 @@ for ws in allw.values():
         a0, b0 = w['os'] - 0.08, w['oe'] + 0.12
         if iv and a0 - iv[-1][1] < 0.35: iv[-1][1] = max(iv[-1][1], b0)
         else: iv.append([a0, b0])
-spec['music'] = {'src': 'p27/music.wav', 'volume': 0.30, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
+spec['music'] = {'src': 'p27/music_calm.wav', 'volume': 0.26, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
+spec['v2'] = True
 json.dump(spec, open(HERE / '../../src/edit/p27.json', 'w'), ensure_ascii=False, indent=1)
 print(f"segs {len(spec['segs'])}, duration {spec['duration']:.1f}s, end card at {end_at}")
 for g in spec['segs']:

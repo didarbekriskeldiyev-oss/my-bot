@@ -15,6 +15,7 @@ import {CrossSection, XSectionSpec} from '../style/CrossSection';
 import {SpineDisc, SpineSpec} from '../style/SpineDisc';
 import {StageAnim, StageSpec} from '../style/StageAnim';
 import {FaceNerve, FaceSpec} from '../style/FaceNerve';
+import {TriTitle, CardStage, cardAmount} from '../style/V2';
 
 ensureFonts();
 
@@ -27,9 +28,10 @@ export type Seg = {
   video: {src: string; from: number; zoom?: [number, number]; flip?: boolean; blur?: number; card?: ReviewCard; shake?: boolean};
   flash?: boolean;  // quick light flash on this cut
 };
-export type TitleSpec = {start: number; end: number; bold: string; italic?: string; icon?: boolean; y?: number; num?: string};
+export type TitleSpec = {start: number; end: number; bold: string; italic?: string; icon?: boolean; y?: number; num?: string; pre?: string};
 export type EditSpec = {
   fps: number; duration: number; segs: Seg[]; phrases: Phrase[]; titles: TitleSpec[];
+  v2?: boolean;   // new look (style-base/ref-DgO9aG5sXDA): 3-tier titles + white stage cards
   exercises?: ExerciseSpec[];
   lists?: ListSpec[];
   icons?: IconsSpec[];
@@ -77,7 +79,19 @@ const QuietTitle: React.FC<{t: TitleSpec; spec: EditSpec}> = ({t, spec}) => {
   const {fps} = useVideoConfig();
   const now = f / fps;
   if (busyWindows(spec).some((w) => now >= w.start && now < w.end)) return null;
-  return <Title {...t} />;
+  return spec.v2 ? <TriTitle {...t} /> : <Title {...t} />;
+};
+
+/** v2: every other free title (no list/animation on screen) shows the footage as a card on the white stage, max 3.2 s. */
+const cardWindows = (spec: EditSpec) => {
+  const busy = busyWindows(spec);
+  const free = spec.titles.filter((t) => !busy.some((w) => t.start < w.end && w.start < t.end));
+  return free.filter((_, i) => i % 2 === 0).map((t) => ({start: t.start, end: Math.min(t.end, t.start + 3.2)}));
+};
+const Footage: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec, children}) => {
+  const f = useCurrentFrame();
+  if (!spec.v2) return <>{children}</>;
+  return <CardStage k={cardAmount(f / spec.fps, spec.fps, cardWindows(spec))}>{children}</CardStage>;
 };
 
 const Flash: React.FC = () => {
@@ -90,13 +104,19 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
   const fr = (t: number) => Math.round(t * fps);
   return (
     <AbsoluteFill style={{background: '#000'}}>
+      <Footage spec={spec}>
       {spec.segs.map((s, i) => (
         <Sequence key={i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at))}>
           <Clip s={s} />
           {s.flash ? <Flash /> : null}
-          {s.voice ? <Audio src={staticFile(s.voice.src)} startFrom={fr(s.voice.from)} /> : null}
         </Sequence>
       ))}
+      </Footage>
+      {spec.segs.map((s, i) => s.voice ? (
+        <Sequence key={'v' + i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at))}>
+          <Audio src={staticFile(s.voice.src)} startFrom={fr(s.voice.from)} />
+        </Sequence>
+      ) : null)}
       <Sequence durationInFrames={fr(spec.endCard.at)}>
         {(spec.stats ?? []).map((st, i) => <Stat key={i} {...st} />)}
         {spec.titles.map((t, i) => <QuietTitle key={i} t={t} spec={spec} />)}

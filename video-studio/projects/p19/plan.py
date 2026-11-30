@@ -6,7 +6,7 @@ import json, re, difflib, pathlib, subprocess
 
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
-GAP_CUT, PAD_IN, PAD_OUT = 0.25, 0.06, 0.12
+GAP_CUT, PAD_IN, PAD_OUT = 0.45, 0.18, 0.25   # wider: never clip a word start/end (user 2026-11-30)
 INTRO = 0.0
 SKIP = {'C1': [(11.3, 21.0)], 'C2': [(9.9, 21.9), (33.45, 39.05)]}   # retakes / slips
 CLIPS = [
@@ -37,13 +37,13 @@ EMPH = {'буын': 'accent', 'қапшығы': 'box', 'қабынып': 'accent
         'төзіп': 'box', 'кеңестен': 'box', 'нөмірге': 'accent'}
 PUNCH = {'соның', 'бізде', 'иығыңыздың', 'жазылу'}
 # B-roll (max 2 uses each; IMG_2552 one use left). 'speaker' returns to the speaker.
-INSERTS = {'IMG_2951': [('бізде', 'p19/IMG_2900', 0.0, 0), ('дәрігердің', 'speaker', 0)],
-           'IMG_2958': [('иығыңыздың', 'p19/IMG_2902', 5.0, 0), ('жазылу', 'speaker', 0)]}
-VO_C1 = [('ине', 'p19/IMG_2902', 0.0, 0), ('ауырсыну', 'p19/IMG_2901', 0.0, 0), ('туйна', 'p19/IMG_2552', 0.0, 0),
-      ('айналасына', 'p09/IMG_2550', 0.0, 0), ('массаж', 'p09/IMG_2553', 0.0, 0), ('физиотерапия', 'p19/IMG_2900', 0.0, 0), ('тері', 'p19/IMG_2901', 0.4, 0),
-      ('азайтуға', 'p09/IMG_2293', 0.0, 0)]
-VO = {'C0': [('иығыңыз', 'bg:green', 0.0, 0), ('мұның', 'lib/IMG_1878', 0.0, 0), ('яғни', 'bg:green', 0.0, 0)], 'C1': VO_C1,
-      'C2': [('бамбук', 'p09/NEW1_slow', 0.0, 0), ('сол', 'bg:green', 0.0, 0), ('қытай', 'p09/IMG_2551', 0.3, 0), ('оны', 'lib/IMG_1866', 0.0, 0)]}
+INSERTS = {'IMG_2951': [('бізде', 'lib2/B26', 0.0, 0), ('дәрігердің', 'speaker', 0)],
+           'IMG_2958': [('иығыңыздың', 'lib2/B12', 5.0, 0), ('жазылу', 'speaker', 0)]}
+VO_C1 = [('ине', 'lib2/B27', 0.0, 0), ('ауырсыну', 'lib2/B11', 0.0, 0), ('туйна', 'lib2/B13', 0.0, 0),
+      ('айналасына', 'lib2/B06', 0.0, 0), ('массаж', 'lib2/B14', 0.0, 0), ('физиотерапия', 'lib2/B31', 0.0, 0), ('тері', 'lib2/B11', 0.4, 0),
+      ('азайтуға', 'lib2/B17', 0.0, 0)]
+VO = {'C0': [('иығыңыз', 'bg:green', 0.0, 0), ('мұның', 'lib2/B20', 0.0, 0), ('яғни', 'bg:green', 0.0, 0)], 'C1': VO_C1,
+      'C2': [('бамбук', 'lib2/B09', 0.0, 0), ('сол', 'bg:green', 0.0, 0), ('қытай', 'lib2/B10', 0.3, 0), ('оны', 'lib2/B24', 0.0, 0)]}
 
 norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 _len = {}
@@ -60,7 +60,10 @@ def words_for(cid, script, win):
     a = [norm(w['word']) for w in hw]; b = [norm(ALIAS.get(norm(w), w)) for w in sw]
     out = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op == 'delete': continue
+        if op == 'delete':
+            # a hyphenated script word («Иық-жауырын», «бір-екі») matches only Whisper's first part: keep the rest of its sound
+            if out and '-' in out[-1]['text']: out[-1]['end'] = max(out[-1]['end'], hw[i2 - 1]['end'])
+            continue
         if op == 'equal':
             out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
         t0 = hw[i1]['start'] if i2 > i1 else (out[-1]['end'] if out else hw[0]['start'])
@@ -119,7 +122,7 @@ for idx, (cid, mode, voice, script, win) in enumerate(CLIPS):
                     on = list(trig[k]); trig[k] = None; flash = True; break
             if on and on[0] == 'speaker': on = None
             if mode == 'voiceover' or on:
-                if on is None: on = ['p09/IMG_2557', 0.0, 0]
+                if on is None: on = ['lib2/B02', 0.0, 0]
                 src, s0 = (on[0] if on[0].startswith('bg:') else on[0] + '.mp4'), on[1]; bl = on[2] if len(on) > 2 else 0
                 if not src.startswith('bg:'): s0 = min(s0, max(0, clip_len(src) - (x1 - x0) - 0.05))
                 vid = {'src': src, 'from': round(s0, 3), 'zoom': [1.1, 1.14] if bl else [1.0, 1.06], 'blur': bl}
@@ -190,7 +193,8 @@ for ws in allw.values():
         a0, b0 = w['os'] - 0.08, w['oe'] + 0.12
         if iv and a0 - iv[-1][1] < 0.35: iv[-1][1] = max(iv[-1][1], b0)
         else: iv.append([a0, b0])
-spec['music'] = {'src': 'p19/music.wav', 'volume': 0.30, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
+spec['music'] = {'src': 'p19/music_calm.wav', 'volume': 0.26, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
+spec['v2'] = True
 json.dump(spec, open(HERE / '../../src/edit/p19.json', 'w'), ensure_ascii=False, indent=1)
 print(f"segs {len(spec['segs'])}, duration {spec['duration']:.1f}s, end card at {end_at}")
 for g in spec['segs']:

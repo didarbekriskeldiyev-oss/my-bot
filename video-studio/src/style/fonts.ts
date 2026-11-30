@@ -11,6 +11,7 @@ export const FONTS = {
   nunito: 'Nunito',                // rounded, warm
   lora: 'Lora',                    // italic accent words
   cormorant: 'Cormorant',          // elegant italic (premium screens, wishes)
+  script: 'Bad Script',            // handwritten accent word (v2 titles, ref DgO9aG5sXDA)
 } as const;
 
 const RANGES = {
@@ -29,6 +30,7 @@ const TABLE: [string, string, string[], 'normal' | 'italic'][] = [
   ['Lora', 'lora', ['600', '700'], 'italic'],
   ['Cormorant', 'cormorant', ['600', '700'], 'italic'],
   ['Cormorant', 'cormorant', ['600'], 'normal'],
+  ['Bad Script', 'bad-script', ['400'], 'normal'],
 ];
 
 let started = false;
