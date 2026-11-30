@@ -1,33 +1,47 @@
-"""Put topic stock footage (public/stock, free Mixkit clips) behind white-stage animation segments, seen through a
-translucent white layer (user 2026-11-30: «бролл жоқ жерлеріне анимация артына наложениямен бролл кадрлар қос»).
+"""Fill the former animation segments with topic B-roll, full screen (user 2026-11-30: «анимацияларды алып таста,
+тек бролл видеолар қалсын; бет десе беті ауырып тұрған…»). Drawn animation panels are removed from the spec.
 Each 'bg:green' segment gets the clip whose topic matches the words spoken in it (else the video's default topic).
 Called from projects/pNN/plan.py right before the JSON is written: add_under(spec, 'p19')."""
 import json, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Each topic: clips checked by eye (contact sheet) to show exactly that thing. 'stock/m…' = free Mixkit clips,
+# 'lib2/B…' = the clinic's own footage (treatments are always shown with the clinic's own shots).
 TOPICS = {
-    'shoulder': ['m13039', 'm33744', 'm18266'], 'hair': ['m33257'], 'sleep': ['m51399', 'm51394'],
-    'neck': ['m14643', 'm33026', 'm33025'], 'phone': ['m43270', 'm4915'], 'computer': ['m49479', 'm9117'],
-    'back': ['m47607', 'm47606', 'm49010', 'm12866'], 'exercise': ['m42898', 'm5048'], 'leg': ['m48618'],
-    'knee': ['m28823', 'm12866', 'm48618'], 'pills': ['m35881', 'm16075'], 'massage': ['m14599', 'm20904', 'm36710', 'm13059'],
-    'physio': ['m13039', 'm13059', 'm18266'], 'face': ['m21495', 'm4883', 'm51171'], 'doctor': ['m46057', 'm11850', 'm12926'],
-    'spine': ['m12926', 'm46057'], 'headache': ['m47583'],
+    'face': ['stock/m33227', 'stock/m33453', 'stock/m43839'],                 # touching a cheek / checking the face / face in pain
+    'smile': ['stock/m33453', 'stock/m33227'],
+    'nape': ['stock/m33744', 'stock/m33025', 'stock/m14643'],                 # hand on the back of the neck
+    'neck': ['stock/m14643', 'stock/m33026', 'stock/m33744', 'stock/m33025'],
+    'shoulder': ['stock/m33744', 'stock/m14643', 'stock/m33026'],             # shortcut: no exact shoulder-pain clip yet, Pexels/own shots later
+    'hair': ['stock/m33257'], 'sleep': ['stock/m51399', 'stock/m51394'],
+    'phone': ['stock/m43270', 'stock/m4915'], 'computer': ['stock/m49479', 'stock/m9117'],
+    'back': ['stock/m47607', 'stock/m47606', 'stock/m49010', 'stock/m33747'], 'exercise': ['stock/m42898', 'stock/m5048'],
+    'leg': ['stock/m48618'], 'knee': ['stock/m12866', 'stock/m28823', 'stock/m48618'],   # shortcut: no exact knee-pain clip yet
+    'pills': ['lib2/B15', 'lib2/B16', 'stock/m35881'],
+    'massage': ['lib2/B04', 'lib2/B06', 'lib2/B14', 'lib2/B29', 'lib2/B18'], 'needle': ['lib2/B11', 'lib2/B12', 'lib2/B27', 'lib2/B31'],
+    'kneeneedle': ['lib2/B07', 'lib2/B08'], 'cupping': ['lib2/B09', 'lib2/B10'], 'physio': ['lib2/B24', 'lib2/B25', 'lib2/B26'],
+    'doctor': ['lib2/B32', 'lib2/B19', 'lib2/B20'], 'spine': ['lib2/B19', 'lib2/B20'], 'clinic': ['lib2/B01', 'lib2/B02', 'lib2/B22'],
+    'headache': ['stock/m47583'],
 }
-# first matching word stem wins (Kazakh, lower case)
-RULES = [('шаш', 'hair'), ('түнде', 'sleep'), ('ұйқы', 'sleep'), ('телефон', 'phone'), ('компьютер', 'computer'),
-         ('пресс', 'exercise'), ('жаттығу', 'exercise'), ('дәрі', 'pills'), ('препарат', 'pills'), ('массаж', 'massage'),
-         ('физио', 'physio'), ('күлімсір', 'face'), ('көз', 'face'), ('бет', 'face'), ('баспалдақ', 'knee'), ('тізе', 'knee'),
-         ('аяқ', 'leg'), ('иық', 'shoulder'), ('мойын', 'neck'), ('бел', 'back'),
-         ('грижа', 'back'), ('омыртқа', 'spine'), ('диск', 'spine'), ('протрузия', 'spine'), ('дәрігер', 'doctor'),
-         ('тексеру', 'doctor'), ('маман', 'doctor'), ('ине', 'physio'), ('қан ал', 'physio'), ('банк', 'massage')]
-DEFAULT = {'p19': 'shoulder', 'p20': 'back', 'p21': 'neck', 'p22': 'doctor', 'p23': 'massage', 'p24': 'face',
+# first matching word stem (at a word start) wins — body parts before treatments, specific before general
+RULES = [  # a named treatment wins over the body part («тізеге физиотерапия» -> physio shot)
+         ('массаж', 'massage'), ('туйна', 'massage'), ('ине', 'needle'), ('тоқ', 'needle'), ('банк', 'cupping'),
+         ('бамбук', 'cupping'), ('қан ал', 'cupping'), ('физио', 'physio'), ('аппарат', 'physio'),
+         ('шаш', 'hair'), ('түнде', 'sleep'), ('ұйқы', 'sleep'), ('телефон', 'phone'), ('компьютер', 'computer'),
+         ('пресс', 'exercise'), ('жаттығу', 'exercise'), ('жүгір', 'exercise'),
+         ('желке', 'nape'), ('күлімсір', 'smile'), ('көз', 'face'), ('бет', 'face'), ('баспалдақ', 'knee'), ('тізе', 'knee'),
+         ('аяқ', 'leg'), ('иық', 'shoulder'), ('жауырын', 'shoulder'), ('мойын', 'neck'), ('бел', 'back'), ('арқа', 'back'),
+         ('грижа', 'spine'), ('жарық', 'spine'), ('омыртқа', 'spine'), ('диск', 'spine'), ('протрузия', 'spine'),
+         ('дәрі', 'pills'), ('шөп', 'pills'), ('препарат', 'pills'), ('дәрігер', 'doctor'), ('тексеру', 'doctor'),
+         ('маман', 'doctor'), ('asyl', 'clinic'), ('орталы', 'clinic')]
+DEFAULT = {'p19': 'shoulder', 'p20': 'back', 'p21': 'neck', 'p22': 'clinic', 'p23': 'massage', 'p24': 'face',
            'p25': 'shoulder', 'p26': 'knee', 'p27': 'neck'}
 
 _len = {}
 def clip_len(name):
     if name not in _len:
         _len[name] = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
-                                           str(ROOT / f'public/stock/{name}.mp4')], capture_output=True, text=True).stdout)
+                                           str(ROOT / f'public/{name}.mp4')], capture_output=True, text=True).stdout)
     return _len[name]
 
 def split_long(spec, most=3.6):
@@ -52,11 +66,15 @@ def add_under(spec, proj):
         a, b = s['at'], s['at'] + s['dur']
         said = ' ' + ' '.join(t for st, t in words if a - 0.2 <= st < b)
         topic = next((tp for stem, tp in RULES if ' ' + stem in said), DEFAULT.get(proj, 'doctor'))   # stem at a word start
+        if topic == 'needle' and proj == 'p26': topic = 'kneeneedle'   # the knee video shows needles in the knee
         clip = TOPICS[topic][turn[topic] % len(TOPICS[topic])]; turn[topic] += 1   # a new shot every ~3.5 s piece
         f0 = cursor.get(clip, 0.0)
         if f0 + s['dur'] > clip_len(clip) - 0.1: f0 = 0.0
-        s['video']['under'] = {'src': f'stock/{clip}.mp4', 'from': round(f0, 3)}
+        # user 2026-11-30: no drawn animations any more — the footage itself fills the screen
+        s['video'] = {'src': f'{clip}.mp4', 'from': round(f0, 3), 'zoom': [1.0, 1.06], 'blur': 0}
+        s['topic'] = topic
         cursor[clip] = f0 + s['dur']; last = (topic, clip, b)
+    for k in ('bodymaps', 'faces', 'spines', 'stages', 'xsections', 'exercises'): spec.pop(k, None)
     return spec
 
 if __name__ == '__main__':   # self-check on the current JSONs (no write)
@@ -64,4 +82,4 @@ if __name__ == '__main__':   # self-check on the current JSONs (no write)
     for p in sys.argv[1:]:
         sp = add_under(json.load(open(ROOT / f'src/edit/{p}.json')), p)
         for s in sp['segs']:
-            if s['video'].get('under'): print(p, f"{s['at']:6.2f} {s['dur']:5.2f}", s['video']['under'])
+            if s.get('topic'): print(p, f"{s['at']:6.2f} {s['dur']:5.2f}", s['topic'], s['video']['src'])

@@ -3,6 +3,8 @@ floor = ЗКТ). New B-roll IMG_2900/2901/2902 (max 2 uses each), IMG_2552 (1 us
 CrossSection / StageAnim. The unrecorded opening lines of the script are shown as text over a silent animated intro.
 Writes ../../src/edit/p19.json."""
 import json, re, difflib, pathlib, subprocess
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent.parent / 'tools'))
+from script_ops import last_take_opcodes, note, junk_between, clamp, report
 
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
@@ -59,10 +61,12 @@ def words_for(cid, script, win):
     sw = script.replace('—', ' ').split()
     a = [norm(w['word']) for w in hw]; b = [norm(ALIAS.get(norm(w), w)) for w in sw]
     out = []
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    for op, i1, i2, j1, j2 in last_take_opcodes(a, b):   # a retake matches its LAST take
+        if op != 'delete': note(cid, op, hw, sw, i1, i2, j1, j2)
         if op == 'delete':
             # a hyphenated script word («Иық-жауырын», «бір-екі») matches only Whisper's first part: keep the rest of its sound
             if out and '-' in out[-1]['text']: out[-1]['end'] = max(out[-1]['end'], hw[i2 - 1]['end'])
+            else: note(cid, op, hw, sw, i1, i2, j1, j2)   # repeat / false start / filler -> cut out
             continue
         if op == 'equal':
             out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
@@ -99,13 +103,14 @@ for idx, (cid, mode, voice, script, win) in enumerate(CLIPS):
     words = words_for(cid, script, win)
     runs, cur = [], [words[0]]
     for p, w in zip(words, words[1:]):
-        if w['start'] - p['end'] > GAP_CUT: runs.append(cur); cur = []
+        if w['start'] - p['end'] > GAP_CUT or junk_between(cid, p['end'], w['start']): runs.append(cur); cur = []
         cur.append(w)
     runs.append(cur)
     trig = {k: v for k, *v in (INSERTS.get(cid, []) if mode == 'onscreen' else VO.get(cid, []))}
     on = None
     for run in runs:
         a0, e = max(win[0], run[0]['start'] - PAD_IN), min(run[-1]['end'] + PAD_OUT, win[1] if win[1] < 99 else 1e9)
+        a0, e = clamp(cid, a0, e, run[0]['start'], run[-1]['end'])   # padding never reaches into a cut repeat
         raw = [w['start'] - 0.04 for w in run if norm(w['text']) in trig]
         if mode == 'onscreen':
             raw += [nx['start'] - 0.04 for w, nx in zip(run, run[1:]) if re.search(r'[,.!?]$', w['text'])]
@@ -195,6 +200,7 @@ for ws in allw.values():
         else: iv.append([a0, b0])
 spec['music'] = {'src': 'p19/music_calm.wav', 'volume': 0.26, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
 spec['v2'] = True
+report(HERE / 'script_check.txt')   # script vs recording: cut repeats, words not said
 import sys; sys.path.insert(0, str(HERE / '../../tools')); from add_under import add_under; add_under(spec, 'p19')   # stock footage behind animations
 json.dump(spec, open(HERE / '../../src/edit/p19.json', 'w'), ensure_ascii=False, indent=1)
 print(f"segs {len(spec['segs'])}, duration {spec['duration']:.1f}s, end card at {end_at}")
