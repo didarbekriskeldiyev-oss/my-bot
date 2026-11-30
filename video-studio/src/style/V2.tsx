@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {T} from './tokens';
 import {FONTS} from './fonts';
 
@@ -73,10 +73,16 @@ export const CardStage: React.FC<{k: number; low?: boolean; children: React.Reac
 };
 
 /** White "paper" stage used instead of the old green background (user 2026-11-30: «енді бүкіл фондар ақ болады»). */
-export const Paper: React.FC = () => {
+/** under: topic stock footage behind the animation, seen through a translucent white layer (user 2026-11-30). */
+export const Paper: React.FC<{under?: {src: string; from: number}}> = ({under}) => {
   const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   return (
     <AbsoluteFill style={{background: V2.paper}}>
+      {under ? <AbsoluteFill style={{transform: `scale(${1.04 + frame / fps * 0.012})`, filter: 'blur(2px)'}}>
+        <OffthreadVideo src={staticFile(under.src)} startFrom={Math.round(under.from * fps)} muted
+          style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill> : null}
+      <AbsoluteFill style={{background: V2.paper, opacity: under ? 0.55 : 1}} />
       <AbsoluteFill style={{background: `radial-gradient(circle at ${85 + 4 * Math.sin(frame / 30)}% 92%, rgba(120,206,183,0.55) 0%, rgba(120,206,183,0) 32%),
         radial-gradient(circle at 8% 8%, rgba(120,206,183,0.25) 0%, rgba(120,206,183,0) 25%)`}} />
     </AbsoluteFill>

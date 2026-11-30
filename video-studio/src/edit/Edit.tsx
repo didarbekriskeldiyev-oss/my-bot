@@ -25,7 +25,8 @@ ensureFonts();
 export type Seg = {
   at: number; dur: number;
   voice?: {src: string; from: number};
-  video: {src: string; from: number; zoom?: [number, number]; flip?: boolean; blur?: number; card?: ReviewCard; shake?: boolean};
+  video: {src: string; from: number; zoom?: [number, number]; flip?: boolean; blur?: number; card?: ReviewCard; shake?: boolean;
+    under?: {src: string; from: number}};   // v2: stock footage behind a white-stage animation
   flash?: boolean;  // quick light flash on this cut
 };
 export type TitleSpec = {start: number; end: number; bold: string; italic?: string; icon?: boolean; y?: number; num?: string; pre?: string};
@@ -56,7 +57,7 @@ const Clip: React.FC<{s: Seg; v2?: boolean}> = ({s, v2}) => {
   const f = useCurrentFrame();
   if (s.video.card) return <ReviewClip src={s.video.src} from={s.video.from} card={s.video.card} shake={s.video.shake} />;
   // 'bg:green' = no footage, branded animated background (used when there is no fresh B-roll left)
-  if (s.video.src === 'bg:green' && v2) return <Paper />;
+  if (s.video.src === 'bg:green' && v2) return <Paper under={s.video.under} />;
   if (s.video.src === 'bg:green') return <AbsoluteFill style={{background: `radial-gradient(circle at ${50 + 10 * Math.sin(f / 40)}% 40%, #22947A 0%, #156E5A 50%, #0B3F33 100%)`}} />;
   const {fps} = useVideoConfig();
   const [z0, z1] = s.video.zoom ?? [1, 1];

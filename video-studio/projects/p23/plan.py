@@ -195,6 +195,7 @@ for ws in allw.values():
         else: iv.append([a0, b0])
 spec['music'] = {'src': 'p23/music_calm.wav', 'volume': 0.26, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
 spec['v2'] = True
+import sys; sys.path.insert(0, str(HERE / '../../tools')); from add_under import add_under; add_under(spec, 'p23')   # stock footage behind animations
 json.dump(spec, open(HERE / '../../src/edit/p23.json', 'w'), ensure_ascii=False, indent=1)
 print(f"segs {len(spec['segs'])}, duration {spec['duration']:.1f}s, end card at {end_at}, holds {holds}")
 for g in spec['segs']: print('%6.2f %5.2f %-22s from %5.2f' % (g['at'], g['dur'], g['video']['src'], g['video']['from']))

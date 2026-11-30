@@ -117,7 +117,7 @@
   },
   {
    "at": 19.5,
-   "dur": 13.96,
+   "dur": 3.49,
    "voice": {
     "src": "p20/voice_IMG_2961.wav",
     "from": 3.0
@@ -129,9 +129,76 @@
      1.0,
      1.06
     ],
-    "blur": 0
+    "blur": 0,
+    "under": {
+     "src": "stock/m42898.mp4",
+     "from": 0.0
+    }
    },
    "flash": true
+  },
+  {
+   "at": 22.99,
+   "dur": 3.49,
+   "voice": {
+    "src": "p20/voice_IMG_2961.wav",
+    "from": 6.49
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0,
+    "under": {
+     "src": "stock/m5048.mp4",
+     "from": 0.0
+    }
+   }
+  },
+  {
+   "at": 26.48,
+   "dur": 3.49,
+   "voice": {
+    "src": "p20/voice_IMG_2961.wav",
+    "from": 9.98
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0,
+    "under": {
+     "src": "stock/m47607.mp4",
+     "from": 0.0
+    }
+   }
+  },
+  {
+   "at": 29.97,
+   "dur": 3.49,
+   "voice": {
+    "src": "p20/voice_IMG_2961.wav",
+    "from": 13.47
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0,
+    "under": {
+     "src": "stock/m47606.mp4",
+     "from": 0.0
+    }
+   }
   },
   {
    "at": 33.46,
@@ -189,7 +256,7 @@
   },
   {
    "at": 42.55,
-   "dur": 10.35,
+   "dur": 3.45,
    "voice": {
     "src": "p20/voice_IMG_2961.wav",
     "from": 26.16
@@ -201,9 +268,55 @@
      1.0,
      1.06
     ],
-    "blur": 0
+    "blur": 0,
+    "under": {
+     "src": "stock/m49010.mp4",
+     "from": 0.0
+    }
    },
    "flash": true
+  },
+  {
+   "at": 46.0,
+   "dur": 3.45,
+   "voice": {
+    "src": "p20/voice_IMG_2961.wav",
+    "from": 29.61
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0,
+    "under": {
+     "src": "stock/m48618.mp4",
+     "from": 0.0
+    }
+   }
+  },
+  {
+   "at": 49.45,
+   "dur": 3.45,
+   "voice": {
+    "src": "p20/voice_IMG_2961.wav",
+    "from": 33.06
+   },
+   "video": {
+    "src": "bg:green",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0,
+    "under": {
+     "src": "stock/m35881.mp4",
+     "from": 0.0
+    }
+   }
   },
   {
    "at": 52.9,
