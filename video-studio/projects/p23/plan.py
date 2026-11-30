@@ -4,12 +4,13 @@ plus a silent stage-6 card (additional treatment + herbal remedy were in the scr
 Unused: IMG_2973 (0.5 s slip). Writes ../../src/edit/p23.json."""
 import json, re, difflib, pathlib, subprocess
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent.parent / 'tools'))
-from script_ops import last_take_opcodes, note, junk_between, clamp, report
+from script_ops import last_take_opcodes, note, junk_between, clamp, report, drop_retakes
 
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
 GAP_CUT, PAD_IN, PAD_OUT = 0.45, 0.18, 0.25   # wider: never clip a word start/end (user 2026-11-30)
-SKIP = {}
+SKIP_OLD = {}   # manual retake windows from the old (inaccurate) Whisper timings
+SKIP = {}   # 2026-11-30: retakes are found automatically (tools/script_ops.drop_retakes + words not in the script)
 HOLD = {'IMG_2985b': 3.2}   # silent animated card for stage 6 (not recorded)
 CLIPS = [
     ('IMG_2971', 'onscreen', 'voice_IMG_2971', 'Клиенттеріміздің қоятын топ-5 сұрақтарына жауап берейін.', (0, 99)),
@@ -50,6 +51,7 @@ def clip_len(src):
 def words_for(cid, script, win):
     hw = [w for s in json.load(open(HERE / f'audio/w16_{cid}.json'))['segments'] for w in s['words']]
     hw = [w for w in hw if win[0] <= w['start'] < win[1] and not any(a <= w['start'] < b for a, b in SKIP.get(cid, []))]
+    hw = drop_retakes(cid, hw, [norm(ALIAS.get(norm(w), w)) for w in script.replace('—', ' ').split()], norm)   # restarted phrase -> keep last take
     sw = script.replace('—', ' ').split()
     a = [norm(w['word']) for w in hw]; b = [norm(ALIAS.get(norm(w), w)) for w in sw]
     out = []

@@ -11,6 +11,23 @@ def last_take_opcodes(a, b):
     ops = difflib.SequenceMatcher(None, a[::-1], b[::-1], autojunk=False).get_opcodes()
     return sorted(((op, n - i2, n - i1, m - j2, m - j1) for op, i1, i2, j1, j2 in ops), key=lambda o: (o[3], o[1]))
 
+def drop_retakes(cid, hw, script_norm, norm, window=20.0):
+    """A retake = the speaker restarts a phrase: the same 3 words (first 4 letters each) said again within `window` s,
+    while the script has that phrase only once. Everything from the first try up to the restart is cut (keep the LAST take)."""
+    key = lambda ws: tuple(norm(w)[:4] for w in ws)
+    once = {}
+    for i in range(len(script_norm) - 2): k = tuple(x[:4] for x in script_norm[i:i + 3]); once[k] = once.get(k, 0) + 1
+    i = 0
+    while i < len(hw) - 2:
+        k = key(w['word'] for w in hw[i:i + 3])
+        j = next((j for j in range(i + 1, len(hw) - 2) if hw[j]['start'] - hw[i]['start'] < window
+                  and key(w['word'] for w in hw[j:j + 3]) == k), None)
+        if j is not None and once.get(k, 0) <= 1 and all(k):
+            JUNK.setdefault(cid, []).append((hw[i]['start'], hw[j]['start'] - 0.06, 'RETAKE: ' + ' '.join(w['word'].strip() for w in hw[i:j])))
+            del hw[i:j]; continue
+        i += 1
+    return hw
+
 def note(cid, op, hw, sw, i1, i2, j1, j2):
     if op == 'delete': JUNK.setdefault(cid, []).append((hw[i1]['start'], hw[i2 - 1]['end'], ' '.join(w['word'].strip() for w in hw[i1:i2])))
     if op == 'insert': MISSING.setdefault(cid, []).append(' '.join(sw[j1:j2]))
@@ -36,6 +53,9 @@ def report(path):
     return lines
 
 if __name__ == '__main__':   # self-check: a retake keeps its last take
+    hw = [{'word': w, 'start': t, 'end': t + 0.3} for t, w in enumerate('оны тек болса маман оны тек болса маман стерильді'.split())]
+    left = drop_retakes('x', hw, 'оны тек болса маман стерильді'.split(), str.lower)
+    assert [w['word'] for w in left] == 'оны тек болса маман стерильді'.split() and left[0]['start'] == 4, left
     ops = last_take_opcodes(list('abcabcd'), list('abcd'))
     eq = [o for o in ops if o[0] == 'equal']
     assert eq[0][1] == 3 and ops[0][0] == 'delete', ops
