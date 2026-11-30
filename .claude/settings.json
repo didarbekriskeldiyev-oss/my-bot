@@ -3,7 +3,8 @@
     "claude-code-setup@claude-plugins-official": true,
     "ponytail@ponytail": true,
     "egm@egm": true,
-    "unslop@heydamir": true
+    "unslop@heydamir": true,
+    "ecc@ecc": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -28,6 +29,12 @@
       "source": {
         "source": "github",
         "repo": "heydamir/unslop"
+      }
+    },
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/everything-claude-code"
       }
     }
   }
