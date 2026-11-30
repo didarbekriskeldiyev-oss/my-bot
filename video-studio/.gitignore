@@ -21,3 +21,4 @@ __pycache__/
 public/centers/
 public/p2*/
 public/lib/
+style-base/**/*.mp4
