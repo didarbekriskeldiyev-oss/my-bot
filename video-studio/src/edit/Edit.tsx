@@ -33,6 +33,7 @@ export type TitleSpec = {start: number; end: number; bold: string; italic?: stri
 export type EditSpec = {
   fps: number; duration: number; segs: Seg[]; phrases: Phrase[]; titles: TitleSpec[];
   v2?: boolean;   // new look (style-base/ref-DgO9aG5sXDA): 3-tier titles + white stage cards
+  minimal?: boolean;   // minimalist cut: crossfades between shots, nothing on screen but subtitles (tools/minimal.py)
   exercises?: ExerciseSpec[];
   lists?: ListSpec[];
   icons?: IconsSpec[];
@@ -116,6 +117,17 @@ const PaperMark: React.FC<{spec: EditSpec; children: React.ReactNode}> = ({spec,
   return <AbsoluteFill className={paper ? 'paper' : undefined}>{children}</AbsoluteFill>;
 };
 
+/** minimal subtitles: the user's Montserrat Bold, soft shadow (the dark gradient under them does the rest). */
+const MINIMAL_CSS = `.minimal [data-ink] { font-family: 'Montserrat User', Montserrat, sans-serif !important; font-weight: 700 !important; }
+.minimal [data-ink] span { text-shadow: 0 2px 10px rgba(0,0,0,0.35) !important; }`;
+
+/** minimal: each shot runs XF frames longer and the next one fades in over it = a soft crossfade. */
+const XF = 9;
+const FadeIn: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{opacity: interpolate(f, [0, XF], [0, 1], {extrapolateRight: 'clamp'})}}>{children}</AbsoluteFill>;
+};
+
 const Flash: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{background: '#E8FFF7', opacity: interpolate(f, [0, 5], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />;
@@ -125,12 +137,13 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
   const {fps} = spec;
   const fr = (t: number) => Math.round(t * fps);
   return (
-    <AbsoluteFill style={{background: '#000'}} className={spec.v2 ? 'v2' : undefined}>
+    <AbsoluteFill style={{background: '#000'}} className={[spec.v2 ? 'v2' : '', spec.minimal ? 'minimal' : ''].join(' ').trim() || undefined}>
       {spec.v2 ? <style>{PAPER_CSS}</style> : null}
+      {spec.minimal ? <style>{MINIMAL_CSS}</style> : null}
       <Footage spec={spec}>
       {spec.segs.map((s, i) => (
-        <Sequence key={i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at))}>
-          <Clip s={s} v2={spec.v2} />
+        <Sequence key={i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at)) + (spec.minimal ? XF : 0)}>
+          {spec.minimal && i > 0 ? <FadeIn><Clip s={s} v2={spec.v2} /></FadeIn> : <Clip s={s} v2={spec.v2} />}
           {s.flash ? <Flash /> : null}
         </Sequence>
       ))}
@@ -158,6 +171,7 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
         {(spec.stages ?? []).map((x, i) => <StageAnim key={i} {...x} />)}
         {(spec.faces ?? []).map((x, i) => <FaceNerve key={i} {...x} />)}
         {(spec.kaspi ?? []).map((x, i) => <KaspiBanner key={i} {...x} />)}
+        {spec.minimal ? <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.18) 38%, rgba(0,0,0,0) 52%)'}} /> : null}
         <Subtitles phrases={spec.phrases} />
       </PaperMark>
       </Sequence>

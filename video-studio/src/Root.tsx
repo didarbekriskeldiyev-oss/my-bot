@@ -28,6 +28,7 @@ import p24 from './edit/p24.json';
 import p25 from './edit/p25.json';
 import p26 from './edit/p26.json';
 import p27 from './edit/p27.json';
+import p19m from './edit/p19m.json';
 import {Promo, PromoSpec} from './promo/Promo';
 import {Center, CenterSpec} from './center/Center';
 import centerDemo from './center/demo.json';
@@ -60,6 +61,7 @@ const spec24 = p24 as unknown as EditSpec;
 const spec25 = p25 as unknown as EditSpec;
 const spec26 = p26 as unknown as EditSpec;
 const spec27 = p27 as unknown as EditSpec;
+const spec19m = p19m as unknown as EditSpec;   // minimalist version of p19
 
 export const Root = () => (
   <>
@@ -121,5 +123,7 @@ export const Root = () => (
       durationInFrames={Math.round(endLen(spec26) * spec26.fps)} fps={spec26.fps} width={1080} height={1920} />
     <Composition id="P27" component={Edit} defaultProps={{spec: spec27}}
       durationInFrames={Math.round(endLen(spec27) * spec27.fps)} fps={spec27.fps} width={1080} height={1920} />
+    <Composition id="P19M" component={Edit} defaultProps={{spec: spec19m}}
+      durationInFrames={Math.round(endLen(spec19m) * spec19m.fps)} fps={spec19m.fps} width={1080} height={1920} />
   </>
 );

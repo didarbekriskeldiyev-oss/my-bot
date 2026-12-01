@@ -49,5 +49,8 @@ export const ensureFonts = () => {
       }
     }
   }
+  // the user's own Montserrat Bold (2026-12-01) for minimalist subtitles
+  const user = new FontFace('Montserrat User', `url(${staticFile('fonts/montserrat-bold-user.ttf')}) format('truetype')`, {weight: '700'});
+  document.fonts.add(user); loads.push(user.load());
   Promise.all(loads).then(() => continueRender(handle)).catch((e) => { console.error(e); continueRender(handle); });
 };

@@ -397,7 +397,8 @@ export const BrandEnd: React.FC<{line: string; wish: string; kaspi?: boolean}> =
       <div style={{position: 'absolute', top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div data-logo><LogoAnim width={860} startFrame={2} /></div>
         <div data-ink style={{...sans(50, T.white), marginTop: 70, opacity: b, transform: `translateY(${(1 - b) * 30}px)`, textAlign: 'center',
-          whiteSpace: 'normal', width: 820, lineHeight: 1.25}}>{line}</div>
+          whiteSpace: 'normal', width: 820, lineHeight: 1.25}}>{line.split(/(\+7[\d ()-]+\d)/).map((part, i) =>   // keep the phone on one line
+            i % 2 ? <span key={i} style={{whiteSpace: 'nowrap'}}>{part}</span> : part)}</div>
         {kaspi ? (
           <div style={{marginTop: 40, display: 'flex', alignItems: 'center', gap: 26, background: KASPI_RED, borderRadius: 26,
             padding: '20px 36px', opacity: b, transform: `scale(${interpolate(b, [0, 1], [0.7, 1])})`}}>
