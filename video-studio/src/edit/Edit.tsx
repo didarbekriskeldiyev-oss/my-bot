@@ -25,7 +25,7 @@ ensureFonts();
 export type Seg = {
   at: number; dur: number;
   voice?: {src: string; from: number};
-  video: {src: string; from: number; zoom?: [number, number]; flip?: boolean; blur?: number; card?: ReviewCard; shake?: boolean;
+  video: {src: string; from: number; zoom?: [number, number]; flip?: boolean; blur?: number; card?: ReviewCard; shake?: boolean; rate?: number;   // rate < 1: slowed so a short B-roll never freezes
     under?: {src: string; from: number}};   // v2: stock footage behind a white-stage animation
   flash?: boolean;  // quick light flash on this cut
 };
@@ -65,7 +65,7 @@ const Clip: React.FC<{s: Seg; v2?: boolean}> = ({s, v2}) => {
   const z = interpolate(f, [0, s.dur * fps], [z0, z1]);
   return (
     <AbsoluteFill style={{transform: `scale(${z})`, filter: s.video.blur ? `blur(${s.video.blur}px) brightness(0.8)` : undefined}}>
-      <OffthreadVideo src={staticFile(s.video.src)} startFrom={Math.round(s.video.from * fps)} muted
+      <OffthreadVideo src={staticFile(s.video.src)} startFrom={Math.round(s.video.from * fps)} muted playbackRate={s.video.rate ?? 1}
         style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     </AbsoluteFill>
   );
@@ -143,7 +143,7 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
       <Footage spec={spec}>
       {spec.segs.map((s, i) => (
         <Sequence key={i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at)) + (spec.minimal ? XF : 0)}>
-          {spec.minimal && i > 0 ? <FadeIn><Clip s={s} v2={spec.v2} /></FadeIn> : <Clip s={s} v2={spec.v2} />}
+          {spec.minimal && i > 0 && spec.segs[i - 1].video.src !== s.video.src ? <FadeIn><Clip s={s} v2={spec.v2} /></FadeIn> : <Clip s={s} v2={spec.v2} />}
           {s.flash ? <Flash /> : null}
         </Sequence>
       ))}

@@ -12,7 +12,7 @@ TOPICS = {
     'smile': ['stock/m33227', 'stock/m33453'],
     'nape': ['stock/m33744', 'stock/m33025', 'stock/m14643'],                 # hand on the back of the neck
     'neck': ['stock/m14643', 'stock/m33026', 'stock/m33744', 'stock/m33025'],
-    'shoulder': ['lib2/B04', 'lib2/B31', 'stock/m13039'],                     # shortcut: shoulder treatment shots until a real «shoulder pain» clip (Pexels / own footage)
+    'shoulder': ['stock/m33744', 'stock/m33026', 'stock/m14643'],            # a person in pain holding the shoulder/neck; shortcut: exact shoulder-pain clip via Pexels/own footage
     'hair': ['stock/m33257'], 'sleep': ['stock/m51399', 'stock/m51394'],
     'phone': ['stock/m43270', 'stock/m4915'], 'computer': ['stock/m49479', 'stock/m9117'],
     'back': ['stock/m47607', 'stock/m47606', 'stock/m49010', 'stock/m33747'], 'exercise': ['stock/m42898', 'stock/m5048'],
@@ -80,7 +80,7 @@ def add_under(spec, proj):
         s['topic'] = topic
         cursor[clip] = f0 + s['dur']; last = (topic, clip, b)
     for k in ('bodymaps', 'faces', 'spines', 'stages', 'xsections', 'exercises'): spec.pop(k, None)
-    return spec
+    return no_freeze(spec)
 
 if __name__ == '__main__':   # self-check on the current JSONs (no write)
     import sys
@@ -88,3 +88,34 @@ if __name__ == '__main__':   # self-check on the current JSONs (no write)
         sp = add_under(json.load(open(ROOT / f'src/edit/{p}.json')), p)
         for s in sp['segs']:
             if s.get('topic'): print(p, f"{s['at']:6.2f} {s['dur']:5.2f}", s['topic'], s['video']['src'])
+
+# ---- no frozen B-roll (user 2026-12-01: «бролл кадрлар қатып қалмау керек») ----
+SAME = [['lib2/B11', 'lib2/B12', 'lib2/B27', 'lib2/B31', 'lib2/B26'], ['lib2/B07', 'lib2/B08'], ['lib2/B09', 'lib2/B10'],
+        ['lib2/B04', 'lib2/B06', 'lib2/B13', 'lib2/B14', 'lib2/B17', 'lib2/B18', 'lib2/B29'], ['lib2/B24', 'lib2/B25', 'lib2/B26'],
+        ['lib2/B19', 'lib2/B20'], ['lib2/B32', 'lib2/B10'], ['lib2/B01', 'lib2/B02', 'lib2/B03', 'lib2/B22'], ['lib2/B15', 'lib2/B16'],
+        ['lib2/B28', 'lib2/B30', 'lib2/B29']] + list(TOPICS.values())
+TAIL = 0.35   # a shot also plays under the next one's crossfade
+
+def no_freeze(spec):
+    """A shot never runs past the end of its clip: up to 40 % short -> play it slower; more -> continue with a sibling shot."""
+    out = []
+    for s in spec['segs']:
+        v = s['video']; src = v['src']
+        if src.startswith('bg:') or not src.startswith(('lib2/', 'stock/')): out.append(s); continue   # speaker: never slowed (lip sync)
+        name = src[:-4]; avail = clip_len(name) - v['from']; need = s['dur'] + TAIL
+        if avail >= need: out.append(s); continue
+        sib = next((g for g in SAME if name in g and len(g) > 1), None)
+        if avail >= 0.6 * need or sib is None or not (name.startswith('lib2/') or name.startswith('stock/')):
+            v['rate'] = round(max(0.5, min(1.0, avail / need)), 3); out.append(s); continue
+        t, k = 0.0, sib.index(name)
+        while t < s['dur'] - 0.05:
+            clip = sib[k % len(sib)] if t else name; f0 = v['from'] if not t else 0.0
+            d = min(s['dur'] - t, max(0.8, clip_len(clip) - f0 - TAIL))
+            p = json.loads(json.dumps(s)); p['at'] = round(s['at'] + t, 3); p['dur'] = round(d, 3)
+            p['video'] = dict(v, src=f'{clip}.mp4', **{'from': f0}); p['video'].pop('rate', None)
+            if p.get('voice'): p['voice']['from'] = round(s['voice']['from'] + t, 3)
+            if t: p.pop('flash', None)
+            if clip_len(clip) - f0 < d + TAIL: p['video']['rate'] = round(max(0.5, (clip_len(clip) - f0) / (d + TAIL)), 3)
+            out.append(p); t += d; k += 1
+    spec['segs'] = out
+    return spec
