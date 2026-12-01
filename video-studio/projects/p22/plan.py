@@ -2,7 +2,7 @@
 B-roll IMG_3078 (door 316), IMG_3079/3080 (inside Asyl Ine) — each used once. Writes ../../src/edit/p22.json."""
 import json, re, difflib, pathlib, subprocess
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent.parent / 'tools'))
-from script_ops import last_take_opcodes, note, junk_between, clamp, report, drop_retakes
+from script_ops import last_take_opcodes, note, junk_between, clamp, report, drop_retakes, JUNK, spread
 
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
@@ -54,6 +54,7 @@ def words_for(cid, script, win):
             continue
         if op == 'equal':
             out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
+        if i2 > i1: out += spread(hw[i1:i2], sw[j1:j2]); continue   # words sit on the heard words, never across a pause
         t0 = hw[i1]['start'] if i2 > i1 else (out[-1]['end'] if out else hw[0]['start'])
         t1 = hw[i2 - 1]['end'] if i2 > i1 else t0 + 0.25 * (j2 - j1)
         lens = [len(b[j]) + 1 for j in range(j1, j2)]; acc = t0

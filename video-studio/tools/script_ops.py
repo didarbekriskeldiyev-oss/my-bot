@@ -15,18 +15,33 @@ def drop_retakes(cid, hw, script_norm, norm, window=20.0):
     """A retake = the speaker restarts a phrase: the same 3 words (first 4 letters each) said again within `window` s,
     while the script has that phrase only once. Everything from the first try up to the restart is cut (keep the LAST take)."""
     key = lambda ws: tuple(norm(w)[:4] for w in ws)
-    once = {}
-    for i in range(len(script_norm) - 2): k = tuple(x[:4] for x in script_norm[i:i + 3]); once[k] = once.get(k, 0) + 1
+    tri = [tuple(x[:5] for x in script_norm[i:i + 3]) for i in range(len(script_norm) - 2)]
+    like = lambda x, y: difflib.SequenceMatcher(None, x, y).ratio() >= 0.6
+    in_script = lambda k: sum(all(like(a, b) for a, b in zip(k, t)) for t in tri)   # fuzzy: «мұнаны» ~ «мынаны»
     i = 0
     while i < len(hw) - 2:
         k = key(w['word'] for w in hw[i:i + 3])
         j = next((j for j in range(i + 1, len(hw) - 2) if hw[j]['start'] - hw[i]['start'] < window
                   and key(w['word'] for w in hw[j:j + 3]) == k), None)
-        if j is not None and once.get(k, 0) <= 1 and all(k):
+        if j is not None and all(k) and in_script(k) <= 1:
             JUNK.setdefault(cid, []).append((hw[i]['start'], hw[j]['start'] - 0.06, 'RETAKE: ' + ' '.join(w['word'].strip() for w in hw[i:j])))
             del hw[i:j]; continue
         i += 1
     return hw
+
+def spread(heard, written):
+    """Give each written word the time of the heard word(s) it stands for (by order), so a mismatch block never
+    stretches over a pause or a cut retake (spreading by time did — p19 kept a retake that way)."""
+    n, m, out = len(heard), len(written), []
+    if m <= n:
+        for k in range(m):
+            a, b = k * n // m, max(k * n // m + 1, (k + 1) * n // m)
+            out.append({'text': written[k], 'start': heard[a]['start'], 'end': heard[b - 1]['end']})
+    else:
+        for h in range(n):
+            ks = [k for k in range(m) if k * n // m == h]; d = (heard[h]['end'] - heard[h]['start']) / len(ks)
+            out += [{'text': written[k], 'start': heard[h]['start'] + q * d, 'end': heard[h]['start'] + (q + 1) * d} for q, k in enumerate(ks)]
+    return out
 
 def note(cid, op, hw, sw, i1, i2, j1, j2):
     if op == 'delete': JUNK.setdefault(cid, []).append((hw[i1]['start'], hw[i2 - 1]['end'], ' '.join(w['word'].strip() for w in hw[i1:i2])))
@@ -52,7 +67,9 @@ def report(path):
     open(path, 'w').write('\n'.join(lines) + '\n')
     return lines
 
-if __name__ == '__main__':   # self-check: a retake keeps its last take
+if __name__ == '__main__':   # self-checks
+    hh = [{'start': 0, 'end': 1}, {'start': 10, 'end': 11}]
+    sp = spread(hh, ['a', 'b', 'c']); assert sp[0]['start'] == 0 and sp[-1]['start'] >= 10, sp   # never placed inside the 1-10 s pause
     hw = [{'word': w, 'start': t, 'end': t + 0.3} for t, w in enumerate('оны тек болса маман оны тек болса маман стерильді'.split())]
     left = drop_retakes('x', hw, 'оны тек болса маман стерильді'.split(), str.lower)
     assert [w['word'] for w in left] == 'оны тек болса маман стерильді'.split() and left[0]['start'] == 4, left

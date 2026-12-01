@@ -3,7 +3,7 @@
  "segs": [
   {
    "at": 0.0,
-   "dur": 4.15,
+   "dur": 4.17,
    "voice": {
     "src": "p23/voice_IMG_2971.wav",
     "from": 0
@@ -19,37 +19,34 @@
    "flash": true
   },
   {
-   "at": 4.15,
-   "dur": 2.87,
+   "at": 4.17,
+   "dur": 2.91,
    "voice": {
     "src": "p23/voice_IMG_2972.wav",
     "from": 1.2
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B04.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m14599.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "massage"
   },
   {
-   "at": 7.02,
-   "dur": 1.05,
+   "at": 7.08,
+   "dur": 1.46,
    "voice": {
     "src": "p23/voice_IMG_2974.wav",
-    "from": 1.09
+    "from": 0
    },
    "video": {
     "src": "p23/IMG_2974.mp4",
-    "from": 1.09,
+    "from": 0,
     "zoom": [
      1.14,
      1.16
@@ -58,29 +55,42 @@
    "flash": true
   },
   {
-   "at": 8.07,
-   "dur": 3.41,
+   "at": 8.54,
+   "dur": 0.73,
+   "voice": {
+    "src": "p23/voice_IMG_2974.wav",
+    "from": 1.46
+   },
+   "video": {
+    "src": "p23/IMG_2974.mp4",
+    "from": 1.46,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   }
+  },
+  {
+   "at": 9.27,
+   "dur": 3.43,
    "voice": {
     "src": "p23/voice_IMG_2975.wav",
     "from": 0
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B06.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m20904.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "massage"
   },
   {
-   "at": 11.48,
+   "at": 12.7,
    "dur": 6.23,
    "voice": {
     "src": "p23/voice_IMG_2976.wav",
@@ -90,37 +100,34 @@
     "src": "p23/IMG_2976.mp4",
     "from": 0,
     "zoom": [
-     1.0,
-     1.02
+     1.14,
+     1.16
     ]
    },
    "flash": true
   },
   {
-   "at": 17.71,
-   "dur": 3.35,
+   "at": 18.93,
+   "dur": 3.33,
    "voice": {
     "src": "p23/voice_IMG_2977.wav",
-    "from": 0.64
+    "from": 0.68
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B14.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m42898.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "massage"
   },
   {
-   "at": 21.06,
-   "dur": 0.9,
+   "at": 22.26,
+   "dur": 0.94,
    "voice": {
     "src": "p23/voice_IMG_2982.wav",
     "from": 1.68
@@ -129,38 +136,22 @@
     "src": "p23/IMG_2982.mp4",
     "from": 1.68,
     "zoom": [
-     1.14,
-     1.16
+     1.0,
+     1.02
     ]
    },
    "flash": true
   },
   {
-   "at": 21.96,
-   "dur": 0.8,
+   "at": 23.2,
+   "dur": 0.72,
    "voice": {
     "src": "p23/voice_IMG_2982.wav",
-    "from": 2.58
+    "from": 2.62
    },
    "video": {
     "src": "p23/IMG_2982.mp4",
-    "from": 2.58,
-    "zoom": [
-     1.0,
-     1.02
-    ]
-   }
-  },
-  {
-   "at": 22.76,
-   "dur": 1.78,
-   "voice": {
-    "src": "p23/voice_IMG_2982.wav",
-    "from": 3.38
-   },
-   "video": {
-    "src": "p23/IMG_2982.mp4",
-    "from": 3.38,
+    "from": 2.62,
     "zoom": [
      1.14,
      1.16
@@ -168,15 +159,15 @@
    }
   },
   {
-   "at": 24.54,
-   "dur": 2.97,
+   "at": 23.92,
+   "dur": 1.76,
    "voice": {
     "src": "p23/voice_IMG_2982.wav",
-    "from": 5.16
+    "from": 3.34
    },
    "video": {
     "src": "p23/IMG_2982.mp4",
-    "from": 5.16,
+    "from": 3.34,
     "zoom": [
      1.0,
      1.02
@@ -184,219 +175,223 @@
    }
   },
   {
-   "at": 27.51,
-   "dur": 3.11,
+   "at": 25.68,
+   "dur": 3.02,
+   "voice": {
+    "src": "p23/voice_IMG_2982.wav",
+    "from": 5.1
+   },
+   "video": {
+    "src": "p23/IMG_2982.mp4",
+    "from": 5.1,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 28.7,
+   "dur": 3.038,
    "voice": {
     "src": "p23/voice_IMG_2983.wav",
-    "from": 2.48
+    "from": 2.505
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B26.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m36710.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "treat"
   },
   {
-   "at": 30.62,
-   "dur": 3.438,
+   "at": 31.738,
+   "dur": 3.453,
    "voice": {
     "src": "p23/voice_IMG_2985a.wav",
     "from": 0.0
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B11.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m13039.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "needle"
   },
   {
-   "at": 34.058,
-   "dur": 3.438,
+   "at": 35.191,
+   "dur": 3.453,
    "voice": {
     "src": "p23/voice_IMG_2985a.wav",
-    "from": 3.438
+    "from": 3.453
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B24.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m13059.mp4",
-     "from": 0.0
-    }
-   }
+    "blur": 0
+   },
+   "topic": "physio"
   },
   {
-   "at": 37.495,
-   "dur": 3.438,
+   "at": 38.643,
+   "dur": 3.453,
    "voice": {
     "src": "p23/voice_IMG_2985a.wav",
-    "from": 6.875
+    "from": 6.905
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B29.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m14599.mp4",
-     "from": 2.87
-    }
-   }
+    "blur": 0
+   },
+   "topic": "massage"
   },
   {
-   "at": 40.933,
-   "dur": 3.436,
+   "at": 42.096,
+   "dur": 3.451,
    "voice": {
     "src": "p23/voice_IMG_2985a.wav",
-    "from": 10.312
+    "from": 10.357
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B25.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m13059.mp4",
-     "from": 3.438
-    }
-   }
+    "blur": 0
+   },
+   "topic": "physio"
   },
   {
-   "at": 44.37,
-   "dur": 3.103,
+   "at": 45.548,
+   "dur": 3.11,
    "voice": {
     "src": "p23/voice_IMG_2985b.wav",
     "from": 0.0
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B09.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m48618.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "cupping"
   },
   {
-   "at": 47.473,
-   "dur": 3.103,
+   "at": 48.658,
+   "dur": 3.11,
    "voice": {
     "src": "p23/voice_IMG_2985b.wav",
-    "from": 3.103
+    "from": 3.11
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B10.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m20904.mp4",
-     "from": 3.41
-    }
-   }
+    "blur": 0
+   },
+   "topic": "cupping"
   },
   {
-   "at": 50.577,
-   "dur": 3.104,
+   "at": 51.768,
+   "dur": 3.11,
    "voice": {
     "src": "p23/voice_IMG_2985b.wav",
-    "from": 6.207
+    "from": 6.22
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B09.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m36710.mp4",
-     "from": 3.11
-    }
-   }
+    "blur": 0
+   },
+   "topic": "cupping"
   },
   {
-   "at": 53.68,
+   "at": 54.878,
    "dur": 3.2,
    "video": {
-    "src": "bg:green",
-    "from": 0,
+    "src": "lib2/B10.mp4",
+    "from": 3.11,
     "zoom": [
      1.0,
-     1.0
+     1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m13059.mp4",
-     "from": 0.0
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "cupping"
   },
   {
-   "at": 56.88,
-   "dur": 1.88,
+   "at": 58.078,
+   "dur": 2.93,
    "voice": {
     "src": "p23/voice_IMG_2986.wav",
-    "from": 1.05
+    "from": 0
    },
    "video": {
-    "src": "bg:green",
+    "src": "lib2/B01.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
      1.06
     ],
-    "blur": 0,
-    "under": {
-     "src": "stock/m14599.mp4",
-     "from": 6.308
-    }
+    "blur": 0
    },
-   "flash": true
+   "flash": true,
+   "topic": "clinic"
   },
   {
-   "at": 58.76,
-   "dur": 1.16,
+   "at": 61.008,
+   "dur": 1.03,
+   "voice": {
+    "src": "p23/voice_IMG_2986.wav",
+    "from": 3.951
+   },
+   "video": {
+    "src": "lib2/B02.mp4",
+    "from": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "blur": 0
+   },
+   "topic": "clinic"
+  },
+  {
+   "at": 62.038,
+   "dur": 1.2,
    "voice": {
     "src": "p23/voice_IMG_2987.wav",
     "from": 0
@@ -405,22 +400,38 @@
     "src": "p23/IMG_2987.mp4",
     "from": 0,
     "zoom": [
-     1.14,
-     1.16
+     1.0,
+     1.02
     ]
    },
    "flash": true
   },
   {
-   "at": 59.92,
-   "dur": 1.22,
+   "at": 63.238,
+   "dur": 1.2,
    "voice": {
     "src": "p23/voice_IMG_2987.wav",
-    "from": 1.16
+    "from": 1.2
    },
    "video": {
     "src": "p23/IMG_2987.mp4",
-    "from": 1.16,
+    "from": 1.2,
+    "zoom": [
+     1.14,
+     1.16
+    ]
+   }
+  },
+  {
+   "at": 64.438,
+   "dur": 3.4,
+   "voice": {
+    "src": "p23/voice_IMG_2987.wav",
+    "from": 2.4
+   },
+   "video": {
+    "src": "p23/IMG_2987.mp4",
+    "from": 2.4,
     "zoom": [
      1.0,
      1.02
@@ -428,24 +439,8 @@
    }
   },
   {
-   "at": 61.14,
-   "dur": 3.42,
-   "voice": {
-    "src": "p23/voice_IMG_2987.wav",
-    "from": 2.38
-   },
-   "video": {
-    "src": "p23/IMG_2987.mp4",
-    "from": 2.38,
-    "zoom": [
-     1.14,
-     1.16
-    ]
-   }
-  },
-  {
-   "at": 64.56,
-   "dur": 3.9,
+   "at": 67.838,
+   "dur": 3.94,
    "voice": {
     "src": "p23/voice_IMG_2987.wav",
     "from": 5.8
@@ -454,40 +449,40 @@
     "src": "p23/IMG_2987.mp4",
     "from": 5.8,
     "zoom": [
-     1.0,
-     1.02
-    ]
-   }
-  },
-  {
-   "at": 68.46,
-   "dur": 2.36,
-   "voice": {
-    "src": "p23/voice_IMG_2987.wav",
-    "from": 9.7
-   },
-   "video": {
-    "src": "p23/IMG_2987.mp4",
-    "from": 9.7,
-    "zoom": [
      1.14,
      1.16
     ]
    }
   },
   {
-   "at": 70.82,
-   "dur": 1.79,
+   "at": 71.778,
+   "dur": 2.22,
    "voice": {
     "src": "p23/voice_IMG_2987.wav",
-    "from": 12.06
+    "from": 9.74
    },
    "video": {
     "src": "p23/IMG_2987.mp4",
-    "from": 12.06,
+    "from": 9.74,
     "zoom": [
      1.0,
      1.02
+    ]
+   }
+  },
+  {
+   "at": 73.998,
+   "dur": 1.93,
+   "voice": {
+    "src": "p23/voice_IMG_2987.wav",
+    "from": 11.96
+   },
+   "video": {
+    "src": "p23/IMG_2987.mp4",
+    "from": 11.96,
+    "zoom": [
+     1.14,
+     1.16
     ]
    }
   }
@@ -495,1000 +490,1000 @@
  "phrases": [
   {
    "start": 0.0,
-   "end": 1.94,
+   "end": 1.98,
    "words": [
     {
      "text": "Клиенттеріміздің",
      "start": 0.0,
-     "end": 1.5
+     "end": 1.52
     },
     {
      "text": "қоятын",
-     "start": 1.5,
-     "end": 1.94
+     "start": 1.52,
+     "end": 1.98
     }
    ],
    "dot": false
   },
   {
-   "start": 1.94,
-   "end": 4.33,
+   "start": 1.98,
+   "end": 4.35,
    "words": [
     {
      "text": "топ-5",
-     "start": 1.94,
+     "start": 1.98,
      "end": 2.5,
      "style": "box"
     },
     {
      "text": "сұрақтарына",
      "start": 2.5,
-     "end": 3.08
+     "end": 3.1
     },
     {
      "text": "жауап",
-     "start": 3.08,
-     "end": 3.5
+     "start": 3.1,
+     "end": 3.52
     },
     {
      "text": "берейін",
-     "start": 3.5,
-     "end": 3.9
+     "start": 3.52,
+     "end": 3.92
     }
    ],
    "dot": true
   },
   {
-   "start": 4.33,
-   "end": 5.79,
+   "start": 4.35,
+   "end": 5.83,
    "words": [
     {
      "text": "Массаждан",
-     "start": 4.33,
-     "end": 5.05
+     "start": 4.35,
+     "end": 5.09
     },
     {
      "text": "кейін",
-     "start": 5.05,
-     "end": 5.43
+     "start": 5.09,
+     "end": 5.47
     },
     {
      "text": "дене",
-     "start": 5.43,
-     "end": 5.79
+     "start": 5.47,
+     "end": 5.83
     }
    ],
    "dot": false
   },
   {
-   "start": 5.79,
-   "end": 7.2,
+   "start": 5.83,
+   "end": 7.08,
    "words": [
     {
      "text": "ауыруы",
-     "start": 5.79,
-     "end": 6.23,
+     "start": 5.83,
+     "end": 6.27,
      "style": "accent"
     },
     {
      "text": "мүмкін",
-     "start": 6.23,
-     "end": 6.59,
+     "start": 6.27,
+     "end": 6.63,
      "style": "box"
     },
     {
      "text": "бе?",
-     "start": 6.59,
-     "end": 6.77
+     "start": 6.63,
+     "end": 6.83
     }
    ],
    "dot": false
   },
   {
-   "start": 7.2,
-   "end": 8.07,
+   "start": 7.08,
+   "end": 9.27,
    "words": [
     {
      "text": "Иә",
-     "start": 7.2,
-     "end": 7.45
+     "start": 7.08,
+     "end": 8.46
     },
     {
      "text": "мүмкін",
-     "start": 7.45,
-     "end": 7.82,
+     "start": 8.58,
+     "end": 9.02,
      "style": "box"
     }
    ],
    "dot": true
   },
   {
-   "start": 8.07,
-   "end": 10.19,
+   "start": 9.27,
+   "end": 11.41,
    "words": [
     {
      "text": "Қандай",
-     "start": 8.07,
-     "end": 9.29
+     "start": 9.27,
+     "end": 10.51
     },
     {
      "text": "жағдайда",
-     "start": 9.29,
-     "end": 9.71
+     "start": 10.51,
+     "end": 10.95
     },
     {
      "text": "массаж",
-     "start": 9.71,
-     "end": 10.19,
+     "start": 10.95,
+     "end": 11.41,
      "style": "accent"
     }
    ],
    "dot": false
   },
   {
-   "start": 10.19,
-   "end": 11.48,
+   "start": 11.41,
+   "end": 12.7,
    "words": [
     {
      "text": "жасатуға",
-     "start": 10.19,
-     "end": 10.69
+     "start": 11.41,
+     "end": 11.91
     },
     {
      "text": "болмайды?",
-     "start": 10.69,
-     "end": 11.23,
+     "start": 11.91,
+     "end": 12.45,
      "style": "box"
     }
    ],
    "dot": false
   },
   {
-   "start": 11.48,
-   "end": 13.82,
+   "start": 12.7,
+   "end": 15.06,
    "words": [
     {
      "text": "Дене",
-     "start": 11.48,
-     "end": 12.72
+     "start": 12.7,
+     "end": 13.98
     },
     {
      "text": "температурасы",
-     "start": 12.72,
-     "end": 13.48,
+     "start": 13.98,
+     "end": 14.72,
      "style": "accent"
     },
     {
      "text": "болған",
-     "start": 13.48,
-     "end": 13.82
+     "start": 14.72,
+     "end": 15.06
     }
    ],
    "dot": false
   },
   {
-   "start": 13.82,
-   "end": 15.08,
+   "start": 15.06,
+   "end": 16.3,
    "words": [
     {
      "text": "кезде",
-     "start": 13.82,
-     "end": 14.12
+     "start": 15.06,
+     "end": 15.36
     },
     {
      "text": "және",
-     "start": 14.12,
-     "end": 14.94
+     "start": 15.36,
+     "end": 16.2
     },
     {
      "text": "де",
-     "start": 14.94,
-     "end": 15.08
+     "start": 16.2,
+     "end": 16.3
     }
    ],
    "dot": false
   },
   {
-   "start": 15.08,
-   "end": 16.311,
+   "start": 16.3,
+   "end": 17.58,
    "words": [
     {
      "text": "денеде",
-     "start": 15.08,
-     "end": 15.56
+     "start": 16.3,
+     "end": 16.78
     },
     {
      "text": "түрлі",
-     "start": 15.56,
-     "end": 15.9
+     "start": 16.78,
+     "end": 17.14
     },
     {
      "text": "қышыма",
-     "start": 15.9,
-     "end": 16.311,
+     "start": 17.14,
+     "end": 17.58,
      "style": "accent"
     }
    ],
    "dot": false
   },
   {
-   "start": 16.311,
-   "end": 17.89,
+   "start": 17.58,
+   "end": 19.11,
    "words": [
     {
      "text": "аурулары",
-     "start": 16.311,
-     "end": 16.84
+     "start": 17.58,
+     "end": 18.1
     },
     {
      "text": "болған",
-     "start": 16.84,
-     "end": 17.18
+     "start": 18.1,
+     "end": 18.42
     },
     {
      "text": "кезде",
-     "start": 17.18,
-     "end": 17.46
+     "start": 18.42,
+     "end": 18.68
     }
    ],
    "dot": true
   },
   {
-   "start": 17.89,
-   "end": 19.37,
+   "start": 19.11,
+   "end": 20.57,
    "words": [
     {
      "text": "Массаждан",
-     "start": 17.89,
-     "end": 18.69
+     "start": 19.11,
+     "end": 19.91
     },
     {
      "text": "кейін",
-     "start": 18.69,
-     "end": 19.03
+     "start": 19.91,
+     "end": 20.23
     },
     {
      "text": "бірден",
-     "start": 19.03,
-     "end": 19.37
+     "start": 20.23,
+     "end": 20.57
     }
    ],
    "dot": false
   },
   {
-   "start": 19.37,
-   "end": 21.24,
+   "start": 20.57,
+   "end": 22.44,
    "words": [
     {
      "text": "жаттығуға",
-     "start": 19.37,
-     "end": 19.99,
+     "start": 20.57,
+     "end": 21.19,
      "style": "accent"
     },
     {
      "text": "баруға",
-     "start": 19.99,
-     "end": 20.41
+     "start": 21.19,
+     "end": 21.61
     },
     {
      "text": "бола",
-     "start": 20.41,
-     "end": 20.66
+     "start": 21.61,
+     "end": 21.81
     },
     {
      "text": "ма?",
-     "start": 20.66,
-     "end": 20.81
+     "start": 21.81,
+     "end": 22.01
     }
    ],
    "dot": false
   },
   {
-   "start": 21.24,
-   "end": 22.8,
+   "start": 22.44,
+   "end": 23.96,
    "words": [
     {
      "text": "Жоқ",
-     "start": 21.24,
-     "end": 22.0,
+     "start": 22.44,
+     "end": 23.24,
      "style": "pop"
     },
     {
      "text": "болмайды",
-     "start": 22.0,
-     "end": 22.54,
+     "start": 23.24,
+     "end": 23.76,
      "style": "box"
     }
    ],
    "dot": false
   },
   {
-   "start": 22.8,
-   "end": 24.58,
+   "start": 23.96,
+   "end": 25.72,
    "words": [
     {
      "text": "себебі",
-     "start": 22.8,
-     "end": 23.28
+     "start": 23.96,
+     "end": 24.5
     },
     {
      "text": "дене",
-     "start": 23.28,
-     "end": 23.64
+     "start": 24.5,
+     "end": 24.86
     },
     {
      "text": "қызып",
-     "start": 23.64,
-     "end": 23.96,
+     "start": 24.86,
+     "end": 25.18,
      "style": "box"
     },
     {
      "text": "тұрады",
-     "start": 23.96,
-     "end": 24.34
-    }
-   ],
-   "dot": false
-  },
-  {
-   "start": 24.58,
-   "end": 25.56,
-   "words": [
-    {
-     "text": "ал",
-     "start": 24.58,
-     "end": 24.74
-    },
-    {
-     "text": "дене",
-     "start": 24.74,
-     "end": 25.12
-    },
-    {
-     "text": "қызғанда",
-     "start": 25.12,
+     "start": 25.18,
      "end": 25.56
     }
    ],
    "dot": false
   },
   {
-   "start": 25.56,
-   "end": 27.69,
+   "start": 25.72,
+   "end": 26.78,
+   "words": [
+    {
+     "text": "ал",
+     "start": 25.72,
+     "end": 25.96
+    },
+    {
+     "text": "дене",
+     "start": 25.96,
+     "end": 26.36
+    },
+    {
+     "text": "қызғанда",
+     "start": 26.36,
+     "end": 26.78
+    }
+   ],
+   "dot": false
+  },
+  {
+   "start": 26.78,
+   "end": 28.88,
    "words": [
     {
      "text": "барлық",
-     "start": 25.56,
-     "end": 26.12
+     "start": 26.78,
+     "end": 27.34
     },
     {
      "text": "клеткалар",
-     "start": 26.12,
-     "end": 26.68,
+     "start": 27.34,
+     "end": 27.9,
      "style": "accent"
     },
     {
      "text": "ашылады",
-     "start": 26.68,
-     "end": 27.26
+     "start": 27.9,
+     "end": 28.48
     }
    ],
    "dot": true
   },
   {
-   "start": 27.69,
-   "end": 29.53,
+   "start": 28.88,
+   "end": 30.72,
    "words": [
     {
      "text": "Комплекс",
-     "start": 27.69,
-     "end": 28.61
+     "start": 28.88,
+     "end": 30.34
     },
     {
      "text": "ем",
-     "start": 28.61,
-     "end": 28.61
+     "start": 30.34,
+     "end": 30.34
     },
     {
      "text": "қанша",
-     "start": 28.61,
-     "end": 29.53
+     "start": 30.34,
+     "end": 30.72
     }
    ],
    "dot": false
   },
   {
-   "start": 29.53,
-   "end": 30.62,
+   "start": 30.72,
+   "end": 31.738,
    "words": [
     {
      "text": "кезеңнен",
-     "start": 29.53,
-     "end": 29.99
+     "start": 30.72,
+     "end": 31.14
     },
     {
      "text": "тұрады?",
-     "start": 29.99,
-     "end": 30.37
+     "start": 31.14,
+     "end": 31.56
     }
    ],
    "dot": false
   },
   {
-   "start": 30.62,
-   "end": 32.64,
+   "start": 31.738,
+   "end": 33.718,
    "words": [
     {
      "text": "Негізгі",
-     "start": 30.62,
-     "end": 31.22
+     "start": 31.738,
+     "end": 32.358
     },
     {
      "text": "алты",
-     "start": 31.22,
-     "end": 31.54,
+     "start": 32.358,
+     "end": 32.678,
      "style": "box"
     },
     {
      "text": "кезеңнен",
-     "start": 31.54,
-     "end": 31.98
+     "start": 32.678,
+     "end": 33.138
     },
     {
      "text": "тұрады",
-     "start": 31.98,
-     "end": 32.36
+     "start": 33.138,
+     "end": 33.518
     }
    ],
    "dot": true
   },
   {
-   "start": 32.64,
-   "end": 34.267,
+   "start": 33.718,
+   "end": 35.618,
    "words": [
     {
      "text": "Тоқпен",
-     "start": 32.64,
-     "end": 33.2,
+     "start": 33.718,
+     "end": 34.338,
      "style": "box"
     },
     {
      "text": "ине",
-     "start": 33.2,
-     "end": 33.505
+     "start": 34.338,
+     "end": 34.808
     },
     {
      "text": "терапиясы",
-     "start": 33.505,
-     "end": 34.267
+     "start": 34.808,
+     "end": 35.278
     }
    ],
    "dot": false
   },
   {
-   "start": 34.267,
-   "end": 35.6,
+   "start": 35.618,
+   "end": 36.738,
    "words": [
     {
      "text": "арнайы",
-     "start": 34.267,
-     "end": 34.8
+     "start": 35.618,
+     "end": 35.938
     },
     {
      "text": "аппарат",
-     "start": 34.8,
-     "end": 35.24
+     "start": 35.938,
+     "end": 36.378
     },
     {
      "text": "арқылы",
-     "start": 35.24,
-     "end": 35.6
+     "start": 36.378,
+     "end": 36.738
     }
    ],
    "dot": false
   },
   {
-   "start": 35.6,
-   "end": 37.1,
+   "start": 36.738,
+   "end": 38.198,
    "words": [
     {
      "text": "электр",
-     "start": 35.6,
-     "end": 36.04
+     "start": 36.738,
+     "end": 37.178
     },
     {
      "text": "тогын",
-     "start": 36.04,
-     "end": 36.38
+     "start": 37.178,
+     "end": 37.518
     },
     {
      "text": "қолдану",
-     "start": 36.38,
-     "end": 36.82
+     "start": 37.518,
+     "end": 37.978
     }
    ],
    "dot": true
   },
   {
-   "start": 37.1,
-   "end": 38.4,
+   "start": 38.198,
+   "end": 39.558,
    "words": [
     {
      "text": "Емдік",
-     "start": 37.1,
-     "end": 37.58
+     "start": 38.198,
+     "end": 38.718
     },
     {
      "text": "массаж",
-     "start": 37.58,
-     "end": 38.08,
+     "start": 38.718,
+     "end": 39.218,
      "style": "accent"
     }
    ],
    "dot": false
   },
   {
-   "start": 38.4,
-   "end": 40.32,
+   "start": 39.558,
+   "end": 41.498,
    "words": [
     {
      "text": "тізе",
-     "start": 38.4,
-     "end": 38.66
+     "start": 39.558,
+     "end": 39.798
     },
     {
      "text": "аймағына",
-     "start": 38.66,
-     "end": 39.1
+     "start": 39.798,
+     "end": 40.238
     },
     {
      "text": "массаж",
-     "start": 39.1,
-     "end": 39.531,
+     "start": 40.238,
+     "end": 40.838,
      "style": "accent"
     },
     {
      "text": "жасау",
-     "start": 39.531,
-     "end": 39.9
+     "start": 40.838,
+     "end": 41.058
     }
    ],
    "dot": true
   },
   {
-   "start": 40.32,
-   "end": 41.46,
+   "start": 41.498,
+   "end": 42.638,
    "words": [
     {
      "text": "Физиотерапия",
-     "start": 40.32,
-     "end": 41.12,
+     "start": 41.498,
+     "end": 42.258,
      "style": "box"
     }
    ],
    "dot": false
   },
   {
-   "start": 41.46,
-   "end": 42.64,
+   "start": 42.638,
+   "end": 43.738,
    "words": [
     {
      "text": "тізе",
-     "start": 41.46,
-     "end": 41.8
+     "start": 42.638,
+     "end": 42.938
     },
     {
      "text": "буынына",
-     "start": 41.8,
-     "end": 42.2
+     "start": 42.938,
+     "end": 43.358
     },
     {
      "text": "арналған",
-     "start": 42.2,
-     "end": 42.64
+     "start": 43.358,
+     "end": 43.718
     }
    ],
    "dot": false
   },
   {
-   "start": 42.64,
-   "end": 44.37,
+   "start": 43.738,
+   "end": 45.548,
    "words": [
     {
      "text": "физиотерапиялық",
-     "start": 42.64,
-     "end": 43.58
+     "start": 43.738,
+     "end": 44.718
     },
     {
      "text": "процедура",
-     "start": 43.58,
-     "end": 44.12
+     "start": 44.718,
+     "end": 45.298
     }
    ],
    "dot": true
   },
   {
-   "start": 44.37,
-   "end": 45.93,
+   "start": 45.548,
+   "end": 47.108,
    "words": [
     {
      "text": "Бамбук",
-     "start": 44.37,
-     "end": 45.21,
+     "start": 45.548,
+     "end": 46.408,
      "style": "box"
     },
     {
      "text": "банкілері",
-     "start": 45.21,
-     "end": 45.79
+     "start": 46.408,
+     "end": 47.008
     }
    ],
    "dot": true
   },
   {
-   "start": 45.93,
-   "end": 47.37,
+   "start": 47.108,
+   "end": 48.568,
    "words": [
     {
      "text": "Аяқтың",
-     "start": 45.93,
-     "end": 46.45
+     "start": 47.108,
+     "end": 47.648
     },
     {
      "text": "төменгі",
-     "start": 46.45,
-     "end": 46.89
+     "start": 47.648,
+     "end": 48.088
     },
     {
      "text": "бөлігіне",
-     "start": 46.89,
-     "end": 47.37
+     "start": 48.088,
+     "end": 48.568
     }
    ],
    "dot": false
   },
   {
-   "start": 47.37,
-   "end": 49.31,
+   "start": 48.568,
+   "end": 50.528,
    "words": [
     {
      "text": "арнайы",
-     "start": 47.37,
-     "end": 47.87
+     "start": 48.568,
+     "end": 49.068
     },
     {
      "text": "бамбук",
-     "start": 47.87,
-     "end": 48.23,
+     "start": 49.068,
+     "end": 49.448,
      "style": "box"
     },
     {
      "text": "банкілерін",
-     "start": 48.23,
-     "end": 48.861
+     "start": 49.448,
+     "end": 49.928
     },
     {
      "text": "қою",
-     "start": 48.861,
-     "end": 49.09
+     "start": 49.928,
+     "end": 50.288
     }
    ],
    "dot": true
   },
   {
-   "start": 49.31,
-   "end": 51.03,
+   "start": 50.528,
+   "end": 52.248,
    "words": [
     {
      "text": "Арнайы",
-     "start": 49.31,
-     "end": 49.93
+     "start": 50.528,
+     "end": 51.128
     },
     {
      "text": "нүктеден",
-     "start": 49.93,
-     "end": 50.33
+     "start": 51.128,
+     "end": 51.548
     },
     {
      "text": "қан",
-     "start": 50.33,
-     "end": 50.61,
+     "start": 51.548,
+     "end": 51.818,
      "style": "accent"
     },
     {
      "text": "алу",
-     "start": 50.61,
-     "end": 50.89
+     "start": 51.818,
+     "end": 52.088
     }
    ],
    "dot": true
   },
   {
-   "start": 51.03,
-   "end": 52.59,
+   "start": 52.248,
+   "end": 53.728,
    "words": [
     {
      "text": "Арнайы",
-     "start": 51.03,
-     "end": 51.55
+     "start": 52.248,
+     "end": 52.748
     },
     {
      "text": "нүктеге",
-     "start": 51.55,
-     "end": 51.91
+     "start": 52.748,
+     "end": 53.128
     },
     {
      "text": "бағытталған",
-     "start": 51.91,
-     "end": 52.59
+     "start": 53.128,
+     "end": 53.728
     }
    ],
    "dot": false
   },
   {
-   "start": 52.59,
-   "end": 57.06,
+   "start": 53.728,
+   "end": 58.078,
    "words": [
     {
      "text": "емдік",
-     "start": 52.59,
-     "end": 52.93
+     "start": 53.728,
+     "end": 54.128
     },
     {
      "text": "процедура",
-     "start": 52.93,
-     "end": 53.43
+     "start": 54.128,
+     "end": 54.628
     }
    ],
    "dot": true
   },
   {
-   "start": 57.06,
-   "end": 58.13,
+   "start": 58.078,
+   "end": 61.188,
    "words": [
     {
      "text": "Емді",
-     "start": 57.06,
-     "end": 57.38
+     "start": 58.078,
+     "end": 59.638
     },
     {
      "text": "бөліп",
-     "start": 57.38,
-     "end": 57.78,
+     "start": 59.638,
+     "end": 60.298,
      "style": "box"
     },
     {
      "text": "төлеуге",
-     "start": 57.78,
-     "end": 58.13
+     "start": 60.298,
+     "end": 60.758
     }
    ],
    "dot": false
   },
   {
-   "start": 58.13,
-   "end": 58.76,
+   "start": 61.188,
+   "end": 62.038,
    "words": [
     {
      "text": "бола",
-     "start": 58.13,
-     "end": 58.33
+     "start": 61.188,
+     "end": 61.528
     },
     {
      "text": "ма?",
-     "start": 58.33,
-     "end": 58.51
+     "start": 61.528,
+     "end": 61.788
     }
    ],
    "dot": false
   },
   {
-   "start": 58.76,
-   "end": 59.96,
+   "start": 62.038,
+   "end": 63.278,
    "words": [
     {
      "text": "Иә",
-     "start": 58.76,
-     "end": 59.86
+     "start": 62.038,
+     "end": 63.138
     }
    ],
    "dot": false
   },
   {
-   "start": 59.96,
-   "end": 61.18,
+   "start": 63.278,
+   "end": 64.478,
    "words": [
     {
      "text": "бөліп",
-     "start": 59.96,
-     "end": 60.24,
+     "start": 63.278,
+     "end": 63.558,
      "style": "box"
     },
     {
      "text": "төлеуге",
-     "start": 60.24,
-     "end": 60.66
+     "start": 63.558,
+     "end": 63.898
     },
     {
      "text": "болады",
-     "start": 60.66,
-     "end": 61.1
+     "start": 63.898,
+     "end": 64.398
     }
    ],
    "dot": true
   },
   {
-   "start": 61.18,
-   "end": 62.3,
+   "start": 64.478,
+   "end": 65.598,
    "words": [
     {
      "text": "Қазір",
-     "start": 61.18,
-     "end": 61.54
+     "start": 64.478,
+     "end": 64.838
     },
     {
      "text": "Asyl",
-     "start": 61.54,
-     "end": 61.94,
+     "start": 64.838,
+     "end": 65.238,
      "style": "box"
     },
     {
      "text": "Ine",
-     "start": 61.94,
-     "end": 62.3,
+     "start": 65.238,
+     "end": 65.598,
      "style": "box"
     }
    ],
    "dot": false
   },
   {
-   "start": 62.3,
-   "end": 64.6,
+   "start": 65.598,
+   "end": 67.878,
    "words": [
     {
      "text": "медициналық",
-     "start": 62.3,
-     "end": 62.78
+     "start": 65.598,
+     "end": 66.078
     },
     {
      "text": "орталығында",
-     "start": 62.78,
-     "end": 63.34
+     "start": 66.078,
+     "end": 66.638
     },
     {
      "text": "0-0-24",
-     "start": 63.34,
-     "end": 64.42,
+     "start": 66.638,
+     "end": 67.738,
      "style": "box"
     }
    ],
    "dot": false
   },
   {
-   "start": 64.6,
-   "end": 65.6,
+   "start": 67.878,
+   "end": 68.898,
    "words": [
     {
      "text": "яғни",
-     "start": 64.6,
-     "end": 64.78
+     "start": 67.878,
+     "end": 68.078
     },
     {
      "text": "24",
-     "start": 64.78,
-     "end": 65.18
+     "start": 68.078,
+     "end": 68.478
     },
     {
      "text": "айға",
-     "start": 65.18,
-     "end": 65.6
+     "start": 68.478,
+     "end": 68.898
     }
    ],
    "dot": false
   },
   {
-   "start": 65.6,
-   "end": 66.9,
+   "start": 68.898,
+   "end": 70.198,
    "words": [
     {
      "text": "пайызсыз",
-     "start": 65.6,
-     "end": 66.12,
+     "start": 68.898,
+     "end": 69.438,
      "style": "accent"
     },
     {
      "text": "бөліп",
-     "start": 66.12,
-     "end": 66.38,
+     "start": 69.438,
+     "end": 69.658,
      "style": "box"
     },
     {
      "text": "төлеу",
-     "start": 66.38,
-     "end": 66.9
+     "start": 69.658,
+     "end": 70.198
     }
    ],
    "dot": false
   },
   {
-   "start": 66.9,
-   "end": 68.5,
+   "start": 70.198,
+   "end": 71.818,
    "words": [
     {
      "text": "мүмкіндігі",
-     "start": 66.9,
-     "end": 67.68
+     "start": 70.198,
+     "end": 70.978
     },
     {
      "text": "қарастырылған",
-     "start": 67.68,
-     "end": 68.34
+     "start": 70.978,
+     "end": 71.638
     }
    ],
    "dot": true
   },
   {
-   "start": 68.5,
-   "end": 70.06,
+   "start": 71.818,
+   "end": 73.358,
    "words": [
     {
      "text": "Сол",
-     "start": 68.5,
-     "end": 68.86
+     "start": 71.818,
+     "end": 72.158
     },
     {
      "text": "себепті",
-     "start": 68.86,
-     "end": 69.26
+     "start": 72.158,
+     "end": 72.558
     },
     {
      "text": "мүмкіндігіңізді",
-     "start": 69.26,
-     "end": 70.06
+     "start": 72.558,
+     "end": 73.358
     }
    ],
    "dot": false
   },
   {
-   "start": 70.06,
-   "end": 70.86,
+   "start": 73.358,
+   "end": 74.038,
    "words": [
     {
      "text": "жіберіп",
-     "start": 70.06,
-     "end": 70.36
+     "start": 73.358,
+     "end": 73.658
     },
     {
      "text": "алмай",
-     "start": 70.36,
-     "end": 70.58
+     "start": 73.658,
+     "end": 73.878
     }
    ],
    "dot": false
   },
   {
-   "start": 70.86,
-   "end": 72.86,
+   "start": 74.038,
+   "end": 76.178,
    "words": [
     {
      "text": "тез",
-     "start": 70.86,
-     "end": 71.08
+     "start": 74.038,
+     "end": 74.378
     },
     {
      "text": "арада",
-     "start": 71.08,
-     "end": 71.38
+     "start": 74.378,
+     "end": 74.638
     },
     {
      "text": "ем",
-     "start": 71.38,
-     "end": 71.74
+     "start": 74.638,
+     "end": 75.058
     },
     {
      "text": "қабылдаңыз",
-     "start": 71.74,
-     "end": 72.36
+     "start": 75.058,
+     "end": 75.678
     }
    ],
    "dot": true
@@ -1497,61 +1492,61 @@
  "titles": [
   {
    "start": 0.0,
-   "end": 3.9,
+   "end": 3.92,
    "bold": "ТОП-5",
    "italic": "сұрақ",
    "y": 0.14
   },
   {
-   "start": 22.8,
-   "end": 27.26,
+   "start": 23.96,
+   "end": 28.48,
    "bold": "ДЕНЕ",
    "italic": "қызып тұрады",
    "y": 0.14
   },
   {
-   "start": 32.64,
-   "end": 37.050000000000004,
+   "start": 33.718,
+   "end": 38.148,
    "bold": "ТОҚ + ИНЕ",
    "italic": "терапиясы",
    "num": "01",
    "y": 0.12
   },
   {
-   "start": 37.1,
-   "end": 40.27,
+   "start": 38.198,
+   "end": 41.448,
    "bold": "ЕМДІК",
    "italic": "массаж",
    "num": "02",
    "y": 0.12
   },
   {
-   "start": 40.32,
-   "end": 44.12,
+   "start": 41.498,
+   "end": 45.298,
    "bold": "ФИЗИО",
    "italic": "терапия",
    "num": "03",
    "y": 0.12
   },
   {
-   "start": 49.33,
-   "end": 53.43,
+   "start": 50.528,
+   "end": 54.628,
    "bold": "ҚАН АЛУ",
    "italic": "нүктеден",
    "num": "05",
    "y": 0.12
   },
   {
-   "start": 53.68,
-   "end": 56.88,
+   "start": 54.878,
+   "end": 58.078,
    "bold": "ҚОСЫМША",
    "italic": "ем + шөп дәрісі",
    "num": "06",
    "y": 0.12
   },
   {
-   "start": 68.5,
-   "end": 72.36,
+   "start": 71.818,
+   "end": 75.678,
    "bold": "ТЕЗ АРАДА",
    "italic": "ем қабылдаңыз",
    "y": 0.14
@@ -1560,140 +1555,140 @@
  "sfx": [
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 22.6,
+   "at": 23.76,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 32.44,
+   "at": 33.518,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 36.9,
+   "at": 37.998,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 40.12,
+   "at": 41.298,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 49.13,
+   "at": 50.328,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 53.48,
+   "at": 54.678,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 68.3,
+   "at": 71.618,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 11.32,
+   "at": 12.54,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 32.39,
+   "at": 33.468,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 36.85,
+   "at": 37.948,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 40.07,
+   "at": 41.248,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 49.08,
+   "at": 50.278,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_whoosh.wav",
-   "at": 53.48,
+   "at": 54.678,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_pop.wav",
-   "at": 11.48,
+   "at": 12.7,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_pop.wav",
-   "at": 15.08,
+   "at": 16.3,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 4.27,
+   "at": 4.29,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 8.01,
+   "at": 9.21,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 17.83,
+   "at": 19.05,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 27.63,
+   "at": 28.82,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 57.0,
+   "at": 58.018,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 30.56,
+   "at": 31.678,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 7.2,
+   "at": 7.08,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 21.24,
+   "at": 22.44,
    "volume": 0.5
   },
   {
    "src": "sfx/soft_chime.wav",
-   "at": 63.22,
+   "at": 66.518,
    "volume": 0.5
   }
  ],
  "lists": [
   {
-   "start": 11.52,
-   "end": 17.560000000000002,
+   "start": 12.74,
+   "end": 18.78,
    "bold": "БОЛМАЙДЫ",
    "italic": "",
    "icon": "warn",
    "items": [
     {
      "text": "Дене қызуы болғанда",
-     "at": 11.48
+     "at": 12.7
     },
     {
      "text": "Қышыма, тері аурулары",
-     "at": 15.08
+     "at": 16.3
     }
    ]
   }
@@ -1702,48 +1697,48 @@
  "stats": [],
  "adv": [
   {
-   "start": 4.27,
-   "end": 7.12,
+   "start": 4.29,
+   "end": 7.0,
    "num": "Сұрақ 1 / 5",
    "title": "СҰРАҚ",
    "italic": "№1",
    "line": "Массаждан кейін дене ауыруы мүмкін бе?"
   },
   {
-   "start": 8.01,
-   "end": 11.4,
+   "start": 9.21,
+   "end": 12.620000000000001,
    "num": "Сұрақ 2 / 5",
    "title": "СҰРАҚ",
    "italic": "№2",
    "line": "Қандай жағдайда массаж жасатуға болмайды?"
   },
   {
-   "start": 17.83,
-   "end": 21.16,
+   "start": 19.05,
+   "end": 22.36,
    "num": "Сұрақ 3 / 5",
    "title": "СҰРАҚ",
    "italic": "№3",
    "line": "Массаждан кейін бірден жаттығуға баруға бола ма?"
   },
   {
-   "start": 27.63,
-   "end": 30.54,
+   "start": 28.82,
+   "end": 31.658,
    "num": "Сұрақ 4 / 5",
    "title": "СҰРАҚ",
    "italic": "№4",
    "line": "Кешенді ем қанша кезеңнен тұрады?"
   },
   {
-   "start": 57.0,
-   "end": 58.68,
+   "start": 58.018,
+   "end": 61.958,
    "num": "Сұрақ 5 / 5",
    "title": "СҰРАҚ",
    "italic": "№5",
    "line": "Емді бөліп төлеуге бола ма?"
   },
   {
-   "start": 30.56,
-   "end": 32.59,
+   "start": 31.678,
+   "end": 33.668000000000006,
    "num": "Комплекс ем",
    "big": "6",
    "unit": "кезең",
@@ -1754,76 +1749,28 @@
  ],
  "slams": [
   {
-   "start": 7.2,
-   "end": 8.120000000000001,
+   "start": 7.08,
+   "end": 9.32,
    "text": "ИӘ, МҮМКІН"
   },
   {
-   "start": 21.24,
-   "end": 22.75,
+   "start": 22.44,
+   "end": 23.91,
    "text": "ЖОҚ!",
    "sub": "бірден болмайды"
   }
  ],
- "stages": [
-  {
-   "start": 32.59,
-   "end": 37.050000000000004,
-   "kind": "needle",
-   "bold": "",
-   "italic": ""
-  },
-  {
-   "start": 37.050000000000004,
-   "end": 40.27,
-   "kind": "massage",
-   "bold": "",
-   "italic": ""
-  },
-  {
-   "start": 40.27,
-   "end": 44.169999999999995,
-   "kind": "physio",
-   "bold": "",
-   "italic": ""
-  },
-  {
-   "start": 49.28,
-   "end": 53.48,
-   "kind": "points",
-   "bold": "",
-   "italic": ""
-  },
-  {
-   "start": 53.68,
-   "end": 56.88,
-   "kind": "meds",
-   "bold": "",
-   "italic": "",
-   "herbsAt": 54.88
-  }
- ],
- "xsections": [
-  {
-   "start": 44.31,
-   "end": 49.28,
-   "placeAt": 44.61,
-   "suctionAt": 45.93,
-   "bold": "БАМБУК",
-   "italic": "банкілері"
-  }
- ],
  "kaspi": [
   {
-   "start": 63.220000000000006,
-   "end": 68.45,
-   "numbersAt": 63.34,
-   "darkAt": 64.78,
-   "zeroAt": 65.6
+   "start": 66.518,
+   "end": 71.768,
+   "numbersAt": 66.638,
+   "darkAt": 68.078,
+   "zeroAt": 68.898
   }
  ],
  "endCard": {
-  "at": 72.91,
+  "at": 76.228,
   "brand": "Asyl Ine",
   "tagline": "ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ",
   "line": "24 айға пайызсыз бөліп төлеу",
@@ -1831,7 +1778,7 @@
   "logo": true,
   "kaspi": true
  },
- "duration": 75.91,
+ "duration": 79.228,
  "music": {
   "src": "p23/music_calm.wav",
   "volume": 0.26,
@@ -1839,11 +1786,11 @@
   "duck": [
    [
     -0.08,
-    53.55
+    54.748
    ],
    [
-    56.98,
-    72.48
+    57.998,
+    75.798
    ]
   ]
  },

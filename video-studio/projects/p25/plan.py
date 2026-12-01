@@ -2,14 +2,14 @@
 voice-over C1 / C2 (camera at the ceiling = ЗКТ). C1: two false starts of «Иық буынының артрозы» cut. Writes ../../src/edit/p25.json."""
 import json, re, difflib, pathlib, subprocess
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent.parent / 'tools'))
-from script_ops import last_take_opcodes, note, junk_between, clamp, report, drop_retakes
+from script_ops import last_take_opcodes, note, junk_between, clamp, report, drop_retakes, JUNK, spread
 
 HERE = pathlib.Path(__file__).parent
 PUB = HERE / '../../public'
 GAP_CUT, PAD_IN, PAD_OUT = 0.45, 0.18, 0.25   # wider: never clip a word start/end (user 2026-11-30)
 INTRO = 0.0
 SKIP_OLD = {'C1': [(11.0, 21.4)]}   # manual retake windows from the old (inaccurate) Whisper timings
-SKIP = {}   # 2026-11-30: retakes are found automatically (tools/script_ops.drop_retakes + words not in the script)
+SKIP = {'C1': [(10.95, 21.15)]}   # 2026-11-30, re-transcribed: «Иық буынының артрозы» false starts 12.0-20.9, last take 21.4
 CLIPS = [
     ('IMG_3005', 'onscreen', 'voice_IMG_3005',
      'Ауырсынуды басатын дәрі ішіп, ауруыңызды бір-екі сағатқа басқаныңызбен, негізгі мәселе сол күйі шешілмей қалады.', (0, 99)),
@@ -56,6 +56,7 @@ def words_for(cid, script, win):
             continue
         if op == 'equal':
             out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
+        if i2 > i1: out += spread(hw[i1:i2], sw[j1:j2]); continue   # words sit on the heard words, never across a pause
         t0 = hw[i1]['start'] if i2 > i1 else (out[-1]['end'] if out else hw[0]['start'])
         t1 = hw[i2 - 1]['end'] if i2 > i1 else t0 + 0.25 * (j2 - j1)
         lens = [len(b[j]) + 1 for j in range(j1, j2)]; acc = t0

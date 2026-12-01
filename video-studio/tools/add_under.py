@@ -21,19 +21,22 @@ TOPICS = {
     'massage': ['lib2/B04', 'lib2/B06', 'lib2/B14', 'lib2/B29', 'lib2/B18'], 'needle': ['lib2/B11', 'lib2/B12', 'lib2/B27', 'lib2/B31'],
     'kneeneedle': ['lib2/B07', 'lib2/B08'], 'cupping': ['lib2/B09', 'lib2/B10'], 'physio': ['lib2/B24', 'lib2/B25', 'lib2/B26'],
     'doctor': ['lib2/B32', 'lib2/B19', 'lib2/B20'], 'spine': ['lib2/B19', 'lib2/B20'], 'clinic': ['lib2/B01', 'lib2/B02', 'lib2/B22'],
-    'headache': ['stock/m47583'],
+    'headache': ['stock/m47583'], 'treat': ['lib2/B26', 'lib2/B13', 'lib2/B31', 'lib2/B22'],
 }
 # first matching word stem (at a word start) wins — body parts before treatments, specific before general
-RULES = [  # a named treatment wins over the body part («тізеге физиотерапия» -> physio shot)
+RULES = [  # order matters: named treatment > doctor > medicine > body part. Stems must start a word.
          ('массаж', 'massage'), ('туйна', 'massage'), ('ине', 'needle'), ('тоқ', 'needle'), ('банк', 'cupping'),
-         ('бамбук', 'cupping'), ('қан ал', 'cupping'), ('физио', 'physio'), ('аппарат', 'physio'),
-         ('шаш', 'hair'), ('түнде', 'sleep'), ('ұйқы', 'sleep'), ('телефон', 'phone'), ('компьютер', 'computer'),
+         ('бамбук', 'cupping'), ('қан ал', 'cupping'), ('нүкте', 'cupping'), ('физио', 'physio'), ('аппарат', 'physio'),
+         ('дәрігер', 'doctor'), ('тексеру', 'doctor'), ('маман', 'doctor'), ('диагноз', 'doctor'),
+         ('дәрі ', 'pills'), ('дәрілер', 'pills'), ('шөп', 'pills'), ('препарат', 'pills'),
+         ('бөліп', 'clinic'), ('төле', 'clinic'), ('кешенді', 'treat'), ('комплекс', 'treat'), ('құрам', 'treat'), ('нәтиже', 'treat'),
+         ('басыңыз жиі', 'headache'), ('шаш', 'hair'), ('түнде', 'sleep'), ('ұйқы', 'sleep'), ('телефон', 'phone'), ('компьютер', 'computer'),
          ('пресс', 'exercise'), ('жаттығу', 'exercise'), ('жүгір', 'exercise'),
-         ('желке', 'nape'), ('күлімсір', 'smile'), ('көз', 'face'), ('бет', 'face'), ('баспалдақ', 'knee'), ('тізе', 'knee'),
-         ('аяқ', 'leg'), ('иық', 'shoulder'), ('жауырын', 'shoulder'), ('мойын', 'neck'), ('бел', 'back'), ('арқа', 'back'),
+         ('желке', 'nape'), ('күлімсір', 'smile'), ('көз', 'face'), ('бет ', 'face'), ('беттің', 'face'), ('бетіңіз', 'face'),
+         ('баспалдақ', 'knee'), ('тізе', 'knee'), ('аяқ', 'leg'), ('иық', 'shoulder'), ('жауырын', 'shoulder'),
+         ('мойын', 'neck'), ('мойн', 'neck'), ('бел ', 'back'), ('белі', 'back'), ('белд', 'back'), ('арқа', 'back'),
          ('грижа', 'spine'), ('жарық', 'spine'), ('омыртқа', 'spine'), ('диск', 'spine'), ('протрузия', 'spine'),
-         ('дәрі', 'pills'), ('шөп', 'pills'), ('препарат', 'pills'), ('дәрігер', 'doctor'), ('тексеру', 'doctor'),
-         ('маман', 'doctor'), ('asyl', 'clinic'), ('орталы', 'clinic')]
+         ('asyl', 'clinic'), ('орталы', 'clinic')]
 DEFAULT = {'p19': 'shoulder', 'p20': 'back', 'p21': 'neck', 'p22': 'clinic', 'p23': 'massage', 'p24': 'face',
            'p25': 'shoulder', 'p26': 'knee', 'p27': 'neck'}
 
@@ -65,7 +68,9 @@ def add_under(spec, proj):
         if s['video']['src'] != 'bg:green': continue
         a, b = s['at'], s['at'] + s['dur']
         said = ' ' + ' '.join(t for st, t in words if a - 0.2 <= st < b)
-        topic = next((tp for stem, tp in RULES if ' ' + stem in said), DEFAULT.get(proj, 'doctor'))   # stem at a word start
+        said += ' '
+        topic = next((tp for stem, tp in RULES if ' ' + stem in said), None)   # stem at a word start
+        if topic is None: topic = last[0] if last and abs(last[2] - a) < 0.05 else DEFAULT.get(proj, 'doctor')   # same sentence goes on
         if topic == 'needle' and proj == 'p26': topic = 'kneeneedle'   # the knee video shows needles in the knee
         clip = TOPICS[topic][turn[topic] % len(TOPICS[topic])]; turn[topic] += 1   # a new shot every ~3.5 s piece
         f0 = cursor.get(clip, 0.0)
