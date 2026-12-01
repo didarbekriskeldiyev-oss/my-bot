@@ -1,0 +1,306 @@
+"""Minimalist Asyl Ine edit from a short project config (user 2026-12-01: every video like p19m).
+projects/pNN/min.py calls build(...) and gets src/edit/pNNm.json directly:
+- words aligned to the script, repeats / false starts / retakes cut (keep the LAST take) -> projects/pNN/script_check.txt;
+- 'onscreen' clips: the speaker (colour-graded), B-roll only on explicit INSERTS or (auto) on middle sentences with a topic;
+- 'voiceover' clips (ЗКТ): B-roll all the way, a new shot per sentence / ~3 s, chosen by the words said (TOPICS / RULES);
+- subtitles only, soft crossfades, static frames, silence trimmed, denoised voice, calm music, white end card.
+Never the same shot twice in one video while an unused one of the topic is left."""
+import json, re, pathlib, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from script_ops import last_take_opcodes, note, junk_between, clamp, report, drop_retakes, spread, JUNK, MISSING, EXTRA
+import minimal as MIN
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PUB = ROOT / 'public'
+GAP_CUT, PAD_IN, PAD_OUT = 0.45, 0.18, 0.25
+norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
+
+# ---- B-roll library (checked by eye; see public/lib2/index.txt). lib2/N = the clinic's own footage, stock/m = Mixkit. ----
+# No full-screen face close-ups, no African people in stock (user 2026-12-01).
+TOPICS = {
+    'needle': ['lib2/N12', 'lib2/N26', 'lib2/N42', 'lib2/N30', 'lib2/N44', 'lib2/N15', 'lib2/N43'],
+    'kneeneedle': ['lib2/N07', 'lib2/N11', 'lib2/N13', 'lib2/N09', 'lib2/N05', 'lib2/N01'],
+    'shoulderneedle': ['lib2/N34', 'lib2/N35', 'lib2/N42', 'lib2/N26'],
+    'footneedle': ['lib2/N47', 'lib2/N05'],
+    'cupping': ['lib2/N45', 'lib2/N46'],
+    'bloodlet': ['lib2/N34', 'lib2/N07', 'lib2/N46'],                         # cup marks + needles (no bloodletting footage)
+    'physio': ['lib2/N06', 'lib2/N10', 'lib2/N31', 'lib2/N44'],
+    'massage': ['lib2/N20', 'lib2/N21', 'lib2/N22', 'lib2/N29', 'lib2/N27', 'lib2/N28', 'lib2/N24', 'lib2/N25', 'lib2/N41'],
+    'kneemassage': ['lib2/N41', 'lib2/N24', 'lib2/N25'],
+    'herbs': ['lib2/N19', 'lib2/N16', 'lib2/N17', 'lib2/N18'],
+    'painpills': ['stock/m48203', 'stock/m16075', 'stock/m35881'],
+    'doctor': ['lib2/N04', 'lib2/N40', 'lib2/N02', 'lib2/N33'],
+    'kneemodel': ['lib2/N08', 'lib2/N14'],
+    'spine': ['lib2/N23', 'stock/m12926', 'stock/m47605', 'stock/m33027'],
+    'clinic': ['lib2/N37', 'lib2/N36', 'lib2/N38', 'lib2/N32', 'lib2/N02'],
+    'treat': ['lib2/N31', 'lib2/N43', 'lib2/N22', 'lib2/N06', 'lib2/N33'],
+    'shoulder': ['stock/m33744', 'stock/m33024', 'stock/m12926', 'stock/m14643'],
+    'neck': ['stock/m33025', 'stock/m33024', 'stock/m5065', 'stock/m33744', 'stock/m14643'],
+    'back': ['stock/m47605', 'stock/m47606', 'stock/m47607', 'stock/m49010', 'stock/m33027', 'stock/m33747', 'stock/m12866'],
+    'sitting': ['stock/m49479', 'stock/m12866', 'stock/m9117'],
+    'lifting': ['stock/m12866', 'stock/m47606'],
+    'standing': ['stock/m14615', 'stock/m33027'],
+    'face': ['stock/m4573', 'stock/m33453'],
+    'smile': ['stock/m33453', 'stock/m21495'],
+    'hair': ['stock/m33257'], 'sleep': ['stock/m51399'],
+    'phone': ['stock/m43270', 'stock/m4915', 'stock/m1711'], 'computer': ['stock/m49479', 'stock/m9117', 'stock/m4801'],
+    'exercise': ['stock/m42898', 'stock/m5356', 'stock/m780'], 'press': ['stock/m42898', 'stock/m23919'],
+    'running': ['stock/m32799', 'stock/m7587'], 'jumping': ['stock/m725', 'stock/m23919'],
+    'swimming': ['stock/m3168', 'stock/m33192'], 'walking': ['stock/m40656', 'stock/m23410', 'stock/m32616'],
+    'stairs': ['stock/m28823', 'stock/m22223', 'stock/m14615'],
+    'knee': ['stock/c_knee1', 'stock/m28823', 'stock/m22223'],
+    'leg': ['stock/m48618', 'stock/m48791', 'stock/m48563'],
+    'fever': ['stock/m12856', 'stock/m47574'],
+    'headache': ['stock/m4573'],
+}
+SHAKY = {'lib2/N39', 'lib2/N03'}   # seated patients (user: no «отырған пациент» shots)
+RULES = [  # first stem found at a word start wins: named treatment > doctor > medicine > activity > body part
+    ('туйна', 'massage'), ('массаж', 'massage'), ('ине', 'needle'), ('инелер', 'needle'), ('тоқ', 'needle'),
+    ('бамбук', 'cupping'), ('банк', 'cupping'), ('вакуум', 'cupping'), ('қан ал', 'bloodlet'), ('нүктеден', 'bloodlet'), ('нүктеге', 'bloodlet'), ('нүктелерге', 'needle'),
+    ('физио', 'physio'), ('аппарат', 'physio'), ('импульс', 'physio'), ('электр', 'physio'),
+    ('дәрігер', 'doctor'), ('басатын', 'painpills'), ('дәрі ішіп', 'painpills'), ('шөп', 'herbs'), ('препарат', 'herbs'), ('дәрі ', 'herbs'), ('дәрілер', 'herbs'),
+    ('май немесе витамин', 'kneemodel'), ('шеміршек', 'kneemodel'),
+    ('дәрігер', 'doctor'), ('тексер', 'doctor'), ('маман', 'doctor'), ('диагноз', 'doctor'), ('кеңестен', 'doctor'), ('кеңесін', 'doctor'), ('қарал', 'doctor'),
+    ('бөліп', 'clinic'), ('төле', 'clinic'), ('пайызсыз', 'clinic'), ('бағасы', 'clinic'), ('бағамен', 'clinic'), ('бағалар', 'clinic'), ('кабинет', 'clinic'), ('мекенжай', 'clinic'),
+    ('кешенді', 'treat'), ('комплекс', 'treat'), ('құрам', 'treat'), ('нәтиже', 'treat'), ('емде', 'treat'),
+    ('температура', 'fever'), ('қышыма', 'fever'), ('тері ауру', 'fever'),
+    ('телефон', 'phone'), ('компьютер', 'computer'), ('пресс', 'press'), ('резеңке', 'exercise'), ('жаттығу', 'exercise'),
+    ('жүгір', 'running'), ('секір', 'jumping'), ('жүзу', 'swimming'), ('турник', 'exercise'), ('жаяу', 'walking'),
+    ('ауыр зат', 'lifting'), ('ауыр жұмыс', 'lifting'), ('көтермеу', 'lifting'), ('отыр', 'sitting'), ('қозғалыссыз', 'sitting'),
+    ('ұзақ тұру', 'standing'), ('дене қалп', 'sitting'),
+    ('басыңыз жиі', 'headache'), ('шаш', 'hair'), ('түнде', 'sleep'), ('ұйқы', 'sleep'),
+    ('күлімсір', 'smile'), ('көз', 'face'), ('бет ', 'face'), ('беттің', 'face'), ('бетіңіз', 'face'), ('бет жүйке', 'face'),
+    ('баспалдақ', 'stairs'), ('тізе', 'knee'), ('ұю', 'leg'), ('ұйи', 'leg'), ('ұйы', 'leg'), ('жансыз', 'leg'), ('шаншу', 'leg'),
+    ('аяқ', 'leg'), ('иық', 'shoulder'), ('жауырын', 'shoulder'), ('қолыңыз', 'shoulder'), ('қолды', 'shoulder'), ('қолдың', 'shoulder'), ('қолға', 'shoulder'),
+    ('мойын', 'neck'), ('мойн', 'neck'), ('бел ', 'back'), ('белі', 'back'), ('беліңіз', 'back'), ('белд', 'back'), ('белге', 'back'), ('белден', 'back'), ('арқа', 'back'), ('бұлшықет', 'back'),
+    ('грыжа', 'spine'), ('грижа', 'spine'), ('жарық', 'spine'), ('омыртқа', 'spine'), ('диск', 'spine'), ('протрузия', 'spine'),
+    ('asyl', 'clinic'), ('орталы', 'clinic')]
+
+_len = {}
+def clip_len(name):
+    if name not in _len:
+        _len[name] = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                           str(PUB / f'{name}.mp4')], capture_output=True, text=True).stdout)
+    return _len[name]
+
+def topic_of(text, swap):
+    """The topic of the FIRST keyword said in the piece («ине терапиясы, массаж» -> needle); rule order breaks ties."""
+    said = ' ' + re.sub(r'[^\wәғқңөұүһі ]', ' ', text.lower()) + ' '
+    hits = [(said.find(' ' + stem), k, tp) for k, (stem, tp) in enumerate(RULES) if ' ' + stem in said]
+    if not hits: return None
+    clinic = [h for h in hits if any(c.startswith('lib2/') for c in TOPICS.get(h[2], [])[:1])]
+    t = min(clinic or hits)[2]
+    return swap.get(t, t)
+
+class Picker:
+    """Shots of a topic in turn; an unused shot first, then the one used least; a long clip continues where it stopped."""
+    def __init__(self): self.used, self.cursor = {}, {}
+    def take(self, topic, need, avoid=()):
+        cands = [c for c in TOPICS.get(topic, []) if c not in SHAKY and (PUB / f'{c}.mp4').exists()]
+        order = TOPICS.get(topic, [])
+        cands.sort(key=lambda c: (c in avoid, self.used.get(c, 0), order.index(c)))
+        for c in cands:
+            f0 = self.cursor.get(c, 0.0)
+            if clip_len(c) - f0 < need + 0.4: f0 = 0.0
+            if clip_len(c) - f0 >= need + 0.4:
+                self.used[c] = self.used.get(c, 0) + 1; self.cursor[c] = f0 + need
+                return c, f0
+        if cands:
+            c = max(cands, key=clip_len); self.used[c] = self.used.get(c, 0) + 1; self.cursor[c] = need
+            return c, 0.0
+        return None, 0.0
+
+def words_for(P, cid, script, win, SKIP, ALIAS):
+    hw = [w for s in json.load(open(ROOT / f'projects/{P}/audio/w16_{cid}.json'))['segments'] for w in s['words']]
+    hw = [w for w in hw if win[0] <= w['start'] < win[1] and not any(a <= w['start'] < b for a, b in SKIP.get(cid, []))]
+    sw = script.replace('—', ' ').replace('–', ' ').split()
+    hw = drop_retakes(cid, hw, [norm(ALIAS.get(norm(w), w)) for w in sw], norm)
+    a = [norm(w['word']) for w in hw]; b = [norm(ALIAS.get(norm(w), w)) for w in sw]
+    out = []
+    for op, i1, i2, j1, j2 in last_take_opcodes(a, b):
+        if op != 'delete': note(cid, op, hw, sw, i1, i2, j1, j2)
+        if op == 'delete':
+            if out and '-' in out[-1]['text']: out[-1]['end'] = max(out[-1]['end'], hw[i2 - 1]['end'])
+            else: note(cid, op, hw, sw, i1, i2, j1, j2)
+            continue
+        if op == 'equal':
+            out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
+        if i2 > i1: out += spread(hw[i1:i2], sw[j1:j2]); continue
+        # script words never said: not shown (the subtitle follows the recording)
+    out.sort(key=lambda w: w['start'])
+    for w, nx in zip(out, out[1:]): w['end'] = min(w['end'], nx['start'])
+    return out
+
+def chunk(words):
+    groups, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w['text'].startswith('«') and not w['text'].endswith('»'): continue
+        if re.search(r'[.,!?:;»]$', w['text']) or len(cur) >= 3 or sum(len(x['text']) for x in cur) >= 22:
+            groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    merged = []
+    for g in groups:
+        if merged and len(g) == 1 and len(merged[-1]) <= 3 and not re.search(r'[.!?]$', merged[-1][-1]['text']) \
+                and sum(len(x['text']) for x in merged[-1] + g) <= 30:
+            merged[-1] = merged[-1] + g
+        else: merged.append(g)
+    return merged
+
+def sentences(run):
+    out, cur = [], []
+    for w in run:
+        cur.append(w)
+        if re.search(r'[.!?;:]$', w['text'].rstrip('»')): out.append(cur); cur = []
+    if cur: out.append(cur)
+    return out
+
+def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DEFAULT='doctor', AUTO_ONSCREEN=True,
+          PHONE_LINE='Жазылу үшін: +7 (700) 616-30-00', REPLACE=None):
+    """CLIPS: [(cid, 'onscreen'|'voiceover', script, (from, to))]. INSERTS[cid] = [(word, 'lib2/N..'|'speaker')] for onscreen.
+    PIN[cid] = [(word, clip)] forces a shot from that word on (voiceover). SWAP = topic -> topic for this video.
+    REPLACE = {'spoken word': 'subtitle text'} (e.g. the old phone number -> the new one)."""
+    SKIP, ALIAS, INSERTS, PIN, SWAP, REPLACE = SKIP or {}, ALIAS or {}, INSERTS or {}, PIN or {}, SWAP or {}, REPLACE or {}
+    JUNK.clear(); MISSING.clear(); EXTRA.clear()
+    spec = {'fps': 30, 'segs': [], 'phrases': [], 'titles': [], 'sfx': []}
+    pick = Picker(); T = 0.0; allw = []; last_clip = [None]; carry = [None]
+
+    def broll(topic, need):
+        c, f0 = pick.take(topic or DEFAULT, need, avoid=(last_clip[0],))
+        if c is None: c, f0 = pick.take(DEFAULT, need, avoid=(last_clip[0],))
+        last_clip[0] = c
+        return {'src': f'{c}.mp4', 'from': round(f0, 3), 'zoom': [1.0, 1.0], 'blur': 0}, c
+
+    for c in CLIPS:
+        cid, mode, script, win = (c[0], c[1], c[3], c[4]) if len(c) == 5 else c
+        words = words_for(P, cid, script, win, SKIP, ALIAS)
+        if not words: continue
+        runs, cur = [], [words[0]]
+        for p, w in zip(words, words[1:]):
+            if w['start'] - p['end'] > GAP_CUT or junk_between(cid, p['end'], w['start']): runs.append(cur); cur = []
+            cur.append(w)
+        runs.append(cur)
+        sents_all = [s for r in runs for s in sentences(r)]
+        trig = {norm(k): v for k, v in INSERTS.get(cid, [])}
+        pins = {norm(k): v for k, v in PIN.get(cid, [])}
+        on = None
+        for run in runs:
+            a0, e = max(win[0], run[0]['start'] - PAD_IN), min(run[-1]['end'] + PAD_OUT, win[1] if win[1] < 99 else 1e9)
+            a0, e = clamp(cid, a0, e, run[0]['start'], run[-1]['end'])
+            # pieces: per sentence; voiceover sentences longer than ~3.4 s split at a comma / word
+            pieces = []
+            for s in sentences(run):
+                st = max(a0, s[0]['start'] - 0.04) if pieces else a0
+                if mode == 'voiceover':
+                    cur_s = [s[0]]
+                    for w in s[1:]:
+                        if w['start'] - cur_s[0]['start'] > 3.4 or (re.search(r'[,]$', cur_s[-1]['text']) and w['start'] - cur_s[0]['start'] > 1.8):
+                            pieces.append(cur_s); cur_s = []
+                        cur_s.append(w)
+                    pieces.append(cur_s)
+                else:   # onscreen: a sentence is one piece, cut again at an INSERTS word (the shot changes on that word)
+                    cur_s = [s[0]]
+                    for w in s[1:]:
+                        if norm(w['text']) in trig and cur_s: pieces.append(cur_s); cur_s = []
+                        cur_s.append(w)
+                    pieces.append(cur_s)
+            for k in range(len(pieces) - 1, 0, -1):   # no shot shorter than ~1.2 s: a short tail joins the piece before
+                if pieces[k][-1]['end'] - pieces[k][0]['start'] < 1.0: pieces[k - 1] += pieces.pop(k)
+            cuts = [a0] + [max(a0, p[0]['start'] - 0.04) for p in pieces[1:]] + [e]
+            def use(c, d):   # continue a chosen shot where it stopped
+                f0 = pick.cursor.get(c, 0.0)
+                if clip_len(c) - f0 < d + 0.4: f0 = 0.0
+                pick.cursor[c] = f0 + d; pick.used[c] = pick.used.get(c, 0) + 1; last_clip[0] = c
+                return {'src': f'{c}.mp4', 'from': round(f0, 3), 'zoom': [1.0, 1.0], 'blur': 0}
+            for k, p in enumerate(pieces):
+                x0, x1 = cuts[k], cuts[k + 1]
+                if x1 - x0 < 0.05: continue
+                text = ' '.join(w['text'] for w in p)
+                hit = next((v for w in p for kk, v in trig.items() if norm(w['text']) == kk), None)
+                pin = next((v for w in p for kk, v in pins.items() if norm(w['text']) == kk), None)
+                kind = 'speaker'
+                if mode == 'onscreen':
+                    if hit: on = hit
+                    sent_i = next((i for i, s in enumerate(sents_all) if s[0] is p[0]), -1)
+                    auto = AUTO_ONSCREEN and not trig and 0 < sent_i < len(sents_all) - 1 and topic_of(text, SWAP) and x1 - x0 >= 1.2
+                    if on and on != 'speaker': kind = 'fixed'
+                    elif auto: kind = 'topic'
+                else: kind = 'fixed' if pin else 'topic'
+                if kind == 'speaker':
+                    parts = [(x0, x1, None)]
+                else:   # a B-roll piece over ~4.2 s gets a second shot from the middle word on
+                    mid = [w for w in p if x0 + 1.6 < w['start'] - 0.04 < x1 - 1.6]
+                    if x1 - x0 > 4.2 and mid and kind == 'topic':
+                        m = min(mid, key=lambda w: abs(w['start'] - (x0 + x1) / 2))['start'] - 0.04
+                        parts = [(x0, m, [w for w in p if w['start'] < m]), (m, x1, [w for w in p if w['start'] >= m])]
+                    else: parts = [(x0, x1, p)]
+                    if kind == 'topic':   # the topic's shots are short (bamboo cups 2.5-3 s): one more cut, never slow motion
+                        tp0 = topic_of(text, SWAP) or DEFAULT
+                        longest = max([clip_len(c) for c in TOPICS.get(tp0, []) if (PUB / f'{c}.mp4').exists()] or [99])
+                        out = []
+                        for y0, y1, pw in parts:
+                            mid = [w for w in pw[1:] if y0 + 1.0 < w['start'] - 0.04 < y1 - 1.0]
+                            if y1 - y0 > longest - 0.4 and mid:
+                                m = min(mid, key=lambda w: abs(w['start'] - (y0 + y1) / 2))['start'] - 0.04
+                                out += [(y0, m, [w for w in pw if w['start'] < m]), (m, y1, [w for w in pw if w['start'] >= m])]
+                            else: out.append((y0, y1, pw))
+                        parts = out
+                for y0, y1, pw in parts:
+                    if kind == 'speaker':
+                        vid = {'src': f'{P}/{cid}.mp4', 'from': round(y0, 3), 'zoom': [1.0, 1.0]}; last_clip[0] = None
+                    elif kind == 'fixed':
+                        vid = use(on if mode == 'onscreen' else pin, y1 - y0)
+                    elif k == 0 and carry[0] and spec['segs'] and spec['segs'][-1]['video']['src'] == f'{carry[0]}.mp4':
+                        vid = use(carry[0], y1 - y0)       # the same sentence goes on after a pause: same shot
+                    else:
+                        tp = topic_of(' '.join(w['text'] for w in pw), SWAP) or topic_of(text, SWAP)
+                        vid, _ = broll(tp, y1 - y0)
+                    spec['segs'].append({'at': round(T, 3), 'dur': round(y1 - y0, 3),
+                                         'voice': {'src': f'{P}/voice_{cid}.wav', 'from': round(y0, 3)}, 'video': vid})
+                    T += y1 - y0
+                ends = bool(re.search(r'[.!?;:]$', p[-1]['text'].rstrip('»')))
+                carry[0] = None if ends or kind == 'speaker' else vid['src'][:-4]
+            for w in run: w['os'], w['oe'] = w['start'] + T - e, w['end'] + T - e
+        for g in chunk(words):
+            ws = []
+            for w in g:
+                txt = w['text'].strip('«»').rstrip('.,:;').replace('»', '')
+                txt = REPLACE.get(txt, txt)
+                ws.append({'text': txt, 'start': round(w['os'], 3), 'end': round(w['oe'], 3)})
+            spec['phrases'].append({'start': ws[0]['start'], 'end': None, 'words': ws, 'dot': g[-1]['text'].rstrip('»').endswith('.')})
+        allw += words
+    for p, q in zip(spec['phrases'], spec['phrases'][1:]): p['end'] = q['start']
+    spec['phrases'][-1]['end'] = spec['phrases'][-1]['words'][-1]['end'] + 0.5
+    end_at = round(T + 0.3, 3)
+    spec['endCard'] = {'at': end_at, 'brand': 'Asyl Ine', 'tagline': 'ШЫҒЫС МЕДИЦИНАСЫ ОРТАЛЫҒЫ', 'line': PHONE_LINE,
+                       'wish': 'Деніңіз сау болсын!', 'logo': True}
+    spec['duration'] = round(end_at + 3.0, 3)
+    iv = []
+    for w in sorted(allw, key=lambda w: w['os']):
+        a0, b0 = w['os'] - 0.08, w['oe'] + 0.12
+        if iv and a0 - iv[-1][1] < 0.35: iv[-1][1] = max(iv[-1][1], b0)
+        else: iv.append([a0, b0])
+    spec['music'] = {'src': f'{P}/music_calm.wav', 'volume': 0.26, 'duckTo': 0.33, 'duck': [[round(a, 3), round(b, 3)] for a, b in iv]}
+    spec['v2'] = True
+    lines = report(ROOT / f'projects/{P}/script_check.txt')
+    spec = MIN.minimal(spec)
+    ph = spec['phrases']   # tighten moves the words: a phrase must end where the next one starts (else the old one stays on)
+    for p in ph: p['start'] = p['words'][0]['start']
+    for p, q in zip(ph, ph[1:]): p['end'] = q['start']
+    ph[-1]['end'] = ph[-1]['words'][-1]['end'] + 0.5
+    music(P, spec['duration'])
+    json.dump(spec, open(ROOT / f'src/edit/{P}m.json', 'w'), ensure_ascii=False, indent=1)
+    used = sorted({s['video']['src'] for s in spec['segs'] if s['video']['src'].startswith(('lib2/', 'stock/'))})
+    spk = sum(s['dur'] for s in spec['segs'] if not s['video']['src'].startswith(('lib2/', 'stock/')))
+    print(f"{P}m: {len(spec['segs'])} segs, {spec['endCard']['at']:.1f} s + end card, speaker {spk:.1f} s, B-roll {len(used)} shots")
+    for l in lines: print('  ', l)
+    return spec
+
+def music(P, secs):
+    out = PUB / P / 'music_calm.wav'
+    if out.exists() and float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)],
+                                             capture_output=True, text=True).stdout) >= secs: return
+    tmp = f'/tmp/music_{P}.wav'
+    subprocess.run(['/opt/video-env/bin/python', str(ROOT / 'tools/make_music.py'), tmp, str(secs + 2), '84'], check=True, capture_output=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', tmp, '-af', 'equalizer=f=500:t=q:w=1.2:g=-5,equalizer=f=1500:t=q:w=1.2:g=-6,'
+                    'equalizer=f=3000:t=q:w=1.4:g=-4', str(out)], check=True)

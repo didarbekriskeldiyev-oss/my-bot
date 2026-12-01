@@ -25,3 +25,14 @@ style-base/**/*.mp4
 public/lib2/
 public/stock/
 media/
+public/p3*/
+# one-off videos (user 2026-12-01: scripts / per-video files are not kept) — only tools go to git
+projects/*/min.py
+projects/*/audio/w16_*.old.json
+projects/p2[2-9]/audio/w16_IMG_3059.json
+projects/p2[5-6]/audio/w16_C.json
+projects/p3*/
+projects/p28/
+projects/p29/
+src/edit/p2[0-9]m.json
+src/edit/p3[0-9]m.json
