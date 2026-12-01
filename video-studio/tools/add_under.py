@@ -19,8 +19,8 @@ TOPICS = {
     'leg': ['stock/m48618'], 'knee': ['stock/c_knee1', 'stock/m28823', 'stock/c_knee1'],   # c_knee1 = coverr.co woman holding a painful knee
     'pills': ['lib2/B15', 'lib2/B16', 'stock/m35881'],
     'massage': ['lib2/B04', 'lib2/B06', 'lib2/B14', 'lib2/B29', 'lib2/B18'], 'needle': ['lib2/B11', 'lib2/B12', 'lib2/B27', 'lib2/B31'],
-    'kneeneedle': ['lib2/B07', 'lib2/B08'], 'cupping': ['lib2/B09', 'lib2/B10'], 'physio': ['lib2/B24', 'lib2/B25', 'lib2/B26'],
-    'doctor': ['lib2/B32', 'lib2/B19', 'lib2/B20'], 'spine': ['lib2/B19', 'lib2/B20'], 'clinic': ['lib2/B01', 'lib2/B02', 'lib2/B22'],
+    'kneeneedle': ['lib2/B07', 'lib2/B08'], 'cupping': ['lib2/B09', 'lib2/B11'], 'physio': ['lib2/B24', 'lib2/B25', 'lib2/B26'],
+    'doctor': ['lib2/B28', 'lib2/B19', 'lib2/B20'], 'spine': ['lib2/B19', 'lib2/B20'], 'clinic': ['lib2/B01', 'lib2/B02', 'lib2/B22'],
     'headache': ['stock/m47583'], 'treat': ['lib2/B26', 'lib2/B13', 'lib2/B31', 'lib2/B22'],
 }
 # first matching word stem (at a word start) wins — body parts before treatments, specific before general
@@ -90,10 +90,12 @@ if __name__ == '__main__':   # self-check on the current JSONs (no write)
             if s.get('topic'): print(p, f"{s['at']:6.2f} {s['dur']:5.2f}", s['topic'], s['video']['src'])
 
 # ---- no frozen B-roll (user 2026-12-01: «бролл кадрлар қатып қалмау керек») ----
+SHAKY = {'lib2/B10', 'lib2/B32'}   # handheld, visibly shaking (phase-correlation 2–3.5 px); stabilising made it worse
 SAME = [['lib2/B11', 'lib2/B12', 'lib2/B27', 'lib2/B31', 'lib2/B26'], ['lib2/B07', 'lib2/B08'], ['lib2/B09', 'lib2/B10'],
         ['lib2/B04', 'lib2/B06', 'lib2/B13', 'lib2/B14', 'lib2/B17', 'lib2/B18', 'lib2/B29'], ['lib2/B24', 'lib2/B25', 'lib2/B26'],
-        ['lib2/B19', 'lib2/B20'], ['lib2/B32', 'lib2/B10'], ['lib2/B01', 'lib2/B02', 'lib2/B03', 'lib2/B22'], ['lib2/B15', 'lib2/B16'],
+        ['lib2/B19', 'lib2/B20'], ['lib2/B28', 'lib2/B17'], ['lib2/B01', 'lib2/B02', 'lib2/B03', 'lib2/B22'], ['lib2/B15', 'lib2/B16'],
         ['lib2/B28', 'lib2/B30', 'lib2/B29']] + list(TOPICS.values())
+SAME = [[c for c in g if c not in SHAKY] for g in SAME]   # never continue onto a shaky clip
 TAIL = 0.35   # a shot also plays under the next one's crossfade
 
 def no_freeze(spec):
@@ -105,8 +107,8 @@ def no_freeze(spec):
         name = src[:-4]; avail = clip_len(name) - v['from']; need = s['dur'] + TAIL
         if avail >= need: out.append(s); continue
         sib = next((g for g in SAME if name in g and len(g) > 1), None)
-        if avail >= 0.6 * need or sib is None or not (name.startswith('lib2/') or name.startswith('stock/')):
-            v['rate'] = round(max(0.5, min(1.0, avail / need)), 3); out.append(s); continue
+        if sib is None:   # slow motion judders (repeated frames) — only when there is no sibling shot to continue with
+            v['rate'] = round(max(0.75, min(1.0, avail / need)), 3); out.append(s); continue
         t, k = 0.0, sib.index(name)
         while t < s['dur'] - 0.05:
             clip = sib[k % len(sib)] if t else name; f0 = v['from'] if not t else 0.0

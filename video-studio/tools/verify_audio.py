@@ -10,7 +10,7 @@ PY = '/opt/video-env/bin/python'
 norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 
 def script_words(p):
-    src = (ROOT / f'projects/{p}/plan.py').read_text()
+    src = (ROOT / f'projects/{p.rstrip("m")}/plan.py').read_text()   # p19m (minimal cut) uses the p19 script
     body = src[src.index('CLIPS = ['):]; body = body[:body.index('\n]\n') + 3]
     clips = ast.literal_eval(body.split('=', 1)[1].strip())
     return [w for c in clips for w in c[3].replace('—', ' ').split()]
