@@ -30,3 +30,9 @@
 - Пайдаланушы түсіреді: 7–12-сторис (сауалнама соңы, бел жарығы, грыжа кезінде не болады/болмайды, массаж пайдасы — ЗКТ,
   бел әдеттері, аяқ ұюы). Мәтіндері `projects/scripts_next.md`-де сақталған.
 - Демалыс орталықтары (@dosugcenter_medeu): алғашқы 5 орталықтың жетекші аты/мекенжайы расталмаған.
+
+## Минимализм стилі (2026-12-01, пайдаланушы мақұлдады — p19)
+`python tools/minimal.py pNN` → `src/edit/pNNm.json` + Root-та `PNNM` композициясы: анимация/үлкен жазу жоқ, тек астында субтитр
+(пайдаланушының Montserrat Bold қаріпі `public/fonts/montserrat-bold-user.ttf`), төменгі жартысында жеңіл қара градиент,
+кадрлар арасында жұмсақ crossfade. Спикер кадрына түс түзету: `tools/speaker_grade.txt` (ffmpeg -vf) → `pNN/IMG_xxx_cc.mp4`;
+дауыс шуын тазалау: `python tools/denoise.py src/<clip>.MOV public/pNN/voice_<clip>_nr.wav` (minimal.py өзі ауыстырады).
