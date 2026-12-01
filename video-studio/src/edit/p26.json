@@ -74,7 +74,7 @@
     "from": 4.13
    },
    "video": {
-    "src": "stock/m12866.mp4",
+    "src": "stock/c_knee1.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
@@ -111,8 +111,8 @@
     "from": 11.487
    },
    "video": {
-    "src": "stock/m48618.mp4",
-    "from": 0.0,
+    "src": "stock/c_knee1.mp4",
+    "from": 3.678,
     "zoom": [
      1.0,
      1.06
@@ -129,8 +129,8 @@
     "from": 15.955
    },
    "video": {
-    "src": "stock/m12866.mp4",
-    "from": 3.678,
+    "src": "stock/c_knee1.mp4",
+    "from": 7.357,
     "zoom": [
      1.0,
      1.06
@@ -165,8 +165,8 @@
     "from": 23.087
    },
    "video": {
-    "src": "stock/m48618.mp4",
-    "from": 3.679,
+    "src": "stock/c_knee1.mp4",
+    "from": 0.0,
     "zoom": [
      1.0,
      1.06
@@ -183,8 +183,8 @@
     "from": 24.987
    },
    "video": {
-    "src": "stock/m12866.mp4",
-    "from": 0.0,
+    "src": "stock/c_knee1.mp4",
+    "from": 1.85,
     "zoom": [
      1.0,
      1.06

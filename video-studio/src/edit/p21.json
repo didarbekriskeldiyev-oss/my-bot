@@ -61,7 +61,7 @@
     "from": 5.315
    },
    "video": {
-    "src": "stock/m33744.mp4",
+    "src": "lib2/B04.mp4",
     "from": 0.0,
     "zoom": [
      1.0,
@@ -79,7 +79,7 @@
     "from": 8.911
    },
    "video": {
-    "src": "stock/m14643.mp4",
+    "src": "lib2/B31.mp4",
     "from": 0.0,
     "zoom": [
      1.0,

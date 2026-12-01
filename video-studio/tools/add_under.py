@@ -8,15 +8,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Each topic: clips checked by eye (contact sheet) to show exactly that thing. 'stock/m…' = free Mixkit clips,
 # 'lib2/B…' = the clinic's own footage (treatments are always shown with the clinic's own shots).
 TOPICS = {
-    'face': ['stock/m33227', 'stock/m33453', 'stock/m43839'],                 # touching a cheek / checking the face / face in pain
-    'smile': ['stock/m33453', 'stock/m33227'],
+    'face': ['stock/m33453', 'stock/m33227'],                                 # checking the face in a mirror / touching the cheek
+    'smile': ['stock/m33227', 'stock/m33453'],
     'nape': ['stock/m33744', 'stock/m33025', 'stock/m14643'],                 # hand on the back of the neck
     'neck': ['stock/m14643', 'stock/m33026', 'stock/m33744', 'stock/m33025'],
-    'shoulder': ['stock/m33744', 'stock/m14643', 'stock/m33026'],             # shortcut: no exact shoulder-pain clip yet, Pexels/own shots later
+    'shoulder': ['lib2/B04', 'lib2/B31', 'stock/m13039'],                     # shortcut: shoulder treatment shots until a real «shoulder pain» clip (Pexels / own footage)
     'hair': ['stock/m33257'], 'sleep': ['stock/m51399', 'stock/m51394'],
     'phone': ['stock/m43270', 'stock/m4915'], 'computer': ['stock/m49479', 'stock/m9117'],
     'back': ['stock/m47607', 'stock/m47606', 'stock/m49010', 'stock/m33747'], 'exercise': ['stock/m42898', 'stock/m5048'],
-    'leg': ['stock/m48618'], 'knee': ['stock/m12866', 'stock/m28823', 'stock/m48618'],   # shortcut: no exact knee-pain clip yet
+    'leg': ['stock/m48618'], 'knee': ['stock/c_knee1', 'stock/m28823', 'stock/c_knee1'],   # c_knee1 = coverr.co woman holding a painful knee
     'pills': ['lib2/B15', 'lib2/B16', 'stock/m35881'],
     'massage': ['lib2/B04', 'lib2/B06', 'lib2/B14', 'lib2/B29', 'lib2/B18'], 'needle': ['lib2/B11', 'lib2/B12', 'lib2/B27', 'lib2/B31'],
     'kneeneedle': ['lib2/B07', 'lib2/B08'], 'cupping': ['lib2/B09', 'lib2/B10'], 'physio': ['lib2/B24', 'lib2/B25', 'lib2/B26'],
