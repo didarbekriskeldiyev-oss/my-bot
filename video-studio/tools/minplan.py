@@ -36,7 +36,7 @@ TOPICS = {
     'treat': ['lib2/N31', 'lib2/N43', 'lib2/N22', 'lib2/N06', 'lib2/N33'],
     'shoulder': ['stock/m33744', 'stock/m33024', 'stock/m12926', 'stock/m14643'],
     'neck': ['stock/m33025', 'stock/m33024', 'stock/m5065', 'stock/m33744', 'stock/m14643'],
-    'back': ['stock/m47605', 'stock/m47606', 'stock/m47607', 'stock/m49010', 'stock/m33027', 'stock/m33747', 'stock/m12866'],
+    'back': ['stock/m47605', 'stock/m47606', 'stock/m47607', 'stock/m49010', 'stock/m33027', 'stock/m12866'],
     'sitting': ['stock/m49479', 'stock/m12866', 'stock/m9117'],
     'lifting': ['stock/m12866', 'stock/m47606'],
     'standing': ['stock/m14615', 'stock/m33027'],
@@ -48,7 +48,8 @@ TOPICS = {
     'running': ['stock/m32799', 'stock/m7587'], 'jumping': ['stock/m725', 'stock/m23919'],
     'swimming': ['stock/m3168', 'stock/m33192'], 'walking': ['stock/m40656', 'stock/m23410', 'stock/m32616'],
     'stairs': ['stock/m28823', 'stock/m22223', 'stock/m14615'],
-    'knee': ['stock/c_knee1', 'stock/m28823', 'stock/m22223'],
+    'knee': ['stock/c_knee1', 'lib2/N08', 'stock/m48618'],
+    'neckspine': ['lib2/N23', 'stock/m33024', 'stock/m5065'],
     'leg': ['stock/m48618', 'stock/m48791', 'stock/m48563'],
     'fever': ['stock/m12856', 'stock/m47574'],
     'headache': ['stock/m4573'],
@@ -62,7 +63,7 @@ RULES = [  # first stem found at a word start wins: named treatment > doctor > m
     ('май немесе витамин', 'kneemodel'), ('шеміршек', 'kneemodel'),
     ('дәрігер', 'doctor'), ('тексер', 'doctor'), ('маман', 'doctor'), ('диагноз', 'doctor'), ('кеңестен', 'doctor'), ('кеңесін', 'doctor'), ('қарал', 'doctor'),
     ('бөліп', 'clinic'), ('төле', 'clinic'), ('пайызсыз', 'clinic'), ('бағасы', 'clinic'), ('бағамен', 'clinic'), ('бағалар', 'clinic'), ('кабинет', 'clinic'), ('мекенжай', 'clinic'),
-    ('кешенді', 'treat'), ('комплекс', 'treat'), ('құрам', 'treat'), ('нәтиже', 'treat'), ('емде', 'treat'),
+    ('кешенді', 'treat'), ('комплекс', 'treat'), ('нәтиже', 'treat'), ('емде', 'treat'),
     ('температура', 'fever'), ('қышыма', 'fever'), ('тері ауру', 'fever'),
     ('телефон', 'phone'), ('компьютер', 'computer'), ('пресс', 'press'), ('резеңке', 'exercise'), ('жаттығу', 'exercise'),
     ('жүгір', 'running'), ('секір', 'jumping'), ('жүзу', 'swimming'), ('турник', 'exercise'), ('жаяу', 'walking'),
@@ -125,6 +126,15 @@ def words_for(P, cid, script, win, SKIP, ALIAS):
             continue
         if op == 'equal':
             out += [{'text': sw[j1 + k], 'start': hw[i1 + k]['start'], 'end': hw[i1 + k]['end']} for k in range(j2 - j1)]; continue
+        if i2 - i1 > j2 - j1:   # more heard than written: split words («Баспалдақ пен») or a stumble + the clean take («Артрот кі… Артроз»)
+            import difflib
+            sim = lambda x, y: difflib.SequenceMatcher(None, x, y).ratio()
+            while i2 - i1 > j2 - j1 and max(sim(a[i2 - 1], y) for y in b[j1:j2]) < 0.3: i2 -= 1   # garbage tail is not a take
+            same = difflib.SequenceMatcher(None, ''.join(a[i1:i2]), ''.join(b[j1:j2])).ratio() >= 0.75
+            if not same and i2 - i1 > j2 - j1:
+                k = i2 - (j2 - j1)
+                JUNK.setdefault(cid, []).append((hw[i1]['start'], hw[k - 1]['end'], 'STUMBLE: ' + ' '.join(w['word'].strip() for w in hw[i1:k])))
+                out += spread(hw[k:i2], sw[j1:j2]); continue
         if i2 > i1: out += spread(hw[i1:i2], sw[j1:j2]); continue
         # script words never said: not shown (the subtitle follows the recording)
     out.sort(key=lambda w: w['start'])
@@ -180,7 +190,7 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
             if w['start'] - p['end'] > GAP_CUT or junk_between(cid, p['end'], w['start']): runs.append(cur); cur = []
             cur.append(w)
         runs.append(cur)
-        sents_all = [s for r in runs for s in sentences(r)]
+        sents_all = sentences(words)   # by punctuation over the whole clip (a pause inside a sentence is not a new one)
         trig = {norm(k): v for k, v in INSERTS.get(cid, [])}
         pins = {norm(k): v for k, v in PIN.get(cid, [])}
         on = None
@@ -221,7 +231,7 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
                 kind = 'speaker'
                 if mode == 'onscreen':
                     if hit: on = hit
-                    sent_i = next((i for i, s in enumerate(sents_all) if s[0] is p[0]), -1)
+                    sent_i = next((i for i, s in enumerate(sents_all) if any(w is p[0] for w in s)), -1)
                     auto = AUTO_ONSCREEN and not trig and 0 < sent_i < len(sents_all) - 1 and topic_of(text, SWAP) and x1 - x0 >= 1.2
                     if on and on != 'speaker': kind = 'fixed'
                     elif auto: kind = 'topic'
