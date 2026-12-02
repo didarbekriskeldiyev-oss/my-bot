@@ -9,17 +9,26 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOP = 0.01
 
 @functools.lru_cache(None)
-def loud(src):
+def loud(src, strict=False):
     sr, x = wf.read(ROOT / 'public' / src); x = x.astype(np.float32); x = x.reshape(len(x), -1).mean(1)
     n = int(HOP * sr); r = np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-9
     db = 20 * np.log10(r / 32768)
     floor = np.percentile(db, 10)
+    if strict: return db > max(floor + 14, np.percentile(db, 90) - 22)   # edges: a breath / click is not speech
     return db > max(floor + 14, np.percentile(db, 90) - 32)   # speech frames
 
-def keep_parts(src, a, b, first, last, pre=0.06, post=0.12, gap=0.30, keep=0.14):
+def keep_parts(src, a, b, first, last, pre=0.08, post=0.14, gap=0.30, keep=0.14):
     m = loud(src); i0, i1 = int(a / HOP), int(b / HOP); seg = m[i0:i1]
     if not seg.any(): return [(a, b)]
-    idx = np.flatnonzero(seg)
+    st = loud(src, True)[i0:i1]
+    # an edge is where speech really starts / ends: 80 ms of continuous strict-loud frames (a click or a breath is shorter)
+    sm = np.convolve(st.astype(int), np.ones(8, int), 'valid') >= 8
+    idx = np.flatnonzero(sm) if sm.any() else (np.flatnonzero(st) if st.any() else np.flatnonzero(seg))
+    if sm.any():   # then back / forward over the softer frames that touch it (a soft «с», «ш» attack or a fading «ма?»)
+        lo, hi = idx[0], idx[-1] + 7
+        while lo > 0 and seg[lo - 1]: lo -= 1
+        while hi < len(seg) - 1 and seg[hi + 1]: hi += 1
+        idx = np.r_[lo, hi]
     s0 = (i0 + idx[0]) * HOP - pre if first else a
     s1 = (i0 + idx[-1] + 1) * HOP + post if last else b
     s0, s1 = max(a, s0), min(b, s1)
@@ -42,12 +51,16 @@ def tighten(spec):
         first = not (prev and prev['src'] == v['src'] and abs(prev['from'] + segs[i - 1]['dur'] - v['from']) < 0.02)
         last = not (nxt and nxt['src'] == v['src'] and abs(v['from'] + s['dur'] - nxt['from']) < 0.02)
         a, b = v['from'], v['from'] + s['dur']; vid0 = s['video']['from']
-        for k, (p0, p1) in enumerate(keep_parts(v['src'], a, b, first, last)):
+        speaker = abs(vid0 - a) < 0.05 and not s['video']['src'].startswith(('lib2/', 'stock/'))   # lip-synced shot
+        # speaker: only a real pause (> 0.6 s) is shortened, a short breath stays (no jump cut every word — user: «қатулар, лагтар»)
+        parts = keep_parts(v['src'], a, b, first, last, gap=0.6 if speaker else 0.30, keep=0.22 if speaker else 0.14)
+        played = 0.0
+        for k, (p0, p1) in enumerate(parts):
             mapping.append((s['at'] + p0 - a, s['at'] + p1 - a, t))
             p = json.loads(json.dumps(s)); p['at'] = round(t, 3); p['dur'] = round(p1 - p0, 3); p['voice']['from'] = round(p0, 3)
-            speaker = p['video']['src'] == s['video']['src'] and abs(vid0 - a) < 0.05   # lip-synced shot: video follows the voice
-            p['video']['from'] = round(p0 if speaker else vid0 + (p0 - a), 3)
-            out.append(p); t += p1 - p0
+            # B-roll plays on without a jump where the silence was cut
+            p['video']['from'] = round(p0 if speaker else vid0 + played, 3)
+            out.append(p); t += p1 - p0; played += p1 - p0
     def remap(x):
         for o0, o1, n0 in mapping:
             if x < o1: return round(n0 + max(0.0, x - o0), 3)
