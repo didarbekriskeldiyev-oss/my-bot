@@ -18,13 +18,13 @@ norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 # ---- B-roll library (checked by eye; see public/lib2/index.txt). lib2/N = the clinic's own footage, stock/m = Mixkit. ----
 # No full-screen face close-ups, no African people in stock (user 2026-12-01).
 TOPICS = {
-    'needle': ['lib2/N12', 'lib2/N26', 'lib2/N42', 'lib2/N30', 'lib2/N44', 'lib2/N15', 'lib2/N43'],
-    'kneeneedle': ['lib2/N07', 'lib2/N72', 'lib2/N11', 'lib2/N70', 'lib2/N13', 'lib2/N09', 'lib2/N61', 'lib2/N05', 'lib2/N62'],
+    'needle': ['lib2/N13', 'lib2/N26', 'lib2/N42', 'lib2/N30', 'lib2/N44', 'lib2/N15', 'lib2/N43', 'lib2/N12'],
+    'kneeneedle': ['lib2/N07', 'lib2/N72', 'lib2/N11', 'lib2/N70', 'lib2/N10', 'lib2/N05', 'lib2/N01', 'lib2/N61', 'lib2/N62'],
     'shoulderneedle': ['lib2/N34', 'lib2/N35', 'lib2/N42', 'lib2/N26'],
     'footneedle': ['lib2/N47', 'lib2/N05'],
     'cupping': ['lib2/N69', 'lib2/N45', 'lib2/N46'],
     'bloodlet': ['lib2/N34', 'lib2/N07', 'lib2/N46'],                         # cup marks + needles (no bloodletting footage)
-    'physio': ['lib2/N06', 'lib2/N66', 'lib2/N10', 'lib2/N31', 'lib2/N44'],
+    'physio': ['lib2/N06', 'lib2/N66', 'lib2/N14', 'lib2/N10', 'lib2/N31', 'lib2/N44'],
     'massage': ['lib2/N20', 'lib2/N21', 'lib2/N22', 'lib2/N29', 'lib2/N27', 'lib2/N28', 'lib2/N24', 'lib2/N25', 'lib2/N41'],
     'kneemassage': ['lib2/N41', 'lib2/N24', 'lib2/N25'],
     'herbs': ['lib2/N19', 'lib2/N16', 'lib2/N17', 'lib2/N18'],
@@ -32,7 +32,7 @@ TOPICS = {
     'doctor': ['lib2/N04', 'lib2/N40', 'lib2/N50', 'lib2/N02', 'lib2/N67', 'lib2/N33'],
     'reception': ['lib2/N53', 'lib2/N56', 'lib2/N50', 'lib2/N54', 'lib2/N67', 'lib2/N49', 'lib2/N04'],
     'bp': ['lib2/N67', 'lib2/N50'],
-    'kneemodel': ['lib2/N08', 'lib2/N14'],
+    'kneemodel': ['lib2/N08'],
     'spine': ['lib2/N23', 'stock/m12926', 'stock/m47605', 'stock/m33027'],
     'clinic': ['lib2/N37', 'lib2/N49', 'lib2/N36', 'lib2/N38', 'lib2/N32', 'lib2/N02'],
     'treat': ['lib2/N31', 'lib2/N43', 'lib2/N22', 'lib2/N06', 'lib2/N33'],
@@ -54,13 +54,15 @@ TOPICS = {
     'neckspine': ['lib2/N23', 'stock/m33024', 'stock/m5065'],
     'leg': ['stock/m48618', 'stock/m48791', 'stock/m48563'],
     'fever': ['stock/m12856', 'stock/m47574'],
+    'specialist': ['lib2/N04', 'lib2/N10', 'lib2/N40', 'lib2/N11', 'lib2/N50', 'lib2/N35', 'lib2/N13', 'lib2/N67', 'lib2/N72', 'lib2/N02', 'lib2/N33', 'lib2/N22'],
+    'pulse': ['lib2/N50', 'lib2/N67', 'lib2/N04', 'lib2/N40'],
     'stroke': ['lib2/N63', 'lib2/N52', 'lib2/N70'],
-    'walk': ['stock/m40656', 'stock/m32616', 'stock/m23410'],
+    'walk': ['stock/m32616', 'stock/m23410', 'stock/m40656'],
     'headache': ['stock/m48991', 'stock/m9012', 'stock/m11634', 'stock/m48029', 'stock/m27832', 'stock/m49225', 'stock/m6162', 'stock/m4573'],
 }
 SHAKY = {'lib2/N39', 'lib2/N03', 'lib2/N68', 'lib2/N71'}   # seated patients (user: no «отырған пациент» shots)
 RULES = [  # first stem found at a word start wins: named treatment > doctor > medicine > activity > body part
-    ('тамыр', 'doctor'), ('инсульт', 'stroke'), ('нүктелі массаж', 'massage'), ('қан қысым', 'bp'), ('шығыс медицина', 'clinic'), ('консультация', 'doctor'), ('шағым', 'doctor'),
+    ('тамыр', 'pulse'), ('инсульт', 'stroke'), ('нүктелі массаж', 'massage'), ('қан қысым', 'bp'), ('шығыс медицина', 'clinic'), ('консультация', 'doctor'), ('шағым', 'doctor'),
     ('алғаш', 'reception'), ('алғашқы қабылдау', 'reception'), ('қабылдаймыз', 'reception'), ('мигрень', 'headache'), ('бас ауру', 'headache'), ('басыңыз', 'headache'),
     ('туйна', 'massage'), ('массаж', 'massage'), ('ине', 'needle'), ('инелер', 'needle'), ('тоқ', 'needle'),
     ('бамбук', 'cupping'), ('банк', 'cupping'), ('вакуум', 'cupping'), ('қан ал', 'bloodlet'), ('нүктеден', 'bloodlet'), ('нүктеге', 'bloodlet'), ('нүктелерге', 'needle'),
