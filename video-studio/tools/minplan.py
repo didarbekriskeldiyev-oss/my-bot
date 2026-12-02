@@ -12,7 +12,7 @@ import minimal as MIN
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / 'public'
-GAP_CUT, PAD_IN, PAD_OUT = 0.45, 0.18, 0.25
+GAP_CUT, PAD_IN, PAD_OUT = 1.0, 0.18, 0.25   # user 2026-12-02: a 0.5–0.7 s pause between sentences stays; only a big one is cut
 norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 
 # ---- B-roll library (checked by eye; see public/lib2/index.txt). lib2/N = the clinic's own footage, stock/m = Mixkit. ----
@@ -82,6 +82,17 @@ RULES = [  # first stem found at a word start wins: named treatment > doctor > m
     ('asyl', 'clinic'), ('орталы', 'clinic')]
 
 _len = {}
+import functools, numpy as np, scipy.io.wavfile as wf
+@functools.lru_cache(None)
+def _db(src):
+    sr, x = wf.read(PUB / src); x = x.astype(np.float32).reshape(len(x), -1).mean(1); n = int(0.01 * sr)
+    return 20 * np.log10(np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)) / 32768 + 1e-9)
+def quiet(src, lo, hi):
+    """The quietest 10 ms frame between lo and hi (seconds)."""
+    d = _db(src.replace('.wav', '_nr.wav') if (PUB / src.replace('.wav', '_nr.wav')).exists() else src)
+    i0, i1 = max(0, int(lo / 0.01)), min(len(d), int(hi / 0.01) + 1)
+    if i1 <= i0: return max(0.0, (lo + hi) / 2)
+    return (i0 + int(np.argmin(d[i0:i1]))) * 0.01 + 0.005
 def clip_len(name):
     if name not in _len:
         _len[name] = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
@@ -135,8 +146,9 @@ def words_for(P, cid, script, win, SKIP, ALIAS):
             sim = lambda x, y: difflib.SequenceMatcher(None, x, y).ratio()
             while i2 - i1 > j2 - j1 and max(sim(a[i2 - 1], y) for y in b[j1:j2]) < 0.3: i2 -= 1   # garbage tail is not a take
             same = difflib.SequenceMatcher(None, ''.join(a[i1:i2]), ''.join(b[j1:j2])).ratio() >= 0.75
-            if not same and i2 - i1 > j2 - j1:
-                k = i2 - (j2 - j1)
+            k = i2 - (j2 - j1)
+            repeat = i2 - i1 > j2 - j1 and max(sim(a[i], a[k]) for i in range(i1, k)) >= 0.5   # «Артрот кі… Артроз», «Бек… бет»
+            if not same and repeat:
                 JUNK.setdefault(cid, []).append((hw[i1]['start'], hw[k - 1]['end'], 'STUMBLE: ' + ' '.join(w['word'].strip() for w in hw[i1:k])))
                 out += spread(hw[k:i2], sw[j1:j2]); continue
         if i2 > i1: out += spread(hw[i1:i2], sw[j1:j2]); continue
@@ -177,7 +189,7 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
     SKIP, ALIAS, INSERTS, PIN, SWAP, REPLACE = SKIP or {}, ALIAS or {}, INSERTS or {}, PIN or {}, SWAP or {}, REPLACE or {}
     JUNK.clear(); MISSING.clear(); EXTRA.clear()
     spec = {'fps': 30, 'segs': [], 'phrases': [], 'titles': [], 'sfx': []}
-    pick = Picker(); T = 0.0; allw = []; last_clip = [None]; carry = [None]
+    pick = Picker(); T = 0.0; allw = []; last_clip = [None]; carry = [None]; note_kept = []
 
     def broll(topic, need):
         c, f0 = pick.take(topic or DEFAULT, need, avoid=(last_clip[0],))
@@ -189,6 +201,16 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
         cid, mode, script, win = (c[0], c[1], c[3], c[4]) if len(c) == 5 else c
         words = words_for(P, cid, script, win, SKIP, ALIAS)
         if not words: continue
+        # a short «junk» glued to a word with no pause around it is a word Whisper split («бұл|шықеттерінің», «Баспалдақ|пен»):
+        # cutting it would clip the word -> keep the sound
+        d = _db(f'{P}/voice_{cid}_nr.wav' if (PUB / f'{P}/voice_{cid}_nr.wav').exists() else f'{P}/voice_{cid}.wav')
+        gap_q = lambda t: d[max(0, int((t - 0.12) / 0.01)):int((t + 0.12) / 0.01) + 1].min() if len(d) else -99
+        keep = []
+        for ja, jb, jt in JUNK.get(cid, []):
+            if jb - ja < 0.6 and not jt.startswith('RETAKE') and (gap_q(ja) > -40 or gap_q(jb) > -40):
+                note_kept.append(f'{cid} KEPT (no pause, part of a word) {ja:.2f}-{jb:.2f} {jt}'); continue
+            keep.append((ja, jb, jt))
+        JUNK[cid] = keep
         runs, cur = [], [words[0]]
         for p, w in zip(words, words[1:]):
             if w['start'] - p['end'] > GAP_CUT or junk_between(cid, p['end'], w['start']): runs.append(cur); cur = []
@@ -201,6 +223,9 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
         for run in runs:
             a0, e = max(win[0], run[0]['start'] - PAD_IN), min(run[-1]['end'] + PAD_OUT, win[1] if win[1] < 99 else 1e9)
             a0, e = clamp(cid, a0, e, run[0]['start'], run[-1]['end'])
+            # a cut lands on the quietest 10 ms near it, never inside a sound (user: «дауысы кесілмесін»)
+            a0 = quiet(f'{P}/voice_{cid}.wav', a0 - 0.12, min(a0 + 0.12, run[0]['start'] - 0.02))
+            e = quiet(f'{P}/voice_{cid}.wav', max(e - 0.12, run[-1]['end'] + 0.02), e + 0.12)
             # pieces: per sentence; voiceover sentences longer than ~3.4 s split at a comma / word
             pieces = []
             for s in sentences(run):
@@ -220,14 +245,26 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
                     pieces.append(cur_s)
             for k in range(len(pieces) - 1, 0, -1):   # no shot shorter than ~1.2 s: a short tail joins the piece before
                 if pieces[k][-1]['end'] - pieces[k][0]['start'] < 1.0: pieces[k - 1] += pieces.pop(k)
-            cuts = [a0] + [max(a0, p[0]['start'] - 0.04) for p in pieces[1:]] + [e]
+            vsrc = f'{P}/voice_{cid}.wav'
+            # piece edges: a pause between two pieces is cut out (each side ends / starts on the quietest frame)
+            spans = []
+            for k, p in enumerate(pieces):
+                st = a0 if k == 0 else None; en = e if k == len(pieces) - 1 else None
+                if k and p[0]['start'] - pieces[k - 1][-1]['end'] > 1.0:   # a big pause: ~0.5 s of it stays
+                    st = quiet(vsrc, p[0]['start'] - 0.32, p[0]['start'] - 0.18)
+                elif k: st = max(a0, p[0]['start'] - 0.04)
+                spans.append([st, en])
+            for k in range(len(pieces) - 1):
+                nxt0 = pieces[k + 1][0]['start']; end_w = pieces[k][-1]['end']
+                spans[k][1] = quiet(vsrc, end_w + 0.2, min(end_w + 0.35, nxt0 - 0.4)) if nxt0 - end_w > 1.0 else spans[k + 1][0]
             def use(c, d):   # continue a chosen shot where it stopped
                 f0 = pick.cursor.get(c, 0.0)
                 if clip_len(c) - f0 < d + 0.4: f0 = 0.0
                 pick.cursor[c] = f0 + d; pick.used[c] = pick.used.get(c, 0) + 1; last_clip[0] = c
                 return {'src': f'{c}.mp4', 'from': round(f0, 3), 'zoom': [1.0, 1.0], 'blur': 0}
+            piece_at = []
             for k, p in enumerate(pieces):
-                x0, x1 = cuts[k], cuts[k + 1]
+                x0, x1 = spans[k]; piece_at.append(T)
                 if x1 - x0 < 0.05: continue
                 text = ' '.join(w['text'] for w in p)
                 hit = next((v for w in p for kk, v in trig.items() if norm(w['text']) == kk), None)
@@ -274,7 +311,11 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
                     T += y1 - y0
                 ends = bool(re.search(r'[.!?;:]$', p[-1]['text'].rstrip('»')))
                 carry[0] = None if ends or kind == 'speaker' else vid['src'][:-4]
-            for w in run: w['os'], w['oe'] = w['start'] + T - e, w['end'] + T - e
+            for w in run:   # word times on the edit timeline, piece by piece (pauses between pieces are gone)
+                for (x0, x1), t0 in zip(spans, piece_at):
+                    if x0 - 0.05 <= w['start'] < x1 + 0.05:
+                        w['os'], w['oe'] = t0 + max(0.0, w['start'] - x0), t0 + min(x1, w['end']) - x0; break
+                else: w['os'], w['oe'] = T, T + 0.05
         for g in chunk(words):
             ws = []
             for w in g:
@@ -307,7 +348,7 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
     used = sorted({s['video']['src'] for s in spec['segs'] if s['video']['src'].startswith(('lib2/', 'stock/'))})
     spk = sum(s['dur'] for s in spec['segs'] if not s['video']['src'].startswith(('lib2/', 'stock/')))
     print(f"{P}m: {len(spec['segs'])} segs, {spec['endCard']['at']:.1f} s + end card, speaker {spk:.1f} s, B-roll {len(used)} shots")
-    for l in lines: print('  ', l)
+    for l in lines + note_kept: print('  ', l)
     return spec
 
 def music(P, secs):

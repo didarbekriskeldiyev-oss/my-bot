@@ -1,7 +1,7 @@
 """Cut the silence (user 2026-12-01: «сөзін бастаудан бұрын немесе аяқтағанда кесіп тастау керек, үндемей қалған жерін алып таста»).
 Uses the voice energy itself (never the Whisper times), so a word is never clipped:
 - every voice run starts 0.06 s before the first loud 10 ms frame and ends 0.12 s after the last one;
-- inside a run, a silent stretch longer than 0.30 s is shortened to 0.14 s.
+- inside a run, only a silence longer than 1.0 s is shortened, to 0.5 s (user 2026-12-02: a 0.5–0.7 s pause between sentences stays).
 Subtitle words, music ducking and the end card are moved onto the new timeline.
     tighten(spec)  — used by tools/minimal.py"""
 import json, pathlib, numpy as np, scipy.io.wavfile as wf, functools
@@ -17,7 +17,7 @@ def loud(src, strict=False):
     if strict: return db > max(floor + 14, np.percentile(db, 90) - 22)   # edges: a breath / click is not speech
     return db > max(floor + 14, np.percentile(db, 90) - 32)   # speech frames
 
-def keep_parts(src, a, b, first, last, pre=0.08, post=0.14, gap=0.30, keep=0.14):
+def keep_parts(src, a, b, first, last, pre=0.15, post=0.25, gap=1.0, keep=0.5):
     m = loud(src); i0, i1 = int(a / HOP), int(b / HOP); seg = m[i0:i1]
     if not seg.any(): return [(a, b)]
     st = loud(src, True)[i0:i1]
@@ -53,7 +53,7 @@ def tighten(spec):
         a, b = v['from'], v['from'] + s['dur']; vid0 = s['video']['from']
         speaker = abs(vid0 - a) < 0.05 and not s['video']['src'].startswith(('lib2/', 'stock/'))   # lip-synced shot
         # speaker: only a real pause (> 0.6 s) is shortened, a short breath stays (no jump cut every word — user: «қатулар, лагтар»)
-        parts = keep_parts(v['src'], a, b, first, last, gap=0.6 if speaker else 0.30, keep=0.22 if speaker else 0.14)
+        parts = keep_parts(v['src'], a, b, first, last, gap=1.0, keep=0.5)
         played = 0.0
         for k, (p0, p1) in enumerate(parts):
             mapping.append((s['at'] + p0 - a, s['at'] + p1 - a, t))
