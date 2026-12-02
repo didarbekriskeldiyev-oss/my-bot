@@ -257,7 +257,9 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
             for k in range(len(pieces) - 1):
                 nxt0 = pieces[k + 1][0]['start']; end_w = pieces[k][-1]['end']
                 spans[k][1] = quiet(vsrc, end_w + 0.2, min(end_w + 0.35, nxt0 - 0.4)) if nxt0 - end_w > 1.0 else spans[k + 1][0]
-            def use(c, d):   # continue a chosen shot where it stopped
+            def use(c, d):   # continue a chosen shot where it stopped (a shot shorter than the piece -> a topic shot instead)
+                if clip_len(c) < d + 0.3:
+                    return broll(DEFAULT, d)[0]
                 f0 = pick.cursor.get(c, 0.0)
                 if clip_len(c) - f0 < d + 0.4: f0 = 0.0
                 pick.cursor[c] = f0 + d; pick.used[c] = pick.used.get(c, 0) + 1; last_clip[0] = c
