@@ -36,3 +36,4 @@ projects/p28/
 projects/p29/
 src/edit/p2[0-9]m.json
 src/edit/p3[0-9]m.json
+projects/*/audio/w16_*.orig.json
