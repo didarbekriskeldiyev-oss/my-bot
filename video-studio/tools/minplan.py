@@ -54,11 +54,13 @@ TOPICS = {
     'neckspine': ['lib2/N23', 'stock/m33024', 'stock/m5065'],
     'leg': ['stock/m48618', 'stock/m48791', 'stock/m48563'],
     'fever': ['stock/m12856', 'stock/m47574'],
+    'stroke': ['lib2/N63', 'lib2/N52', 'lib2/N70'],
+    'walk': ['stock/m40656', 'stock/m32616', 'stock/m23410'],
     'headache': ['stock/m48991', 'stock/m9012', 'stock/m11634', 'stock/m48029', 'stock/m27832', 'stock/m49225', 'stock/m6162', 'stock/m4573'],
 }
 SHAKY = {'lib2/N39', 'lib2/N03', 'lib2/N68', 'lib2/N71'}   # seated patients (user: no «отырған пациент» shots)
 RULES = [  # first stem found at a word start wins: named treatment > doctor > medicine > activity > body part
-    ('нүктелі массаж', 'massage'), ('қан қысым', 'bp'), ('шығыс медицина', 'clinic'), ('консультация', 'doctor'), ('шағым', 'doctor'),
+    ('тамыр', 'doctor'), ('инсульт', 'stroke'), ('нүктелі массаж', 'massage'), ('қан қысым', 'bp'), ('шығыс медицина', 'clinic'), ('консультация', 'doctor'), ('шағым', 'doctor'),
     ('алғаш', 'reception'), ('алғашқы қабылдау', 'reception'), ('қабылдаймыз', 'reception'), ('мигрень', 'headache'), ('бас ауру', 'headache'), ('басыңыз', 'headache'),
     ('туйна', 'massage'), ('массаж', 'massage'), ('ине', 'needle'), ('инелер', 'needle'), ('тоқ', 'needle'),
     ('бамбук', 'cupping'), ('банк', 'cupping'), ('вакуум', 'cupping'), ('қан ал', 'bloodlet'), ('нүктеден', 'bloodlet'), ('нүктеге', 'bloodlet'), ('нүктелерге', 'needle'),
