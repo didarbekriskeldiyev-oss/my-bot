@@ -91,6 +91,12 @@ import functools, numpy as np, scipy.io.wavfile as wf
 def _db(src):
     sr, x = wf.read(PUB / src); x = x.astype(np.float32).reshape(len(x), -1).mean(1); n = int(0.01 * sr)
     return 20 * np.log10(np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)) / 32768 + 1e-9)
+def media_len(P, cid, mode):
+    """Shortest of the clip's voice and (for a speaker shot) its video."""
+    n = [float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of',
+         'csv=p=0', str(PUB / f'{P}/voice_{cid}.wav')], capture_output=True, text=True).stdout)]
+    if mode == 'onscreen': n += [clip_len(f'{P}/{cid}'), clip_len(f'{P}/{cid}_cc') if (PUB / f'{P}/{cid}_cc.mp4').exists() else 99]
+    return min(n)
 def quiet(src, lo, hi):
     """The quietest 10 ms frame between lo and hi (seconds)."""
     d = _db(src.replace('.wav', '_nr.wav') if (PUB / src.replace('.wav', '_nr.wav')).exists() else src)
@@ -230,6 +236,7 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
             # a cut lands on the quietest 10 ms near it, never inside a sound (user: «дауысы кесілмесін»)
             a0 = quiet(f'{P}/voice_{cid}.wav', a0 - 0.12, min(a0 + 0.12, run[0]['start'] - 0.02))
             e = quiet(f'{P}/voice_{cid}.wav', max(e - 0.12, run[-1]['end'] + 0.02), e + 0.12)
+            e = min(e, media_len(P, cid, mode) - 0.04)   # never past the end of the clip (else its last frame freezes)
             # pieces: per sentence; voiceover sentences longer than ~3.4 s split at a comma / word
             pieces = []
             for s in sentences(run):
@@ -345,6 +352,9 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
     spec['v2'] = True
     lines = report(ROOT / f'projects/{P}/script_check.txt')
     spec = MIN.minimal(spec)
+    for a, b in zip(spec['segs'], spec['segs'][1:]):   # a shot that ends with its clip: hard cut to the next (no fade over a frozen frame)
+        v = a['video']; name = v['src'][:-4]
+        if (PUB / v['src']).exists() and v['from'] + a['dur'] * v.get('rate', 1) > clip_len(name) - 0.32: b['hard'] = True
     ph = spec['phrases']   # tighten moves the words: a phrase must end where the next one starts (else the old one stays on)
     for p in ph: p['start'] = p['words'][0]['start']
     for p, q in zip(ph, ph[1:]): p['end'] = q['start']
