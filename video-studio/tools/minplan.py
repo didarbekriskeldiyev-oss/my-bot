@@ -139,7 +139,7 @@ class Picker:
 def words_for(P, cid, script, win, SKIP, ALIAS):
     hw = [w for s in json.load(open(ROOT / f'projects/{P}/audio/w16_{cid}.json'))['segments'] for w in s['words']]
     hw = [w for w in hw if win[0] <= w['start'] < win[1] and not any(a <= w['start'] < b for a, b in SKIP.get(cid, []))]
-    sw = script.replace('—', ' ').replace('–', ' ').split()
+    sw = re.split(r'[ \t\n]+', script.replace('—', ' ').replace('–', ' ').strip())   # a no-break space keeps two words as one («тарай\u00a0ма?»)
     hw = drop_retakes(cid, hw, [norm(ALIAS.get(norm(w), w)) for w in sw], norm)
     a = [norm(w['word']) for w in hw]; b = [norm(ALIAS.get(norm(w), w)) for w in sw]
     out = []
@@ -325,10 +325,13 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
                 ends = bool(re.search(r'[.!?;:]$', p[-1]['text'].rstrip('»')))
                 carry[0] = None if ends or kind == 'speaker' else vid['src'][:-4]
             for w in run:   # word times on the edit timeline, piece by piece (pauses between pieces are gone)
+                best = None
                 for (x0, x1), t0 in zip(spans, piece_at):
-                    if x0 - 0.05 <= w['start'] < x1 + 0.05:
-                        w['os'], w['oe'] = t0 + max(0.0, w['start'] - x0), t0 + min(x1, w['end']) - x0; break
-                else: w['os'], w['oe'] = T, T + 0.05
+                    if x0 is None or x1 is None: continue
+                    if w['start'] >= x0 - 0.05 or best is None: best = (x0, x1, t0)
+                x0, x1, t0 = best   # a word past its piece's cut end (a stretched last word) stays inside that piece
+                st = min(max(0.0, w['start'] - x0), max(0.0, x1 - x0 - 0.12))
+                w['os'], w['oe'] = t0 + st, t0 + max(st + 0.05, min(x1, w['end']) - x0)
         for g in chunk(words):
             ws = []
             for w in g:
