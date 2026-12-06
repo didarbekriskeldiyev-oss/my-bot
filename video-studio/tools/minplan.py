@@ -20,12 +20,12 @@ norm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
 TOPICS = {
     'needle': ['lib2/N13', 'lib2/N26', 'lib2/N42', 'lib2/N30', 'lib2/N44', 'lib2/N15', 'lib2/N43', 'lib2/N12'],
     'kneeneedle': ['lib2/N07', 'lib2/N72', 'lib2/N11', 'lib2/N70', 'lib2/N10', 'lib2/N05', 'lib2/N01', 'lib2/N61', 'lib2/N62'],
-    'shoulderneedle': ['lib2/N34', 'lib2/N35', 'lib2/N42', 'lib2/N26'],
+    'shoulderneedle': ['lib2/N34', 'lib2/N73', 'lib2/N35', 'lib2/N75', 'lib2/N76', 'lib2/N42', 'lib2/N26'],
     'footneedle': ['lib2/N47', 'lib2/N05'],
-    'cupping': ['lib2/N69', 'lib2/N45', 'lib2/N46'],
-    'bloodlet': ['lib2/N34', 'lib2/N07', 'lib2/N46'],                         # cup marks + needles (no bloodletting footage)
+    'cupping': ['lib2/N69', 'lib2/N79', 'lib2/N45', 'lib2/N80', 'lib2/N46'],
+    'bloodlet': ['lib2/N76', 'lib2/N34', 'lib2/N78', 'lib2/N07', 'lib2/N46'],                         # cup marks + needles (no bloodletting footage)
     'physio': ['lib2/N06', 'lib2/N66', 'lib2/N14', 'lib2/N10', 'lib2/N31', 'lib2/N44'],
-    'massage': ['lib2/N20', 'lib2/N21', 'lib2/N22', 'lib2/N29', 'lib2/N27', 'lib2/N28', 'lib2/N24', 'lib2/N25', 'lib2/N41'],
+    'massage': ['lib2/N81', 'lib2/N20', 'lib2/N21', 'lib2/N22', 'lib2/N29', 'lib2/N27', 'lib2/N28', 'lib2/N24', 'lib2/N25', 'lib2/N41'],
     'kneemassage': ['lib2/N41', 'lib2/N24', 'lib2/N25'],
     'herbs': ['lib2/N19', 'lib2/N16', 'lib2/N17', 'lib2/N18'],
     'painpills': ['stock/m48203', 'stock/m16075', 'stock/m35881', 'stock/m5697', 'stock/m16420'],

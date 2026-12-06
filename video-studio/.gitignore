@@ -40,3 +40,8 @@ projects/*/audio/w16_*.orig.json
 public/p4*/
 projects/p4*/
 src/edit/p4[0-9]m.json
+public/p5*/
+public/p6*/
+projects/p5*/
+projects/p6*/
+src/edit/p[5-6][0-9]m.json
