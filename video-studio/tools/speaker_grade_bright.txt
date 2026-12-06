@@ -1,0 +1,1 @@
+eq=contrast=1.04:brightness=-0.02:saturation=1.12:gamma=0.9,colorbalance=rs=-0.01:bs=0.02:rm=0.03:bm=-0.01
