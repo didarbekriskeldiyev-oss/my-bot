@@ -363,7 +363,10 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
     for p, q in zip(ph, ph[1:]): p['end'] = q['start']
     ph[-1]['end'] = ph[-1]['words'][-1]['end'] + 0.5
     if not END_CARD:   # stories (user 2026-12-07): no Asyl Ine card at the end — the video ends right after the last word
-        spec['duration'] = round(spec['endCard']['at'] + 0.3, 3); spec['endCard']['at'] = spec['duration'] + 60
+        last = spec['segs'][-1]; v = last['video']
+        room = clip_len(v['src'][:-4]) - (v['from'] + last['dur'] * v.get('rate', 1)) if (PUB / v['src']).exists() else 0.3
+        spec['duration'] = round(spec['endCard']['at'] + max(0.0, min(0.3, room - 0.05)), 3)   # a short tail, never past the clip (no frozen frame)
+        spec['endCard']['at'] = spec['duration'] + 60
     music(P, spec['duration'])
     json.dump(spec, open(ROOT / f'src/edit/{P}m.json', 'w'), ensure_ascii=False, indent=1)
     used = sorted({s['video']['src'] for s in spec['segs'] if s['video']['src'].startswith(('lib2/', 'stock/'))})
