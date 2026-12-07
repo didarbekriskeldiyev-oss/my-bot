@@ -192,7 +192,7 @@ def sentences(run):
     return out
 
 def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DEFAULT='doctor', AUTO_ONSCREEN=True,
-          PHONE_LINE='Жазылу үшін: +7 (700) 616-30-00', REPLACE=None):
+          PHONE_LINE='Жазылу үшін: +7 (700) 616-30-00', REPLACE=None, END_CARD=True):
     """CLIPS: [(cid, 'onscreen'|'voiceover', script, (from, to))]. INSERTS[cid] = [(word, 'lib2/N..'|'speaker')] for onscreen.
     PIN[cid] = [(word, clip)] forces a shot from that word on (voiceover). SWAP = topic -> topic for this video.
     REPLACE = {'spoken word': 'subtitle text'} (e.g. the old phone number -> the new one)."""
@@ -362,6 +362,8 @@ def build(P, CLIPS, SKIP=None, ALIAS=None, INSERTS=None, PIN=None, SWAP=None, DE
     for p in ph: p['start'] = p['words'][0]['start']
     for p, q in zip(ph, ph[1:]): p['end'] = q['start']
     ph[-1]['end'] = ph[-1]['words'][-1]['end'] + 0.5
+    if not END_CARD:   # stories (user 2026-12-07): no Asyl Ine card at the end — the video ends right after the last word
+        spec['duration'] = round(spec['endCard']['at'] + 0.3, 3); spec['endCard']['at'] = spec['duration'] + 60
     music(P, spec['duration'])
     json.dump(spec, open(ROOT / f'src/edit/{P}m.json', 'w'), ensure_ascii=False, indent=1)
     used = sorted({s['video']['src'] for s in spec['segs'] if s['video']['src'].startswith(('lib2/', 'stock/'))})
