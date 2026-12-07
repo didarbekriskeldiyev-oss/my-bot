@@ -19,3 +19,5 @@ for (const job of jobs) {
   }
   console.log(id, 'done');
 }
+// the bundle copies public/ (GBs of media) into /tmp: remove it, else the disk fills up
+fs.rmSync(serveUrl, {recursive: true, force: true});

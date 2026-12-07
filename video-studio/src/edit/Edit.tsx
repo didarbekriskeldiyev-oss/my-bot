@@ -35,6 +35,7 @@ export type EditSpec = {
   fps: number; duration: number; segs: Seg[]; phrases: Phrase[]; titles: TitleSpec[];
   v2?: boolean;   // new look (style-base/ref-DgO9aG5sXDA): 3-tier titles + white stage cards
   minimal?: boolean;   // minimalist cut: crossfades between shots, nothing on screen but subtitles (tools/minimal.py)
+  labels?: {text: string; sub?: string; start: number; end: number}[];   // minimal: a calm top label («ЕМГЕ ДЕЙІН» / «ЕМНЕН КЕЙІН»)
   exercises?: ExerciseSpec[];
   lists?: ListSpec[];
   icons?: IconsSpec[];
@@ -134,6 +135,23 @@ const Flash: React.FC = () => {
   return <AbsoluteFill style={{background: '#E8FFF7', opacity: interpolate(f, [0, 5], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />;
 };
 
+/** minimal: a calm label at the top (user 2026-12-07: «Емге дейін» / «Емнен кейін»), soft fade in/out. */
+const TopLabel: React.FC<{text: string; sub?: string; len: number}> = ({text, sub, len}) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [0, 8, len - 8, len], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const y = interpolate(f, [0, 10], [-18, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-start', paddingTop: 210, opacity: o}}>
+      <div style={{transform: `translateY(${y}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+        <div style={{fontFamily: "'Montserrat User', Montserrat, sans-serif", fontWeight: 700, fontSize: 64, letterSpacing: 2, color: '#fff',
+          background: 'rgba(0,0,0,0.42)', padding: '14px 38px', borderRadius: 18, textShadow: '0 2px 10px rgba(0,0,0,0.35)'}}>{text}</div>
+        {sub ? <div style={{fontFamily: "'Montserrat User', Montserrat, sans-serif", fontWeight: 700, fontSize: 44, color: '#fff',
+          background: 'rgba(0,0,0,0.32)', padding: '8px 26px', borderRadius: 14}}>{sub}</div> : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
   const {fps} = spec;
   const fr = (t: number) => Math.round(t * fps);
@@ -174,6 +192,11 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
         {(spec.kaspi ?? []).map((x, i) => <KaspiBanner key={i} {...x} />)}
         {spec.minimal ? <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.18) 38%, rgba(0,0,0,0) 52%)'}} /> : null}
         <Subtitles phrases={spec.phrases} />
+        {(spec.labels ?? []).map((l, i) => (
+          <Sequence key={`lab${i}`} from={fr(l.start)} durationInFrames={Math.max(1, fr(l.end) - fr(l.start))}>
+            <TopLabel text={l.text} sub={l.sub} len={Math.max(1, fr(l.end) - fr(l.start))} />
+          </Sequence>
+        ))}
       </PaperMark>
       </Sequence>
       <Sequence from={fr(spec.endCard.at)}>
