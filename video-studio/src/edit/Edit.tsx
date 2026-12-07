@@ -28,6 +28,7 @@ export type Seg = {
   video: {src: string; from: number; zoom?: [number, number]; flip?: boolean; blur?: number; card?: ReviewCard; shake?: boolean; rate?: number;   // rate < 1: slowed so a short B-roll never freezes
     under?: {src: string; from: number}};   // v2: stock footage behind a white-stage animation
   flash?: boolean;  // quick light flash on this cut
+  hard?: boolean;   // minimal: a hard cut here (the shot before ends with its clip — no crossfade over a frozen frame)
 };
 export type TitleSpec = {start: number; end: number; bold: string; italic?: string; icon?: boolean; y?: number; num?: string; pre?: string};
 export type EditSpec = {
@@ -143,7 +144,7 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
       <Footage spec={spec}>
       {spec.segs.map((s, i) => (
         <Sequence key={i} from={fr(s.at)} durationInFrames={Math.max(1, fr(s.at + s.dur) - fr(s.at)) + (spec.minimal ? XF : 0)}>
-          {spec.minimal && i > 0 && spec.segs[i - 1].video.src !== s.video.src ? <FadeIn><Clip s={s} v2={spec.v2} /></FadeIn> : <Clip s={s} v2={spec.v2} />}
+          {spec.minimal && i > 0 && spec.segs[i - 1].video.src !== s.video.src && !s.hard ? <FadeIn><Clip s={s} v2={spec.v2} /></FadeIn> : <Clip s={s} v2={spec.v2} />}
           {s.flash ? <Flash /> : null}
         </Sequence>
       ))}

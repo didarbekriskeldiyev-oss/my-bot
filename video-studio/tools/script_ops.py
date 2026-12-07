@@ -32,6 +32,12 @@ def drop_retakes(cid, hw, script_norm, norm, window=20.0):
 def spread(heard, written):
     """Give each written word the time of the heard word(s) it stands for (by order), so a mismatch block never
     stretches over a pause or a cut retake (spreading by time did — p19 kept a retake that way)."""
+    import re
+    nm = lambda w: re.sub(r'[^\wәғқңөұүһі]', '', w.lower())
+    sim = lambda h, w: difflib.SequenceMatcher(None, nm(h['word'] if isinstance(h, dict) and 'word' in h else h.get('text', '')), nm(w)).ratio()
+    heard = list(heard)   # a garbage tail / head that sounds like none of the written words is not part of them (p20 «таңдалады. Добр zen…»)
+    while len(heard) > len(written) and max(sim(heard[-1], w) for w in written[-2:]) < 0.3: heard.pop()
+    while len(heard) > len(written) and max(sim(heard[0], w) for w in written[:2]) < 0.3: heard.pop(0)
     n, m, out = len(heard), len(written), []
     if m <= n:
         for k in range(m):
