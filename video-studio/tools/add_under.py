@@ -14,7 +14,7 @@ TOPICS = {
     'neck': ['stock/m14643', 'stock/m33026', 'stock/m33744', 'stock/m33025'],
     'shoulder': ['stock/m33744', 'stock/m33026', 'stock/m14643'],            # a person in pain holding the shoulder/neck; shortcut: exact shoulder-pain clip via Pexels/own footage
     'hair': ['stock/m33257'], 'sleep': ['stock/m51399', 'stock/m51394'],
-    'phone': ['stock/m43270', 'stock/m4915'], 'computer': ['stock/m49479', 'stock/m9117'],
+    'phone': ['stock/m4915'], 'computer': ['stock/m49479', 'stock/m9117'],
     'back': ['stock/m47607', 'stock/m47606', 'stock/m49010', 'stock/m33747'], 'exercise': ['stock/m42898', 'stock/m5048'],
     'leg': ['stock/m48618'], 'knee': ['stock/c_knee1', 'stock/m28823', 'stock/c_knee1'],   # c_knee1 = coverr.co woman holding a painful knee
     'pills': ['lib2/B15', 'lib2/B16', 'stock/m35881'],

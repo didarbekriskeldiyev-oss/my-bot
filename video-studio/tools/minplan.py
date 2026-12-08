@@ -45,7 +45,7 @@ TOPICS = {
     'face': ['stock/m4573', 'stock/m33453'],
     'smile': ['stock/m33453', 'stock/m21495'],
     'hair': ['stock/m33257'], 'sleep': ['stock/m51399'],
-    'phone': ['stock/m43270', 'stock/m4915', 'stock/m1711'], 'computer': ['stock/m49479', 'stock/m9117', 'stock/m4801'],
+    'phone': ['stock/m4915', 'stock/m1711'], 'computer': ['stock/m49479', 'stock/m9117', 'stock/m4801'],
     'exercise': ['stock/m42898', 'stock/m5356', 'stock/m780'], 'press': ['stock/m42898', 'stock/m23919'],
     'running': ['stock/m32799', 'stock/m7587'], 'jumping': ['stock/m725', 'stock/m23919'],
     'swimming': ['stock/m3168', 'stock/m33192'], 'walking': ['stock/m40656', 'stock/m23410', 'stock/m32616'],
