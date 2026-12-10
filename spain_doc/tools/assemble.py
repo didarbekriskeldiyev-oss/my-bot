@@ -1,5 +1,6 @@
 """Cut the AI clips to the voice timeline, add the text layer, music and voice -> ../output/spain_democracy_kk.mp4"""
 import json, os, subprocess
+K = int(os.environ.get('SCALE', '1')); VW, VH = 1920 * K, 1080 * K   # SCALE=2 -> 4K UHD
 B = '../build'; T = json.load(open(f'{B}/voice.json')); TOTAL = T['total']
 S = {s['seg']: s['start'] for s in T['segments']}
 c = lambda n: round(S[n] - 0.25, 2)          # picture cuts land just before each line starts
@@ -20,7 +21,7 @@ for i, (clip, a, b) in enumerate(SHOTS):
     k = max(1.0, dur / (src - 0.1))
     inputs += ['-i', f'{B}/ai/{clip}.mp4']
     grade = ',hue=s=0,eq=contrast=1.1' if clip == 's04_archive' else ''
-    parts.append(f'[{i}:v]setpts={k:.4f}*(PTS-STARTPTS),fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,'
+    parts.append(f'[{i}:v]setpts={k:.4f}*(PTS-STARTPTS),fps=30,scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH}{",unsharp=5:5:0.6" if K > 1 else ""},'
                  f'trim=duration={dur:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=1/30{grade}[v{i}]')
 off, prev = 0.0, '[v0]'
 for i in range(1, len(SHOTS)):
@@ -34,8 +35,9 @@ fc = ';'.join(parts + chain) + f';{prev}trim=duration={TOTAL},fade=t=in:d=0.6,fa
      f'[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];' \
      f'[v2][md]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[aout]'
 os.makedirs('../output', exist_ok=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-i', f'{B}/overlay.mov', '-i', f'{B}/voice.wav', '-i', f'{B}/music.wav',
+OUT = '../output/spain_democracy_kk.mp4' if K == 1 else '../output/spain_democracy_kk_4k.mp4'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-i', f'{B}/overlay.mov' if K == 1 else f'{B}/overlay_{K}x.mov', '-i', f'{B}/voice.wav', '-i', f'{B}/music.wav',
                 '-filter_complex', fc, '-map', '[vout]', '-map', '[aout]', '-t', str(TOTAL),
-                '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
-                '-movflags', '+faststart', '../output/spain_democracy_kk.mp4'], check=True)
-print('../output/spain_democracy_kk.mp4')
+                '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', *(['-profile:v', 'high', '-level', '5.1'] if K > 1 else []), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+                '-movflags', '+faststart', OUT], check=True)
+print(OUT)

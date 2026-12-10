@@ -3,12 +3,24 @@ Times follow ../build/voice.json. Palette: navy #0B1A33, black #05070D, white #F
 import json, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, FPS = 1920, 1080, 30
+import os, sys
+W, H, FPS = 1920, 1080, 30                       # layout is in 1080p units ...
+K = int(os.environ.get('SCALE', '1'))            # ... drawn K times larger (SCALE=2 -> 3840x2160)
+OUT = '../build/overlay.mov' if K == 1 else f'../build/overlay_{K}x.mov'
 WHITE, RED, NAVY = (242, 244, 248), (200, 16, 46), (11, 26, 51)
 F = '/usr/share/fonts/opentype/inter/InterDisplay-{}.otf'
-font = lambda w, s: ImageFont.truetype(F.format(w), s)
+font = lambda w, s: ImageFont.truetype(F.format(w), s * K)
 T = json.load(open('../build/voice.json')); TOTAL = T['total']; seg = {s['seg']: s for s in T['segments']}
 S = lambda n: seg[n]['start']
+
+class SDraw:   # ImageDraw that takes 1080p coordinates and draws on the K-times canvas
+    def __init__(self, im): self.d = ImageDraw.Draw(im)
+    def _p(self, v): return [x * K for x in v] if not isinstance(v[0], (list, tuple)) else [(x * K, y * K) for x, y in v]
+    def text(self, xy, *a, **k): self.d.text(self._p(xy), *a, **k)
+    def rectangle(self, b, **k): self.d.rectangle(self._p(b), **k)
+    def ellipse(self, b, **k): self.d.ellipse(self._p(b), **k)
+    def line(self, pts, width=1, **k): self.d.line(self._p(pts), width=width * K, **k)
+    def textlength(self, s, font): return self.d.textlength(s, font=font) / K
 
 def ease(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
 
@@ -33,7 +45,7 @@ def text_c(d, xy, s, f, fill, anchor='mm'):
 def draw(img, t, t0, t1, kind, args):
     a = min(ease((t - t0) / 0.35), ease((t1 - t) / 0.3)); rise = int(24 * (1 - ease((t - t0) / 0.5)))
     if a <= 0: return
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    lay = Image.new('RGBA', (W * K, H * K), (0, 0, 0, 0)); d = SDraw(lay)
     if kind in ('title', 'final'):
         big = font('Black', 120 if len(args[0]) < 12 else 84)
         if kind == 'final':   # navy plate behind the closing title
@@ -82,20 +94,20 @@ def draw(img, t, t0, t1, kind, args):
     # soft shadow for legibility, then fade
     sh = lay.split()[3].point(lambda v: v * 0.55)
     from PIL import ImageFilter
-    shadow = Image.new('RGBA', (W, H), (5, 7, 13, 0)); shadow.putalpha(sh.filter(ImageFilter.GaussianBlur(10)))
-    if kind == 'final': shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    shadow = Image.new('RGBA', (W * K, H * K), (5, 7, 13, 0)); shadow.putalpha(sh.filter(ImageFilter.GaussianBlur(10 * K)))
+    if kind == 'final': shadow = Image.new('RGBA', (W * K, H * K), (0, 0, 0, 0))
     for L in (shadow, lay):
         if a < 1: L.putalpha(L.split()[3].point(lambda v: int(v * a)))
         img.alpha_composite(L)
 
 n = int(TOTAL * FPS)
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                      '-c:v', 'qtrle', '../build/overlay.mov'], stdin=subprocess.PIPE)
-blank = Image.new('RGBA', (W, H), (0, 0, 0, 0)).tobytes()
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W * K}x{H * K}', '-r', str(FPS), '-i', '-',
+                      '-c:v', 'qtrle', OUT], stdin=subprocess.PIPE)
+blank = Image.new('RGBA', (W * K, H * K), (0, 0, 0, 0)).tobytes()
 for i in range(n):
     t = i / FPS; live = [it for it in ITEMS if it[0] <= t <= it[1]]
     if not live: p.stdin.write(blank); continue
-    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    img = Image.new('RGBA', (W * K, H * K), (0, 0, 0, 0))
     for it in live: draw(img, t, *it)
     p.stdin.write(img.tobytes())
 p.stdin.close(); p.wait(); print('overlay', n, 'frames')
