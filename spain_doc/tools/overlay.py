@@ -17,7 +17,7 @@ ITEMS = [
     (S(1) + 2.6, S(2) - 0.35, 'title', ('ИСПАНИЯ', 'Еуропаның оңтүстік-батысы')),
     (S(2) + 0.3, S(2) + 2.5, 'lower', ('Корольдік сарай', 'Мадрид')),
     (S(2) + 2.9, S(3) - 0.35, 'lower', ('Депутаттар конгресі', 'Испания парламенті')),
-    (S(3) + 0.5, S(4) - 0.6, 'big', ('1939 — 1975', 'Франко диктатурасы')),
+    (S(3) + 0.5, S(4) - 2.25, 'big', ('1939 — 1975', 'Франко диктатурасы')),
     (S(4) + 0.1, S(5) - 0.35, 'timeline', None),
     (S(5) + 0.4, S(6) - 0.35, 'title', ('ПАРЛАМЕНТТІК МОНАРХИЯ', 'Мемлекет басшысы — Король Фелипе VI')),
     (S(6) + 0.2, S(7) - 0.35, 'branches', None),
@@ -52,7 +52,7 @@ def draw(img, t, t0, t1, kind, args):
         text_c(d, (W // 2, H // 2 + 110 + rise), args[1], font('Medium', 52), WHITE)
         d.rectangle([W // 2 - 60, H // 2 + 170 + rise, W // 2 + 60, H // 2 + 176 + rise], fill=RED)
     elif kind == 'side':   # right-hand column over the sea, so the map stays readable
-        x = int(W * 0.80)
+        x = int(W * 0.85)
         text_c(d, (x, H // 2 - 70 + rise), args[0], font('Black', 220), WHITE)
         text_c(d, (x, H // 2 + 80 + rise), args[1], font('SemiBold', 48), WHITE)
         text_c(d, (x, H // 2 + 138 + rise), args[2], font('SemiBold', 48), WHITE)

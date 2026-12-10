@@ -4,3 +4,4 @@ assets/img/
 assets/geo/
 tools/*.log
 tools/__pycache__/
+output/
