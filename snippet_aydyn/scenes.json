@@ -5,6 +5,10 @@
  "motion_style": "",
  "scenes": [
   {
+   "id": "g0_girl",
+   "image_prompt": "Photorealistic portrait photograph of a fictional young Kazakh woman, about 23 years old, long straight dark brown hair, warm gentle smile, natural light makeup, cream knitted sweater, soft daylight, plain light grey background, head and shoulders, front view, natural skin texture, 85mm lens."
+  },
+  {
    "id": "k1_box",
    "image_prompt": "Vertical 9:16 cinematic film still, top-down close-up of an old wooden desk at night, a man's hands opening a worn cardboard box full of old printed family photographs, single warm tungsten desk lamp, cold blue moonlight from a window, dust in the light, deep shadows, Kodak Portra 400 film grain, shallow depth of field, realistic, no text.",
    "motion": "The hands slowly lift the lid and gently sift through the old photographs, dust floats in the lamp light, very slow subtle camera push-in. Realistic, calm, cinematic."
@@ -18,20 +22,29 @@
   {
    "id": "k3_photo",
    "ref": "assets/promo.jpg",
-   "image_prompt": "Use the exact same person from the reference photo: same face shape, eyes, nose, lips, hairline and hairstyle, same age; do not beautify, slim or alter his facial features. Photorealistic photograph, natural skin texture with pores, real lens, no CGI look. Close-up of an old printed 10x15 photograph held between fingers above a wooden desk under a warm lamp. Inside the photograph: this man and a young woman with long dark hair seen from behind, walking together in an autumn park with golden leaves, early 2000s faded film colours, white photo border, slightly worn paper. Vertical 9:16, realistic, shallow depth of field.",
-   "motion": "The camera slowly pushes into the photograph until it fills the frame, then the photo comes alive: golden leaves start falling and the couple begins to walk. Smooth, dreamy, realistic."
+   "image_prompt": "Image 1 is the man, image 2 is the woman. Use exactly the same two people: keep the man's face shape, eyes, nose, lips, hairline and hairstyle, and keep the woman's face and hair exactly as in image 2; same ages; do not beautify or alter their facial features. Photorealistic photograph, natural skin texture, real lens, no CGI look. Close-up of an old printed 10x15 photograph held between fingers above a wooden desk under a warm lamp. Inside the photograph: the man in a plain dark knitted sweater and the woman in a cream sweater standing close together in an autumn park with golden leaves, both smiling at the camera, early 2000s faded film colours, white photo border, slightly worn paper. Vertical 9:16, shallow depth of field.",
+   "motion": "The camera slowly pushes into the photograph until it fills the frame, then the photo comes alive: golden leaves start falling and the couple begins to walk. Smooth, dreamy, realistic.",
+   "extra_refs": [
+    "build/ai/g0_girl.png"
+   ]
   },
   {
    "id": "k4_park",
    "ref": "assets/promo.jpg",
-   "image_prompt": "Use the exact same person from the reference photo: same face shape, eyes, nose, lips, hairline and hairstyle, same age; do not beautify, slim or alter his facial features. Photorealistic photograph, natural skin texture with pores, real lens, no CGI look. He walks in an autumn park alley at golden hour next to a young woman with long dark hair, she is seen from behind and her face is not visible, she pulls him by the hand and he laughs. Warm backlight from a low sun, falling golden leaves, early 2000s film look, soft light leaks, Kodak Gold grain, vertical 9:16, cinematic, realistic.",
-   "motion": "Slow motion: they walk forward hand in hand, leaves fall around them, warm sun flares behind them, the camera slowly tracks backward in front of them. Her face stays hidden. Realistic, nostalgic."
+   "image_prompt": "Image 1 is the man, image 2 is the woman. Use exactly the same two people: keep the man's face shape, eyes, nose, lips, hairline and hairstyle, and keep the woman's face and hair exactly as in image 2; same ages; do not beautify or alter their facial features. Photorealistic photograph, natural skin texture, real lens, no CGI look. The man in a plain dark knitted sweater and the woman in a cream sweater walk hand in hand toward the camera along an autumn park alley at golden hour, she looks at him and laughs, he smiles, both faces clearly visible. Warm backlight from a low sun, falling golden leaves, early 2000s film look, soft light leaks, Kodak Gold grain, vertical 9:16, cinematic.",
+   "motion": "Slow motion: they walk forward hand in hand toward the camera, she laughs, leaves fall around them, warm sun flare behind, the camera slowly tracks backward. Faces stay exactly the same. Realistic, nostalgic.",
+   "extra_refs": [
+    "build/ai/g0_girl.png"
+   ]
   },
   {
    "id": "k5_away",
    "ref": "assets/promo.jpg",
-   "image_prompt": "Use the exact same person from the reference photo: same face shape, eyes, nose, lips, hairline and hairstyle, same age; do not beautify, slim or alter his facial features. Photorealistic photograph, natural skin texture with pores, real lens, no CGI look. He stands still in the foreground of an autumn park alley, in sharp focus, looking past the camera with a sad expression. In the blurred background a young woman with long dark hair walks away from him toward another man's dark silhouette. Overcast fading light, desaturated colours, film grain, vertical 9:16, cinematic, realistic.",
-   "motion": "In the background the woman slowly walks away and takes the other man's hand; in the foreground he stays still, only his eyes move slightly. The colours slowly fade toward grey. Minimal movement, realistic."
+   "image_prompt": "Image 1 is the man, image 2 is the woman. Use exactly the same two people: keep the man's face shape, eyes, nose, lips, hairline and hairstyle, and keep the woman's face and hair exactly as in image 2; same ages; do not beautify or alter their facial features. Photorealistic photograph, natural skin texture, real lens, no CGI look. Autumn park alley, overcast fading light. In the foreground on the left the man in a plain dark knitted sweater stands still in sharp focus, looking at her with a sad expression. A few metres behind him the woman in a cream sweater looks back over her shoulder at him for the last time, her face visible, while she walks away holding the hand of another man whose face is turned away. Desaturated colours, film grain, vertical 9:16, cinematic.",
+   "motion": "In the background the woman turns away and slowly walks off with the other man; in the foreground he stays still, only his eyes follow her. Colours slowly fade toward grey. Minimal movement, faces unchanged, realistic.",
+   "extra_refs": [
+    "build/ai/g0_girl.png"
+   ]
   },
   {
    "id": "k6_room",

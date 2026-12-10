@@ -35,7 +35,8 @@ def run(s):
             urllib.request.urlretrieve(u.read_text().strip(), png)
         if not png.exists() and 'ref' in s:
             args = {'prompt': s['image_prompt'], 'aspect_ratio': ASPECT, 'num_images': 1, 'output_format': 'png'}
-            if 'nano-banana' in REF_MODEL or 'seedream' in REF_MODEL: args['image_urls'] = [data_uri(ROOT / s['ref'])]
+            if 'nano-banana' in REF_MODEL or 'seedream' in REF_MODEL:
+                args['image_urls'] = [data_uri(ROOT / p) for p in [s['ref']] + s.get('extra_refs', [])]
             else: args.update(image_url=data_uri(ROOT / s['ref']), safety_tolerance='2')
             r = fal_client.subscribe(REF_MODEL, arguments=args)
             u.write_text(r['images'][0]['url']); urllib.request.urlretrieve(r['images'][0]['url'], png); print('image', png.name, flush=True)
