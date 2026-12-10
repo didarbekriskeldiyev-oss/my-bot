@@ -28,8 +28,13 @@ def run(s):
                                      'num_images': 1, 'output_format': 'png', 'safety_tolerance': '2'})
             u.write_text(r['images'][0]['url']); urllib.request.urlretrieve(r['images'][0]['url'], png); print('image', png.name, flush=True)
         if a.images_only or mp4.exists(): return
-        url = u.read_text().strip() if u.exists() else fal_client.upload_file(str(png))
-        u.write_text(url)
+        if u.exists(): url = u.read_text().strip()
+        else:   # local keyframe: send inline as a JPEG data URI (no upload host needed)
+            import base64, io
+            from PIL import Image
+            buf = io.BytesIO(); Image.open(png).convert('RGB').save(buf, 'JPEG', quality=92)
+            url = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+        if not url.startswith('data:'): u.write_text(url)
         r = fal_client.subscribe(VIDEO_MODEL, arguments={'prompt': s['motion'] + ' ' + cfg['motion_style'], 'image_url': url,
                                  'duration': str(s.get('seconds', 5)), 'negative_prompt': cfg['negative']})
         urllib.request.urlretrieve(r['video']['url'], mp4); print('video', mp4.name, flush=True)
