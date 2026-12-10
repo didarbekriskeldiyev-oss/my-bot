@@ -21,6 +21,8 @@ def run(s):
     try:
         if 'key_image' in s and not png.exists():
             png.write_bytes((ROOT / s['key_image']).read_bytes())
+        if not png.exists() and u.exists() and 'fal.media' in u.read_text():
+            urllib.request.urlretrieve(u.read_text().strip(), png)
         if not png.exists():
             r = fal_client.subscribe(IMAGE_MODEL, arguments={'prompt': cfg['style'] + ' ' + s['image_prompt'], 'aspect_ratio': '16:9',
                                      'num_images': 1, 'output_format': 'png', 'safety_tolerance': '2'})
