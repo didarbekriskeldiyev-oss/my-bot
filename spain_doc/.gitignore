@@ -1,0 +1,6 @@
+build/
+assets/stock/
+assets/img/
+assets/geo/
+tools/*.log
+tools/__pycache__/
