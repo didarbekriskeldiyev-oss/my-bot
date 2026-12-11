@@ -47,3 +47,6 @@ projects/p5*/
 projects/p6*/
 projects/p7*/
 src/edit/p[5-7][0-9]m.json
+projects/p8*/
+public/p8*/
+src/edit/p8[0-9]m.json
