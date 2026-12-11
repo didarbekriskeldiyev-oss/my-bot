@@ -50,3 +50,6 @@ src/edit/p[5-7][0-9]m.json
 projects/p8*/
 public/p8*/
 src/edit/p8[0-9]m.json
+projects/p9*/
+public/p9*/
+src/edit/p9[0-9]m.json
