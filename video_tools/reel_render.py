@@ -33,13 +33,13 @@ WHITE = (255, 255, 255)
 DARK = (22, 22, 24)
 BLUE = (30, 136, 229)
 SKY = (42, 168, 242)
-LIGHT_SKY = (130, 210, 255)
+LIGHT_SKY = (120, 205, 255)
 GOLD = ((255, 226, 89), (255, 122, 0))
 
 F_BIG = "Oswald-Bold.ttf"
 F_SMALL = "Montserrat-ExtraBold.ttf"
 F_PILL = "Montserrat-Bold.ttf"
-F_SCRIPT = "BadScript-Regular.ttf.ttf"
+F_SCRIPT = "Playfair-BoldItalic.ttf"
 F_HEAVY = "Inter-Black.ttf"
 F_MED = "Inter-Medium.ttf"
 
@@ -500,7 +500,7 @@ def build_caption(c):
             rows.append((img, "type", at, c.get("after_dur", 0.5), dict(maker=mk, text=txt, color=DARK), 40))
         elif c.get("script"):
             col = SKY if dark else LIGHT_SKY
-            img, _ = render_text(txt, font(F_SCRIPT, 84), fill=col, shadow=None if dark else (6, 0.7, 2))
+            img, _ = render_text(txt, font(F_SCRIPT, 82), fill=col, shadow=None if dark else (8, 0.85, 3))
             rows.append((img, "wipe", at, 0.45, {}, 40))
         else:
             img, _ = render_text(txt, font(F_SMALL, 58), fill=WHITE, shadow=(8, 0.65, 3))
@@ -1110,9 +1110,9 @@ def mux(segs=None):
     fc = "[1:a]loudnorm=I=-13:TP=-1.2:LRA=7,aresample=48000,asplit=2[v][key];[2:a]volume=0.6[s];"
     if os.path.exists(music):
         inputs += ["-i", music]
-        fc += ("[3:a]aresample=48000,volume=0.16[m0];"
-               "[m0][key]sidechaincompress=threshold=0.02:ratio=7:attack=30:release=400:makeup=1[m];"
-               "[v][s][m]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.9[a]")
+        fc += ("[3:a]aresample=48000,volume=0.85[m0];"
+               "[m0][key]sidechaincompress=threshold=0.06:ratio=2.5:attack=40:release=350:makeup=1[m];"
+               "[v][s][m]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.8:level=false[a]")
     else:
         fc += "[key]anullsink;[v][s]amix=inputs=2:duration=first:normalize=0[a]"
     subprocess.check_call(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
