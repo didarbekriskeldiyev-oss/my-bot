@@ -12,6 +12,7 @@ Usage:
 VT_ROOT must contain br/<clip>.mp4 (1080x1920, 30fps), photos/*.jpg, fonts/*.ttf,
 voice.m4a and tiles/ (created automatically).
 """
+import json
 import math
 import os
 import random
@@ -24,7 +25,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.environ["VT_ROOT"]
 BR, FD, PH = f"{ROOT}/br", f"{ROOT}/fonts", f"{ROOT}/photos"
 W, H, FPS = 1080, 1920, 30
-DUR = 74.04
+DUR_OLD = 74.04
+DUR = DUR_OLD
 N = int(math.ceil(DUR * FPS))
 
 WHITE = (255, 255, 255)
@@ -130,6 +132,36 @@ TILE_SOURCES = [("1999", 5), ("2005", 4), ("2013", 4), ("1947", 2), ("1953", 2),
                 ("1966", 3), ("1955", 5), ("1945", 3), ("1968", 1), ("1972", 1), ("1975", 1), ("1963", 5),
                 ("1979", 3), ("1983", 2), ("1970", 2), ("1964", 2), ("7286", 3.5), ("1960", 3),
                 ("photo:team1", 0), ("photo:big", 0), ("photo:tree", 0), ("photo:flowers", 0)]
+
+# --------------------------------------------------------------------------
+# time map (voice with shortened pauses) -> move everything to the new timing
+# --------------------------------------------------------------------------
+VOICE = f"{ROOT}/voice.m4a"
+_TMAP = None
+if os.path.exists(f"{ROOT}/timemap.json"):
+    _TMAP = np.array(json.load(open(f"{ROOT}/timemap.json")))
+    VOICE = f"{ROOT}/voice_tight.wav"
+
+
+def TM(t):
+    if _TMAP is None:
+        return t
+    return float(np.interp(t, _TMAP[:, 0], _TMAP[:, 1]))
+
+
+if _TMAP is not None:
+    DUR = round(TM(DUR_OLD) + 0.1, 2)
+    N = int(math.ceil(DUR * FPS))
+    SHOTS = [(TM(a), DUR if b >= DUR_OLD else TM(b), k, o) for a, b, k, o in SHOTS]
+    for c in CAPTIONS:
+        a, b = c["t"]
+        if "after_at" in c and "after_dur" in c:
+            c["after_dur"] = TM(c["after_at"] + c["after_dur"]) - TM(c["after_at"])
+        c["t"] = (TM(a), DUR if b >= DUR_OLD else TM(b))
+        for k in ("big_at", "after_at"):
+            if k in c:
+                c[k] = TM(c[k])
+    G2_ITEMS = [(TM(ts), n, sym, lab) for ts, n, sym, lab in G2_ITEMS]
 
 # --------------------------------------------------------------------------
 # helpers
@@ -1026,7 +1058,7 @@ def sfx_track(path):
         s = int(t * sr)
         a[s:s + n] += (np.sin(2 * math.pi * 1800 * tt) * np.exp(-tt * 180) * gain).astype(np.float32)
 
-    for t in [0.0, 11.76, 27.55, 51.45, 68.4]:
+    for t in [TM(x) for x in (0.0, 11.76, 27.65, 51.5, 68.45)]:
         whoosh(max(0, t - 0.15), 0.55, 0.22)
     for c in CAPTIONS:
         if c.get("style") == "gold":
@@ -1074,12 +1106,12 @@ def mux(segs=None):
     if not os.path.exists(f"{ROOT}/out/sfx.wav"):
         sfx_track(f"{ROOT}/out/sfx.wav")
     music = f"{ROOT}/music.wav"
-    inputs = ["-i", f"{ROOT}/voice.m4a", "-i", f"{ROOT}/out/sfx.wav"]
-    fc = "[1:a]loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,asplit=2[v][key];[2:a]volume=0.6[s];"
+    inputs = ["-i", VOICE, "-i", f"{ROOT}/out/sfx.wav"]
+    fc = "[1:a]loudnorm=I=-13:TP=-1.2:LRA=7,aresample=48000,asplit=2[v][key];[2:a]volume=0.6[s];"
     if os.path.exists(music):
         inputs += ["-i", music]
-        fc += ("[3:a]aresample=48000,volume=0.22[m0];"
-               "[m0][key]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=450:makeup=1[m];"
+        fc += ("[3:a]aresample=48000,volume=0.16[m0];"
+               "[m0][key]sidechaincompress=threshold=0.02:ratio=7:attack=30:release=400:makeup=1[m];"
                "[v][s][m]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.9[a]")
     else:
         fc += "[key]anullsink;[v][s]amix=inputs=2:duration=first:normalize=0[a]"
