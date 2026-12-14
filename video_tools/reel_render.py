@@ -49,7 +49,7 @@ SHOTS = [
     (0.00, 2.05, "clip", dict(src="1987", inp=8.2, z=(1.00, 1.06), fx="punch")),
     (2.05, 4.45, "clip", dict(src="1979", inp=1.0, z=(1.00, 1.08), fx="punch")),
     (4.45, 6.30, "clip", dict(src="1985", inp=0.6, z=(1.00, 1.07), fx="shift")),
-    (6.30, 8.40, "photo", dict(src="team1", mode="card")),
+    (6.30, 8.40, "photo", dict(src="team1", mode="pan", dir=1)),
     (8.40, 10.10, "clip", dict(src="1966", inp=2.0, z=(1.02, 1.08), fx="punch")),
     (10.10, 11.76, "clip", dict(src="1983", inp=1.0, z=(1.04, 1.13), fx="punch")),
     (11.76, 13.30, "g1", dict(src="1970", inp=0.5)),
@@ -58,7 +58,7 @@ SHOTS = [
     (16.80, 18.80, "clip", dict(src="1987", inp=3.5, z=(1.00, 1.05), fx="punch")),
     (18.80, 20.45, "clip", dict(src="1944", inp=2.0, z=(1.00, 1.06), fx="shift")),
     (20.45, 22.35, "clip", dict(src="1968", inp=0.5, z=(1.02, 1.08), fx="punch")),
-    (22.35, 24.36, "photo", dict(src="big", mode="card")),
+    (22.35, 24.36, "photo", dict(srcs=["team1", "flowers", "big"], mode="fan")),
     (24.36, 26.30, "clip", dict(src="1945", inp=1.0, z=(1.00, 1.06), fx="punch")),
     (26.30, 27.65, "clip", dict(src="1961", inp=0.6, z=(1.02, 1.08), fx="shift")),
     (27.65, 34.40, "g2", dict(trans="circle")),
@@ -67,9 +67,9 @@ SHOTS = [
     (37.90, 40.30, "clip", dict(src="1955", inp=2.0, z=(1.00, 1.06), fx="punch")),
     (40.30, 42.55, "clip", dict(src="1953", inp=1.0, z=(1.02, 1.08), fx="shift")),
     (42.55, 45.40, "clip", dict(src="1950", inp=1.0, z=(1.00, 1.06), fx="punch")),
-    (45.40, 47.30, "photo", dict(src="tree", mode="cover")),
+    (45.40, 47.30, "photo", dict(src="tree", mode="polaroid")),
     (47.30, 48.95, "clip", dict(src="1975", inp=0.8, z=(1.02, 1.08), fx="punch")),
-    (48.95, 51.50, "photo", dict(src="flowers", mode="card")),
+    (48.95, 51.50, "photo", dict(src="flowers", mode="pan", dir=-1)),
     (51.50, 58.16, "g3", dict()),
     (58.16, 59.35, "clip", dict(src="1972", inp=0.8, z=(1.00, 1.06), fx="punch")),
     (59.35, 61.15, "clip", dict(src="1965", inp=1.0, z=(1.00, 1.06), fx="shift")),
@@ -576,38 +576,87 @@ def zoom(img, z, cx=0.5, cy=0.5, dx=0.0):
     return img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
 
 
-def photo_assets(name, mode):
-    src = Image.open(f"{PH}/{name}.jpg").convert("RGB")
+def _load_photo(name):
+    return asset(("src", name), lambda: Image.open(f"{PH}/{name}.jpg").convert("RGB"))
+
+
+def _blur_bg(src, dark=0.45):
     sw, sh = src.size
     s = max(W / sw, H / sh)
-    cover = src.resize((int(sw * s) + 1, int(sh * s) + 1), Image.LANCZOS)
-    cover = cover.crop(((cover.width - W) // 2, (cover.height - H) // 2, (cover.width - W) // 2 + W,
-                        (cover.height - H) // 2 + H))
-    if mode == "cover":
-        return dict(cover=cover)
-    bg = cover.filter(ImageFilter.GaussianBlur(40))
-    bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.35)
-    cw = 980
-    ch = int(sh * cw / sw)
-    card = src.resize((cw, ch), Image.LANCZOS).convert("RGBA")
-    card.putalpha(rmask(cw, ch, 40))
-    shadow, off = soft_shadow(cw, ch, 40, blur=34, a=150)
-    return dict(bg=bg, card=card, shadow=shadow, off=off)
+    im = src.resize((int(sw * s) + 1, int(sh * s) + 1), Image.BILINEAR)
+    im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
+    im = im.resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC)
+    return Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), dark)
+
+
+def framed_card(src, width, border=14, bottom=None, radius=28):
+    """Photo inside a white frame (rounded card, or polaroid when bottom is set)."""
+    sw, sh = src.size
+    iw = width - 2 * border
+    ih = int(sh * iw / sw)
+    bottom = border if bottom is None else bottom
+    w, h = width, ih + border + bottom
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    card.paste(Image.new("RGBA", (w, h), (252, 252, 250, 255)), (0, 0), rmask(w, h, radius))
+    photo = src.resize((iw, ih), Image.LANCZOS)
+    card.paste(photo, (border, border), rmask(iw, ih, max(4, radius - border)))
+    pad = 60
+    out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+    sh_img, off = soft_shadow(w, h, radius, blur=26, a=150)
+    out.paste(sh_img, (pad - off, pad - off + 22), sh_img)
+    out.paste(card, (pad, pad), card)
+    return out
 
 
 def photo_frame(o, lt, ln):
-    a = asset(("photo", o["src"], o["mode"]), lambda: photo_assets(o["src"], o["mode"]))
-    if o["mode"] == "cover":
-        return zoom(a["cover"], 1.0 + 0.07 * lt / ln + 0.1 * (1 - eo(lt / 0.22)), 0.5, 0.45)
-    fr = a["bg"].copy()
-    s = 1.0 + 0.05 * lt / ln
+    mode = o["mode"]
+    if mode == "pan":
+        # full-bleed: photo scaled to screen height, slow pan across the group
+        src = _load_photo(o["src"])
+        sw, sh = src.size
+        k = asset(("panimg", o["src"]), lambda: src.resize((int(sw * H * 1.04 / sh), int(H * 1.04)), Image.LANCZOS))
+        p = eio(lt / ln)
+        d = o.get("dir", 1)
+        span = (k.width - W) * 0.75
+        x0 = (k.width - W) / 2 - span / 2 * d + span * p * d
+        z = 1.0 + 0.10 * (1 - eo(lt / 0.3))
+        w, h = W / z, H / z
+        x0 = clamp(x0 + (W - w) / 2, 0, k.width - w)
+        y0 = (k.height - h) / 2
+        return k.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
+    if mode == "polaroid":
+        src = _load_photo(o["src"])
+        fr = asset(("bg", o["src"]), lambda: _blur_bg(src)).copy()
+        card = asset(("pol", o["src"]), lambda: framed_card(src, 760, border=28, bottom=120, radius=10))
+        e = eo(lt / 0.45)
+        rot = -14 + 10 * e + 1.5 * clamp(lt / ln)
+        im = scaled(card, 1.12 - 0.12 * e + 0.03 * lt / ln).rotate(rot, resample=Image.BICUBIC, expand=True)
+        paste(fr, im, W / 2 - im.width / 2, 1130 - im.height / 2 - (1 - e) * 500, clamp(e * 2))
+        return fr
+    if mode == "fan":
+        names = o["srcs"]  # left, right, centre(front)
+        srcs = [_load_photo(n) for n in names]
+        fr = asset(("bg", names[2]), lambda: _blur_bg(srcs[2], 0.5)).copy()
+        slots = [(-215, -11, 0.00), (215, 11, 0.10), (0, 0, 0.22)]
+        for (dx, ang, st), n, src in zip(slots, names, srcs):
+            card = asset(("fan", n), lambda: framed_card(src, 700))
+            e = eo((lt - st) / 0.42)
+            if e <= 0:
+                continue
+            breath = 0.02 * math.sin(lt * 2.2 + dx)
+            im = scaled(card, 0.92 + 0.08 * e + breath)
+            im = im.rotate(ang * e + (0 if dx == 0 else -ang * 0.4 * (1 - e)), resample=Image.BICUBIC, expand=True)
+            x = W / 2 + dx * e - im.width / 2
+            y = 1170 + (1 - e) * 700 + abs(dx) * 0.12 - im.height / 2
+            paste(fr, im, x, y, clamp(e * 2))
+        return fr
+    # default: single framed card over blurred background
+    src = _load_photo(o["src"])
+    fr = asset(("bg", o["src"]), lambda: _blur_bg(src)).copy()
+    card = asset(("card", o["src"]), lambda: framed_card(src, 980))
     e = eo(lt / 0.35)
-    s *= 0.85 + 0.15 * e
-    card = scaled(a["card"], s)
-    cx, cy = W / 2, 1180 + (1 - e) * 120
-    sh = scaled(a["shadow"], s)
-    paste(fr, sh, cx - sh.width / 2, cy - sh.height / 2 + 18, e)
-    paste(fr, card, cx - card.width / 2, cy - card.height / 2, clamp(e * 1.5))
+    im = scaled(card, (0.85 + 0.15 * e) * (1 + 0.05 * lt / ln))
+    paste(fr, im, W / 2 - im.width / 2, 1180 + (1 - e) * 120 - im.height / 2, clamp(e * 1.5))
     return fr
 
 
@@ -995,6 +1044,10 @@ def sfx_track(path):
 
 def main():
     mode = sys.argv[1]
+    if mode == "mux":
+        mux()
+        print("done", f"{ROOT}/out/final.mp4")
+        return
     if mode == "still":
         os.makedirs(f"{ROOT}/stills", exist_ok=True)
         for s in sys.argv[2:]:
@@ -1008,15 +1061,30 @@ def main():
     from multiprocessing import Pool
     with Pool(workers) as pool:
         segs = pool.map(work, jobs)
+    sfx_track(f"{ROOT}/out/sfx.wav")
+    mux(segs)
+
+
+def mux(segs=None):
+    if segs is None:
+        segs = [f"{ROOT}/out/seg{k:02d}.mp4" for k in range(4)]
     with open(f"{ROOT}/out/list.txt", "w") as f:
         for s in segs:
             f.write(f"file '{s}'\n")
-    sfx_track(f"{ROOT}/out/sfx.wav")
+    if not os.path.exists(f"{ROOT}/out/sfx.wav"):
+        sfx_track(f"{ROOT}/out/sfx.wav")
+    music = f"{ROOT}/music.wav"
+    inputs = ["-i", f"{ROOT}/voice.m4a", "-i", f"{ROOT}/out/sfx.wav"]
+    fc = "[1:a]loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,asplit=2[v][key];[2:a]volume=0.6[s];"
+    if os.path.exists(music):
+        inputs += ["-i", music]
+        fc += ("[3:a]aresample=48000,volume=0.22[m0];"
+               "[m0][key]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=450:makeup=1[m];"
+               "[v][s][m]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.9[a]")
+    else:
+        fc += "[key]anullsink;[v][s]amix=inputs=2:duration=first:normalize=0[a]"
     subprocess.check_call(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
-                           f"{ROOT}/out/list.txt", "-i", f"{ROOT}/voice.m4a", "-i", f"{ROOT}/out/sfx.wav",
-                           "-filter_complex",
-                           "[1:a]loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[v];[2:a]volume=0.6[s];"
-                           "[v][s]amix=inputs=2:duration=first:normalize=0[a]",
+                           f"{ROOT}/out/list.txt"] + inputs + ["-filter_complex", fc,
                            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                            "-t", str(DUR), "-movflags", "+faststart", f"{ROOT}/out/final.mp4"])
     print("done", f"{ROOT}/out/final.mp4")
