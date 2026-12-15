@@ -14,42 +14,61 @@ import wave
 
 import numpy as np
 
-MIN_GAP, SHORT, LONG, SENTENCE = 0.10, 0.05, 0.10, 0.45
+MIN_GAP, SHORT, LONG, SENTENCE = 0.22, 0.12, 0.20, 0.45
+TAIL = 0.65  # share of the kept pause placed after the word end, so soft word endings ring out
 SR = 48000
 
 
-def silences(path):
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "silencedetect=noise=-38dB:d=0.08",
+def _detect(path, noise, d):
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", f"silencedetect=noise={noise}dB:d={d}",
                           "-f", "null", "-"], capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
     en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
     return list(zip(st, en))
 
 
+def silences(path, bounds=None, ends=()):
+    """Clean silences (-44 dB), plus noisier pauses (-38 dB, >= 0.3 s) that hold a word boundary."""
+    out = [(s, e, True) for s, e in _detect(path, -44, 0.15)]
+    if bounds is not None:
+        for s, e in _detect(path, -38, 0.3):
+            # the pause must start right after a recognised word end
+            if not any(s - 0.15 <= x <= s + 0.10 for x in ends):
+                continue
+            inner = [o for o in out if o[0] < e and s < o[1]]
+            for o in inner:
+                out.remove(o)
+            # widen to the noisier pause, keeping a little extra of the word's soft ending
+            out.append((min([s + 0.04] + [o[0] for o in inner]), max([e] + [o[1] for o in inner]), False))
+    return sorted(out)
+
+
 def word_boundaries(path):
-    """Midpoints between consecutive recognised words (whisper JSON)."""
+    """Midpoints between consecutive recognised words, and word end times (whisper JSON)."""
     words = [w for seg in json.load(open(path)) for w in seg["words"]]
-    return [(a["e"] + b["s"]) / 2 for a, b in zip(words, words[1:])] + [words[-1]["e"]]
+    mids = [(a["e"] + b["s"]) / 2 for a, b in zip(words, words[1:])] + [words[-1]["e"]]
+    return mids, [w["e"] for w in words]
 
 
 def main(src, out, tm_path, words_json=None):
-    bounds = word_boundaries(words_json) if words_json else None
+    bounds, ends = word_boundaries(words_json) if words_json else (None, ())
     raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR),
                                    "-f", "s16le", "-"])
     a = np.frombuffer(raw, np.int16).astype(np.float32)
     dur = len(a) / SR
     keep, tmap = [], [[0.0, 0.0]]
     pos_old, pos_new = 0.0, 0.0
-    for s, e in silences(src):
+    for s, e, _ in silences(src, bounds, ends):
         g = e - s
         if g <= MIN_GAP:
             continue
         # short gaps are cut only between words, never inside a word
-        if bounds is not None and g < 0.25 and not any(s - 0.08 <= b <= e + 0.08 for b in bounds):
+        # short gaps are cut only near a word boundary, never inside a word
+        if bounds is not None and g < 0.3 and not any(s - 0.15 <= b <= e + 0.15 for b in bounds):
             continue
         new_g = LONG if g >= SENTENCE else SHORT
-        cut_a = s + new_g / 2  # keep first half of the new pause
-        cut_b = e - new_g / 2  # ... and the last half
+        cut_a = s + new_g * TAIL  # keep the end of the previous word plus its decay
+        cut_b = e - new_g * (1 - TAIL)
         keep.append((pos_old, cut_a))
         pos_new += cut_a - pos_old
         tmap.append([cut_a, pos_new])
@@ -58,7 +77,7 @@ def main(src, out, tm_path, words_json=None):
     keep.append((pos_old, dur))
     pos_new += dur - pos_old
     tmap.append([dur, pos_new])
-    fade = int(0.008 * SR)
+    fade = int(0.012 * SR)
     parts = []
     for s, e in keep:
         seg = a[int(s * SR):int(e * SR)].copy()

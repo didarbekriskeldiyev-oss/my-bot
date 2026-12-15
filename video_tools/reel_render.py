@@ -20,7 +20,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = os.environ["VT_ROOT"]
 BR, FD, PH = f"{ROOT}/br", f"{ROOT}/fonts", f"{ROOT}/photos"
@@ -60,12 +60,12 @@ SHOTS = [
     (16.80, 18.80, "photo", dict(src="m7719", mode="pan", dir=-1, cx=0.55, span=0.35)),
     (18.80, 20.45, "clip", dict(src="1944", inp=2.0, z=(1.00, 1.06), fx="shift")),
     (20.45, 22.35, "clip", dict(src="1968", inp=0.5, z=(1.02, 1.08), fx="punch")),
-    (22.35, 24.36, "photo", dict(srcs=["m7707", "m7719", "m7710"], mode="fan")),
+    (22.35, 24.36, "clip", dict(src="2040", inp=1.5, z=(1.00, 1.06), fx="punch")),
     (24.36, 26.30, "clip", dict(src="1945", inp=1.0, z=(1.00, 1.06), fx="punch")),
     (26.30, 27.65, "clip", dict(src="2034", inp=0.5, z=(1.02, 1.08), fx="shift")),
     (27.65, 34.40, "g2", dict(trans="circle")),
     (34.40, 36.38, "clip", dict(src="1955", inp=2.0, z=(1.00, 1.07), fx="punch")),
-    (36.38, 37.90, "clip", dict(src="2048", inp=0.5, z=(1.00, 1.06), fx="shift")),
+    (36.38, 37.90, "photo", dict(src="m7707", mode="pan", dir=1, cx=0.45, span=0.35)),
     (37.90, 40.30, "clip", dict(src="1953", inp=1.0, z=(1.00, 1.06), fx="punch")),
     (40.30, 42.55, "photo", dict(src="veteran")),
     (42.55, 45.40, "clip", dict(src="1950", inp=1.0, z=(1.00, 1.06), fx="punch")),
@@ -79,7 +79,7 @@ SHOTS = [
     (63.10, 64.95, "photo", dict(src="big", mode="pan", dir=1)),
     (64.95, 66.45, "photo", dict(src="team1")),
     (66.45, 68.45, "clip", dict(src="1971", inp=0.2, z=(1.02, 1.08), fx="punch")),
-    (68.45, DUR, "g4", dict(src="1983", inp=0.1)),
+    (68.45, DUR, "g4", dict(src="1975", inp=0.3)),
 ]
 
 # style: white | gold | dark ; anim of the big line: letters | blur | slide
@@ -128,11 +128,31 @@ G2_ITEMS = [  # (start, number, symbol, label)
     (31.85, "3", "check", "жұмыс тиімділігі"),
 ]
 
-TILE_SOURCES = [("1983", 2), ("2047", 2), ("2044", 1.5), ("2039", 2), ("2048", 2), ("2035", 1.5), ("2040", 2),
-                ("1223", 1.5), ("1944", 5), ("1945", 3), ("1955", 5), ("1966", 3), ("1968", 1), ("1943", 0.7),
-                ("1951", 1), ("1952", 1), ("1965", 2), ("2029", 1), ("2030", 1.5), ("2032", 1.5), ("2034", 1.5),
-                ("1954", 1), ("1946", 2), ("1950", 3), ("1953", 2),
-                ("photo:m7707", 0), ("photo:m7710", 0), ("photo:m7719", 0), ("photo:m7701", 0)]
+# grid of the g3 shot: every tile is a different meeting shot. Office shots (A) sit on the
+# "even" cells of a checkerboard, small-room shots (B) on the odd ones, so look-alikes never touch.
+TILE_COLS, TILE_ROWS, TILE_W, TILE_H = 5, 6, 150, 196
+_TA = [("1943", 0.7), ("1953", 2), ("1966", 3), ("1945", 3), ("1968", 1), ("1950", 3), ("1944", 5), ("1965", 2),
+       ("1954", 1), ("1946", 2), ("1955", 5), ("1951", 1)]
+_TB = [("2030", 1.5), ("photo:m7707", 0), ("2034", 1.5), ("photo:m7710", 0), ("2029", 1), ("photo:m7719", 0),
+       ("2032", 1.5)]
+_TC = [("2044", 1.5), ("1983", 2), ("2047", 2), ("2035", 1.5), ("1223", 1.5), ("photo:m7701", 0), ("2048", 2),
+       ("2040", 2), ("2041", 1), ("2037", 1), ("2039", 2)]
+
+
+def _tile_layout():
+    a, b, c, out = list(_TA), list(_TB), list(_TC), []
+    for r in range(TILE_ROWS):
+        for k in range(TILE_COLS):
+            if (r + k) % 2 == 0:
+                out.append(a.pop(0) if a else c.pop(0))
+            else:
+                out.append(b.pop(0) if b and (r * TILE_COLS + k) % 4 != 3 else (c.pop(0) if c else b.pop(0)))
+    assert not a and not b and not c and len(set(out)) == len(out)
+    return out
+
+
+TILE_SOURCES = _tile_layout()
+LANDSCAPE = {"2029", "2030", "2032", "2034"}  # landscape clips placed over a blurred background
 
 # --------------------------------------------------------------------------
 # time map (voice with shortened pauses) -> move everything to the new timing
@@ -610,7 +630,7 @@ def zoom(img, z, cx=0.5, cy=0.5, dx=0.0):
 
 
 def _load_photo(name):
-    return asset(("src", name), lambda: Image.open(f"{PH}/{name}.jpg").convert("RGB"))
+    return asset(("src", name), lambda: ImageOps.exif_transpose(Image.open(f"{PH}/{name}.jpg")).convert("RGB"))
 
 
 def _blur_bg(src, dark=0.45):
@@ -899,18 +919,20 @@ def _dark_pill(text):
 
 def tile_images():
     os.makedirs(f"{ROOT}/tiles", exist_ok=True)
-    tw, th = 118, 170
+    tw, th = TILE_W, TILE_H
     out = []
     for name, ts in TILE_SOURCES:
         fn = f"{ROOT}/tiles/{name.replace(':', '_')}.png"
         if not os.path.exists(fn):
             if name.startswith("photo:"):
-                src = Image.open(f"{PH}/{name[6:]}.jpg").convert("RGB")
+                src = ImageOps.exif_transpose(Image.open(f"{PH}/{name[6:]}.jpg")).convert("RGB")
             else:
                 raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-ss", str(ts), "-i",
                                                f"{BR}/{name}.mp4", "-frames:v", "1", "-f", "rawvideo",
                                                "-pix_fmt", "rgb24", "-"])
                 src = Image.frombytes("RGB", (W, H), raw)
+                if name in LANDSCAPE:
+                    src = src.crop((0, 1040 - 304, W, 1040 + 304))
             sw, sh = src.size
             s = max(tw * 2 / sw, th * 2 / sh)
             im = src.resize((int(sw * s) + 1, int(sh * s) + 1), Image.LANCZOS)
@@ -927,21 +949,19 @@ def tile_images():
 def g3_frame(o, t, t0, t1):
     fr = asset("white", white_bg).copy()
     tiles = asset("tiles", tile_images)
-    cols, rows, tw, th, gap = 7, 6, 118, 170, 12
+    cols, rows, tw, th, gap = TILE_COLS, TILE_ROWS, TILE_W, TILE_H, 14
     gx0 = (W - (cols * tw + (cols - 1) * gap)) / 2
-    gy0 = 700
+    gy0 = 600
     cells = [(r, c) for r in range(rows) for c in range(cols)]
     cr, cc = (rows - 1) / 2, (cols - 1) / 2
     cells.sort(key=lambda rc: ((rc[0] - cr) * 1.4) ** 2 + (rc[1] - cc) ** 2)
-    rnd = random.Random(7)
     order = list(range(len(cells)))
-    tile_idx = [rnd.randrange(len(tiles)) for _ in cells]
-    tile_idx[0] = 0
+    tile_idx = [r * cols + c for r, c in cells]  # one fixed, unique tile per cell
     lt = t - t0
     zoom_all = 1.0 + 0.04 * clamp(lt / (t1 - t0))
     for k in order:
         r, c = cells[k]
-        st = 0.2 + k * 0.105
+        st = 0.2 + k * 0.14
         p = clamp((lt - st) / 0.28)
         if p <= 0:
             continue
