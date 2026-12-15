@@ -14,7 +14,8 @@ import wave
 
 import numpy as np
 
-MIN_GAP, SHORT, LONG, SENTENCE = 0.22, 0.12, 0.20, 0.45
+MIN_GAP, SHORT, LONG, SENTENCE = 0.15, 0.07, 0.12, 0.45
+TEMPO = 1.10  # pitch-preserving speed-up of the whole voice (atempo)
 TAIL = 0.65  # share of the kept pause placed after the word end, so soft word endings ring out
 SR = 48000
 
@@ -29,9 +30,9 @@ def _detect(path, noise, d):
 
 def silences(path, bounds=None, ends=()):
     """Clean silences (-44 dB), plus noisier pauses (-38 dB, >= 0.3 s) that hold a word boundary."""
-    out = [(s, e, True) for s, e in _detect(path, -44, 0.15)]
+    out = [(s, e, True) for s, e in _detect(path, -44, 0.12)]
     if bounds is not None:
-        for s, e in _detect(path, -38, 0.3):
+        for s, e in _detect(path, -38, 0.2):
             # the pause must start right after a recognised word end
             if not any(s - 0.15 <= x <= s + 0.10 for x in ends):
                 continue
@@ -86,6 +87,13 @@ def main(src, out, tm_path, words_json=None):
             seg[-fade:] *= np.linspace(1, 0, fade)
         parts.append(seg)
     y = np.concatenate(parts)
+    if TEMPO != 1.0:
+        y = np.frombuffer(subprocess.run(
+            ["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+             "-af", f"atempo={TEMPO}", "-f", "s16le", "-"],
+            input=np.clip(y, -32768, 32767).astype(np.int16).tobytes(), capture_output=True, check=True).stdout,
+            np.int16).astype(np.float32)
+        tmap = [[o, n / TEMPO] for o, n in tmap]
     with wave.open(out, "w") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
