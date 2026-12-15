@@ -48,7 +48,7 @@ F_MED = "Inter-Medium.ttf"
 # --------------------------------------------------------------------------
 # kind: clip(src, inp, z0, z1, fx) | photo(src, mode) | g1/g2/g3/g4 graphics
 SHOTS = [
-    (0.00, 2.05, "photo", dict(src="m7710", mode="pan", dir=1, cx=0.49, span=0.10)),
+    (0.00, 2.05, "clip", dict(src="2034n", inp=0.3, z=(1.00, 1.07), fx="punch")),
     (2.05, 4.45, "clip", dict(src="1983", inp=1.0, z=(1.00, 1.08), fx="punch")),
     (4.45, 6.30, "clip", dict(src="1946", inp=1.0, z=(1.00, 1.07), fx="shift")),
     (6.30, 8.40, "photo", dict(src="m7701", mode="pan", dir=1)),
@@ -62,12 +62,12 @@ SHOTS = [
     (20.45, 22.35, "clip", dict(src="1968", inp=0.5, z=(1.02, 1.08), fx="punch")),
     (22.35, 24.36, "clip", dict(src="2040", inp=1.5, z=(1.00, 1.06), fx="punch")),
     (24.36, 26.30, "clip", dict(src="1945", inp=1.0, z=(1.00, 1.06), fx="punch")),
-    (26.30, 27.65, "clip", dict(src="2034", inp=0.5, z=(1.02, 1.08), fx="shift")),
+    (26.30, 27.65, "photo", dict(src="m7710", mode="pan", dir=1, cx=0.49, span=0.12)),
     (27.65, 34.40, "g2", dict(trans="circle")),
     (34.40, 36.38, "clip", dict(src="1955", inp=2.0, z=(1.00, 1.07), fx="punch")),
     (36.38, 37.90, "photo", dict(src="m7707", mode="pan", dir=1, cx=0.45, span=0.35)),
     (37.90, 40.30, "clip", dict(src="1953", inp=1.0, z=(1.00, 1.06), fx="punch")),
-    (40.30, 42.55, "photo", dict(src="veteran")),
+    (40.30, 42.55, "photo", dict(src="pinkflowers")),
     (42.55, 45.40, "clip", dict(src="1950", inp=1.0, z=(1.00, 1.06), fx="punch")),
     (45.40, 47.30, "photo", dict(src="tree", mode="polaroid")),
     (47.30, 48.95, "clip", dict(src="1969", inp=1.0, z=(1.02, 1.08), fx="punch")),
