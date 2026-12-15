@@ -48,36 +48,36 @@ F_MED = "Inter-Medium.ttf"
 # --------------------------------------------------------------------------
 # kind: clip(src, inp, z0, z1, fx) | photo(src, mode) | g1/g2/g3/g4 graphics
 SHOTS = [
-    (0.00, 2.05, "clip", dict(src="1987", inp=8.2, z=(1.00, 1.06), fx="punch")),
-    (2.05, 4.45, "clip", dict(src="1979", inp=1.0, z=(1.00, 1.08), fx="punch")),
-    (4.45, 6.30, "clip", dict(src="1985", inp=0.6, z=(1.00, 1.07), fx="shift")),
-    (6.30, 8.40, "photo", dict(src="team1", mode="pan", dir=1)),
+    (0.00, 2.05, "photo", dict(src="m7710", mode="pan", dir=1, cx=0.49, span=0.10)),
+    (2.05, 4.45, "clip", dict(src="1983", inp=1.0, z=(1.00, 1.08), fx="punch")),
+    (4.45, 6.30, "clip", dict(src="1946", inp=1.0, z=(1.00, 1.07), fx="shift")),
+    (6.30, 8.40, "photo", dict(src="m7701", mode="pan", dir=1)),
     (8.40, 10.10, "clip", dict(src="1966", inp=2.0, z=(1.02, 1.08), fx="punch")),
-    (10.10, 11.76, "clip", dict(src="1983", inp=1.0, z=(1.04, 1.13), fx="punch")),
-    (11.76, 13.30, "g1", dict(src="1970", inp=0.5)),
-    (13.30, 14.90, "clip", dict(src="1960", inp=1.0, z=(1.00, 1.06), fx="punch")),
-    (14.90, 16.80, "clip", dict(src="1964", inp=0.8, z=(1.02, 1.08), fx="shift")),
-    (16.80, 18.80, "clip", dict(src="1987", inp=3.5, z=(1.00, 1.05), fx="punch")),
+    (10.10, 11.76, "clip", dict(src="2044", inp=0.5, z=(1.04, 1.12), fx="punch")),
+    (11.76, 13.30, "g1", dict(src="1223", inp=0.5)),
+    (13.30, 14.90, "clip", dict(src="2047", inp=0.5, z=(1.00, 1.06), fx="punch")),
+    (14.90, 16.80, "clip", dict(src="2039", inp=1.0, z=(1.02, 1.08), fx="shift")),
+    (16.80, 18.80, "photo", dict(src="m7719", mode="pan", dir=-1, cx=0.55, span=0.35)),
     (18.80, 20.45, "clip", dict(src="1944", inp=2.0, z=(1.00, 1.06), fx="shift")),
     (20.45, 22.35, "clip", dict(src="1968", inp=0.5, z=(1.02, 1.08), fx="punch")),
-    (22.35, 24.36, "photo", dict(srcs=["team1", "flowers", "big"], mode="fan")),
+    (22.35, 24.36, "photo", dict(srcs=["m7707", "m7719", "m7710"], mode="fan")),
     (24.36, 26.30, "clip", dict(src="1945", inp=1.0, z=(1.00, 1.06), fx="punch")),
-    (26.30, 27.65, "clip", dict(src="1961", inp=0.6, z=(1.02, 1.08), fx="shift")),
+    (26.30, 27.65, "clip", dict(src="2034", inp=0.5, z=(1.02, 1.08), fx="shift")),
     (27.65, 34.40, "g2", dict(trans="circle")),
-    (34.40, 36.38, "clip", dict(src="1969", inp=1.0, z=(1.00, 1.07), fx="punch")),
-    (36.38, 37.90, "clip", dict(src="1977", inp=0.8, z=(1.00, 1.06), fx="shift")),
-    (37.90, 40.30, "clip", dict(src="1955", inp=2.0, z=(1.00, 1.06), fx="punch")),
-    (40.30, 42.55, "clip", dict(src="1953", inp=1.0, z=(1.02, 1.08), fx="shift")),
+    (34.40, 36.38, "clip", dict(src="1955", inp=2.0, z=(1.00, 1.07), fx="punch")),
+    (36.38, 37.90, "clip", dict(src="2048", inp=0.5, z=(1.00, 1.06), fx="shift")),
+    (37.90, 40.30, "clip", dict(src="1953", inp=1.0, z=(1.00, 1.06), fx="punch")),
+    (40.30, 42.55, "photo", dict(src="veteran")),
     (42.55, 45.40, "clip", dict(src="1950", inp=1.0, z=(1.00, 1.06), fx="punch")),
     (45.40, 47.30, "photo", dict(src="tree", mode="polaroid")),
-    (47.30, 48.95, "clip", dict(src="1975", inp=0.8, z=(1.02, 1.08), fx="punch")),
-    (48.95, 51.50, "photo", dict(src="flowers", mode="pan", dir=-1)),
+    (47.30, 48.95, "clip", dict(src="1969", inp=1.0, z=(1.02, 1.08), fx="punch")),
+    (48.95, 51.50, "photo", dict(src="whiteflowers", mode="pan", dir=-1, cx=0.5, span=0.45)),
     (51.50, 58.16, "g3", dict()),
     (58.16, 59.35, "clip", dict(src="1972", inp=0.8, z=(1.00, 1.06), fx="punch")),
-    (59.35, 61.15, "clip", dict(src="1965", inp=1.0, z=(1.00, 1.06), fx="shift")),
+    (59.35, 61.15, "clip", dict(src="2032", inp=0.5, z=(1.00, 1.06), fx="shift")),
     (61.15, 63.10, "clip", dict(src="1963", inp=3.0, z=(1.02, 1.09), fx="punch")),
-    (63.10, 64.95, "clip", dict(src="7286", inp=3.5, z=(1.00, 1.06), fx="punch")),
-    (64.95, 66.45, "clip", dict(src="1946", inp=1.0, z=(1.00, 1.06), fx="shift")),
+    (63.10, 64.95, "photo", dict(src="big", mode="pan", dir=1)),
+    (64.95, 66.45, "photo", dict(src="team1")),
     (66.45, 68.45, "clip", dict(src="1971", inp=0.2, z=(1.02, 1.08), fx="punch")),
     (68.45, DUR, "g4", dict(src="1983", inp=0.1)),
 ]
@@ -128,10 +128,11 @@ G2_ITEMS = [  # (start, number, symbol, label)
     (31.85, "3", "check", "жұмыс тиімділігі"),
 ]
 
-TILE_SOURCES = [("1999", 5), ("2005", 4), ("2013", 4), ("1947", 2), ("1953", 2), ("1950", 3), ("1961", 1),
-                ("1966", 3), ("1955", 5), ("1945", 3), ("1968", 1), ("1972", 1), ("1975", 1), ("1963", 5),
-                ("1979", 3), ("1983", 2), ("1970", 2), ("1964", 2), ("7286", 3.5), ("1960", 3),
-                ("photo:team1", 0), ("photo:big", 0), ("photo:tree", 0), ("photo:flowers", 0)]
+TILE_SOURCES = [("1983", 2), ("2047", 2), ("2044", 1.5), ("2039", 2), ("2048", 2), ("2035", 1.5), ("2040", 2),
+                ("1223", 1.5), ("1944", 5), ("1945", 3), ("1955", 5), ("1966", 3), ("1968", 1), ("1943", 0.7),
+                ("1951", 1), ("1952", 1), ("1965", 2), ("2029", 1), ("2030", 1.5), ("2032", 1.5), ("2034", 1.5),
+                ("1954", 1), ("1946", 2), ("1950", 3), ("1953", 2),
+                ("photo:m7707", 0), ("photo:m7710", 0), ("photo:m7719", 0), ("photo:m7701", 0)]
 
 # --------------------------------------------------------------------------
 # time map (voice with shortened pauses) -> move everything to the new timing
@@ -649,8 +650,12 @@ def photo_frame(o, lt, ln):
         k = asset(("panimg", o["src"]), lambda: src.resize((int(sw * H * 1.04 / sh), int(H * 1.04)), Image.LANCZOS))
         p = eio(lt / ln)
         d = o.get("dir", 1)
-        span = (k.width - W) * 0.75
-        x0 = (k.width - W) / 2 - span / 2 * d + span * p * d
+        if "cx" in o:
+            span = W * o.get("span", 0.2)
+            x0 = k.width * o["cx"] - W / 2 - span / 2 * d + span * p * d
+        else:
+            span = (k.width - W) * 0.75
+            x0 = (k.width - W) / 2 - span / 2 * d + span * p * d
         z = 1.0 + 0.10 * (1 - eo(lt / 0.3))
         w, h = W / z, H / z
         x0 = clamp(x0 + (W - w) / 2, 0, k.width - w)
@@ -931,7 +936,7 @@ def g3_frame(o, t, t0, t1):
     rnd = random.Random(7)
     order = list(range(len(cells)))
     tile_idx = [rnd.randrange(len(tiles)) for _ in cells]
-    tile_idx[0] = TILE_SOURCES.index(("1983", 2))
+    tile_idx[0] = 0
     lt = t - t0
     zoom_all = 1.0 + 0.04 * clamp(lt / (t1 - t0))
     for k in order:
