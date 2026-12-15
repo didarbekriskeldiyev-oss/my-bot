@@ -642,7 +642,7 @@ def framed_card(src, width, border=14, bottom=None, radius=28):
 
 
 def photo_frame(o, lt, ln):
-    mode = o["mode"]
+    mode = o.get("mode", "card")
     if mode == "pan":
         # full-bleed: photo scaled to screen height, slow pan across the group
         src = _load_photo(o["src"])
