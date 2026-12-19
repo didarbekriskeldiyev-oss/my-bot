@@ -53,3 +53,7 @@ src/edit/p8[0-9]m.json
 projects/p9*/
 public/p9*/
 src/edit/p9[0-9]m.json
+projects/p1[0-9][0-9]/
+public/p1[0-9][0-9]/
+src/edit/p1[0-9][0-9]m.json
+public/br[0-9]*/
