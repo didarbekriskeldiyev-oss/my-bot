@@ -15,7 +15,7 @@ import {CrossSection, XSectionSpec} from '../style/CrossSection';
 import {SpineDisc, SpineSpec} from '../style/SpineDisc';
 import {StageAnim, StageSpec} from '../style/StageAnim';
 import {FaceNerve, FaceSpec} from '../style/FaceNerve';
-import {Chat, ChatSpec} from '../style/Chat';
+import {Chat, ChatSpec, NoteCard, NoteSpec} from '../style/Chat';
 import {TriTitle, CardStage, cardAmount, Paper, PAPER_CSS} from '../style/V2';
 
 ensureFonts();
@@ -37,7 +37,8 @@ export type EditSpec = {
   v2?: boolean;   // new look (style-base/ref-DgO9aG5sXDA): 3-tier titles + white stage cards
   minimal?: boolean;   // minimalist cut: crossfades between shots, nothing on screen but subtitles (tools/minimal.py)
   labels?: {text: string; sub?: string; start: number; end: number}[];   // minimal: a calm top label («ЕМГЕ ДЕЙІН» / «ЕМНЕН КЕЙІН»)
-  chats?: ChatSpec[];   // messenger-style chat screen (patient's message in posts)
+  chats?: ChatSpec[];
+  notes?: NoteSpec[];   // message card over the speaker (avatar + grey card), subtitles hidden meanwhile   // messenger-style chat screen (patient's message in posts)
   exercises?: ExerciseSpec[];
   lists?: ListSpec[];
   icons?: IconsSpec[];
@@ -196,6 +197,9 @@ export const Edit: React.FC<{spec: EditSpec}> = ({spec}) => {
         <Subtitles phrases={spec.phrases} />
         {(spec.chats ?? []).map((c, i) => (
           <Sequence key={`chat${i}`} from={fr(c.start)} durationInFrames={Math.max(1, fr(c.end) - fr(c.start))}><Chat {...c} /></Sequence>
+        ))}
+        {(spec.notes ?? []).map((n, i) => (
+          <Sequence key={`note${i}`} from={fr(n.start)} durationInFrames={Math.max(1, fr(n.end) - fr(n.start))}><NoteCard {...n} /></Sequence>
         ))}
         {(spec.labels ?? []).map((l, i) => (
           <Sequence key={`lab${i}`} from={fr(l.start)} durationInFrames={Math.max(1, fr(l.end) - fr(l.start))}>

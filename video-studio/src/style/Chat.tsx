@@ -72,3 +72,33 @@ export const Chat: React.FC<ChatSpec> = ({start, end, msgs}) => {
     </AbsoluteFill>
   );
 };
+
+/** A message card over the speaker (grey rounded card, default-avatar circle on top, bold white centred text):
+ *  pops in like a notification and stays while the message is read. */
+export type NoteSpec = {start: number; end: number; text: string; y?: number};
+
+const Avatar: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#c9d9f2" />
+    <circle cx="50" cy="39" r="17" fill="#3d7be0" />
+    <path d="M18 84 C22 62 36 58 50 58 C64 58 78 62 82 84 Q66 92 50 92 Q34 92 18 84z" fill="#3d7be0" />
+  </svg>
+);
+
+export const NoteCard: React.FC<NoteSpec> = ({start, end, text, y}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const len = Math.round((end - start) * fps);
+  const k = spring({frame: f, fps, config: {damping: 14, stiffness: 160}});
+  const out = interpolate(f, [len - 8, len], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-start', paddingTop: y ?? 1080, opacity: Math.min(1, k * 1.5) * out}}>
+      <div style={{position: 'relative', width: 880, transform: `translateY(${(1 - k) * 60}px) scale(${0.9 + 0.1 * k})`}}>
+        <div style={{position: 'absolute', left: '50%', top: -84, transform: 'translateX(-50%)'}}><Avatar size={168} /></div>
+        <div style={{background: 'rgba(88,88,88,0.92)', borderRadius: 30, padding: '108px 44px 52px', textAlign: 'center', color: '#fff',
+          fontFamily: "'Montserrat User', Montserrat, sans-serif", fontWeight: 700, fontSize: 54, lineHeight: 1.32,
+          boxShadow: '0 8px 30px rgba(0,0,0,0.25)'}}>{text}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
