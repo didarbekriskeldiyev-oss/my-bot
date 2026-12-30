@@ -10,13 +10,15 @@ cfg = SynthesisConfig(speaker_id=a.speaker, length_scale=1 / a.rate, noise_scale
 def say(t):
     w = np.concatenate([np.frombuffer(c.audio_int16_bytes, np.int16) for c in v.synthesize(t, syn_config=cfg)]).astype(np.float32) / 32768
     i = np.where(np.abs(w) > .01)[0]; return w[max(0, i[0] - 400): i[-1] + 1600]
-LEAD, GAP, SEC, END = 2.5, .35, 1.3, 5.0     # start, between sentences, between sections, final title
+LEAD, GAP, SEC, END = 2.5, .35, 1.3, 6.5     # start, between sentences, between sections, final title
+EXTRA = {'2 ': 2.6, '3 ': 2.6, '4 ': 4.2, '11': 10.5}      # more air before a section: main title, live sound (children, water), «Заң мен тәртіп» block
 sec, rows, parts, t = '', [], [np.zeros(int(LEAD * sr), np.float32)], LEAD
 for ln in (R / 'script.txt').read_text(encoding='utf-8').splitlines():
     if not ln.strip() or ln[0] == '#': continue
     if ln[0] == '[':
-        if rows: parts.append(np.zeros(int((SEC - GAP) * sr), np.float32)); t += SEC - GAP
-        sec = ln.strip('[]'); continue
+        sec = ln.strip('[]')
+        if rows: g = SEC - GAP + EXTRA.get(sec[:2], 0); parts.append(np.zeros(int(g * sr), np.float32)); t += g
+        continue
     kk, spoken, ru = ln.split('|'); assert not re.search(r'\d', spoken or kk), ln
     w = say(spoken or kk); parts += [w, np.zeros(int(GAP * sr), np.float32)]; d = len(w) / sr
     rows.append(dict(sec=sec, start=round(t, 3), end=round(t + d, 3), kk=kk, said=spoken or kk, ru=ru)); t += d + GAP
