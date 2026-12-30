@@ -47,7 +47,7 @@ def halftone(c, cx, cy, k, color=0xFFFFFF, rmax=1250, step=26, a=.9):
 def icon(name, size=512):
     s = (R / f'node_modules/@phosphor-icons/core/assets/fill/{name}-fill.svg').read_text().replace('currentColor', '#fff').replace('<svg ', f'<svg width="{size}" height="{size}" ')
     if 'fill=' not in s.split('>')[0]: s = s.replace('<svg ', '<svg fill="#fff" ')
-    d = skia.SVGDOM.MakeFromStream(skia.MemoryStream(s.encode())); d.setContainerSize(skia.Size(size, size))
+    raw = s.encode(); d = skia.SVGDOM.MakeFromStream(skia.MemoryStream(raw, True)); d.setContainerSize(skia.Size(size, size))
     f = skia.Surface(size, size); d.render(f.getCanvas()); return f.makeImageSnapshot()
 def draw_icon(c, name, cx, cy, size, a=1., cols=(0xFFFFFFFF, 0xFFF2F1F5, 0xFFB9B4C2)):
     r = skia.Rect.MakeXYWH(cx - size / 2, cy - size / 2, size, size); c.saveLayer(r, paint(a)); c.drawImageRect(icon(name), r, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
