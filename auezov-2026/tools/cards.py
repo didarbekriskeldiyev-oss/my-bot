@@ -23,7 +23,7 @@ def tile(c, t, first, ico, title, sub, swap=.62, hue=0, cy=820, dur=9, click=Tru
     else: q = back((t - swap) / .35); draw_icon(c, ico, 0, 0, 250 * q)
     c.restore()
     if click:
-        h = eo((t - .2) / (swap - .22)); g = eo((t - swap - .15) / .4); hx, hy = W / 2 + 40 + 420 * (1 - h) + 160 * g, y + 40 + 760 * (1 - h) + 900 * g ** 2
+        h = eo((t - .2) / (swap - .22)); g = eo((t - swap - .15) / .4); hx, hy = W / 2 + 40 + 420 * (1 - h) + 160 * g, y + 40 + 760 * (1 - h) + 1300 * g ** 2
         if t > .2: hand(c, hx, hy)
     letters(c, title, W / 2, cy + 370, font('bold', 64), t - .3, wave=9, shadow=False)
     letters(c, sub, W / 2, cy + 440, font('txt', 38), t - .5, a=.85, shadow=False, dur=.015)
@@ -38,7 +38,7 @@ def alarm(c, t, d):
     c.save(); c.translate(W / 2, cy + 500 * (1 - k)); c.rotate(sh); draw_icon(c, 'alarm' if t < sw else 'sun-horizon', 0, 0, 270 * (back((t - sw) / .35) if t > sw else k)); c.restore()
     big(c, '07:00', W / 2, cy + 640, 230, t - .3, 9, out=False)
     h = eo((t - .9) / .5); g = eo((t - sw - .2) / .5)
-    if t > .9: hand(c, W / 2 + 40 + 420 * (1 - h) + 160 * g, cy + 40 + 760 * (1 - h) + 900 * g ** 2)
+    if t > .9: hand(c, W / 2 + 40 + 420 * (1 - h) + 160 * g, cy + 40 + 760 * (1 - h) + 1300 * g ** 2)
 def stat(c, t, d, ico, tag, num, lab, hue, chart=None):
     silk(c, t, hue); cy = 560; k = eo(t / .45); orbit(c, W / 2, cy, (260, 330, 400), t - .1, .7); glass(c, W / 2, cy + 500 * (1 - k), 360 * (.6 + .4 * k), 30 * (1 - k)); draw_icon(c, ico, W / 2, cy + 500 * (1 - k), 210 * k)
     halftone(c, W / 2, cy, (t - .45) / .8, 0xFFFFFF)

@@ -94,7 +94,7 @@ def big(c, s, cx, base, size, t, dur, maxw=960, seed=1, out=True, glow=1., cols=
     for i, ch in enumerate(s):
         w1 = f.measureText(ch); q = clamp((t - i * .045) / .22); e = clamp((dur - (n - 1 - i) * .02 - t) / .16) if out else 1; k = q * e
         if k > 0 and ch != ' ':
-            d = ch if q > .55 or not ch.isdigit() else str((int(ch) * 7 + int(t * 30)) % 10); yy = base + 40 * (1 - back(q)) - 26 * (1 - e)
+            d = ch; yy = base + 40 * (1 - back(q)) - 26 * (1 - e)
             p = paint(k); p.setShader(vgrad(yy - size * .72, yy, tuple(skia.Color(cc >> 16 & 255, cc >> 8 & 255, cc & 255, int(255 * k)) for cc in cols))); c.drawString(d, x, yy, f, p)
             sh = math.exp(-((x + w1 / 2 - (cx - w / 2 - 80 + (t - .9) * 1100)) / 70) ** 2) if t > .8 else 0      # shine
             hot = max((1 - clamp((t - i * .045 - .12) / .28)) * .95, .75 * sh, .8 * (1 - e))

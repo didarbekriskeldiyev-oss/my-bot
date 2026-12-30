@@ -88,7 +88,7 @@ talk = np.zeros(N, np.float32)
 for r in rows: talk[int((r['start'] - .15) * SR):int((r['end'] + .12) * SR)] = 1
 w = int(.25 * SR); talk = np.convolve(talk, np.ones(w, np.float32) / w, 'same') if N < 1 else ss.fftconvolve(talk, np.ones(w) / w, 'same').astype(np.float32)
 rms = lambda x, m: np.sqrt((x[m] ** 2).mean()); m1 = talk > .9; m0 = talk < .1; vr = rms(v, m1)
-mus *= vr * 10 ** (-9 / 20) / rms(mus.mean(1), m0); g = 1 - talk * (1 - 10 ** (-10 / 20)); mus *= g[:, None]
+mus *= vr * 10 ** (-9 / 20) / rms(mus.mean(1), m0); g = 1 - talk * (1 - 10 ** (-10 / 20)); mus *= g[:, None]; mus *= (1 + .8 * np.clip((np.arange(N) / SR - rows[-1]['end']) / .8, 0, 1))[:, None].astype(np.float32)      # last bars open up
 fade = np.clip((D - np.arange(N) / SR) / 1.6, 0, 1)[:, None].astype(np.float32); fg = (1 - .45 * talk)[:, None]
 mix = v[:, None] + (mus + fx * fg * .9 + fs * .35) * fade
 print('music under voice', round(20 * np.log10(rms(mus.mean(1), m1) / vr), 1), 'dB, in pauses', round(20 * np.log10(rms(mus.mean(1), m0) / vr), 1), 'dB; peak', np.abs(mix).max())

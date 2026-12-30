@@ -77,7 +77,7 @@ def frames(f0, f1):
                 if s == '6065' and t0 == 8:
                     for i, x in enumerate(('Бір жыл.', 'Мыңдаған өзгеріс.', 'Ортақ нәтиже.')): letters(c, x, W / 2, 380 + i * 92, font('bold', 68), t - .2 - i * .6, clamp((d - t) / .2), wave=6)
             if k != 'C' or s in ('retail', 'build', 'three', 'hectare', 'clinic', 'hospital', 'access', 'social', 'centres'):
-                for st, sc in SUB: subtitle(c, now, sc, 1580)
+                for st, sc in SUB: subtitle(c, now, sc, 1665 if s in ('6185', '6079') or s == '6173' and t0 > 22 else 1580)          # lower where the clip has its own text
             yield f, sf
         if v: v.close()
 if __name__ == '__main__':
