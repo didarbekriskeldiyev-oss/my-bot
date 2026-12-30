@@ -3,28 +3,30 @@ import json, subprocess, sys, functools, numpy as np, skia, cv2
 import plan, cards
 from fx import *
 from seg import BEHIND
+import os; S = float(os.environ.get('SCALE', 4 / 3)); SW, SH = int(W * S), int(H * S)      # 4/3 -> 1440x2560
 FPS = 30; T = plan.timeline(); END = T[-1][1]; NUMS = plan.numbers(); rows = plan.rows
 SUB = [(r['start'], layout(r['ru'], r['start'], r['end'])) for r in rows]
 TITLE = next(x for x in T if x[3] == '6064' and x[4] == 8); INTRO = next(x for x in T if x[3] == '6065' and x[4] == 8)
 SM = skia.SamplingOptions(skia.CubicResampler.Mitchell())
 PAPER = {'6120': (490, 1600, 1080, 1920), '6119': (440, 1330, 1040, 1480), '6076': (0, 1150, 700, 1560)}      # sheets with visitors' names: soft blur
 def open_video(s, t0, n):
-    f = plan.src(s); hdr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', f], text=True)
-    pre = 'fps=30,' + ('zscale=t=linear:npl=200,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,' if 'arib' in hdr else '')
-    vf = f"{pre}split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=16,eq=brightness=-0.12,scale=1080:1920[g];[b]scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,unsharp=5:5:.5[v];[g][v]overlay=(W-w)/2:(H-h)/2,format=rgba"
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(t0), '-i', f, '-filter_complex', vf, '-frames:v', str(n + 2), '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], stdout=subprocess.PIPE, bufsize=W * H * 4)
+    f = plan.src(s); hdr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer,bit_rate', '-of', 'csv=p=0', f], text=True); br = max([int(x) for x in hdr.replace('\n', ',').split(',') if x.isdigit()] or [0])
+    clean = 'deblock=filter=strong:block=8:alpha=.10:beta=.06:gamma=.05:delta=.05,hqdn3d=1.6:1.6:4:4,' if 0 < br < 4e6 else ''; sharp = 'unsharp=7:7:.7:5:5:0,cas=0.35' if clean else 'unsharp=5:5:.45:5:5:0'      # clips squeezed by messengers get cleaned first
+    pre = 'fps=30,' + clean + ('zscale=t=linear:npl=200,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,' if 'arib' in hdr else '')
+    vf = f"{pre}split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=16,eq=brightness=-0.12,scale={SW}:{SH}[g];[b]scale={SW}:{SH}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos+accurate_rnd+full_chroma_int,{sharp}[v];[g][v]overlay=(W-w)/2:(H-h)/2,format=rgba"
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(t0), '-i', f, '-filter_complex', vf, '-frames:v', str(n + 2), '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], stdout=subprocess.PIPE, bufsize=SW * SH * 4)
     last = None
     try:
         while True:
-            b = p.stdout.read(W * H * 4)
-            if len(b) == W * H * 4: last = np.frombuffer(b, np.uint8).reshape(H, W, 4)
+            b = p.stdout.read(SW * SH * 4)
+            if len(b) == SW * SH * 4: last = np.frombuffer(b, np.uint8).reshape(SH, SW, 4)
             elif last is None: raise RuntimeError(f'no frames {s}')
             yield last
     finally: p.kill(); p.wait()
 @functools.lru_cache(8)
 def photo(n):
     from PIL import Image, ImageOps
-    i = ImageOps.exif_transpose(Image.open(plan.R / f'footage/p/{n}.jpg')).convert('RGBA'); i.thumbnail((1500, 1700)); return np.array(i)
+    i = ImageOps.exif_transpose(Image.open(plan.R / f'footage/p/{n}.jpg')).convert('RGBA'); i.thumbnail((2600, 2600), Image.LANCZOS); return np.array(i)
 @functools.lru_cache(4)
 def photo_bg(n): a = cv2.resize(photo(n), (68, 120), interpolation=cv2.INTER_AREA); a = cv2.GaussianBlur(a, (0, 0), 7); a = (a * [.55, .55, .55, 1]).astype(np.uint8); return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType)
 @functools.lru_cache(8)
@@ -47,16 +49,16 @@ def mask(s, i):
     if s not in MASK: MASK[s] = np.load(plan.R / f'build/seg/{s}.npz')['m']
     M = MASK[s]; m = M[min(i // 2, len(M) - 1)]; a = np.zeros((320, 320, 4), np.uint8); a[..., 3] = m; return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType)
 def frames(f0, f1):
-    sf = skia.Surface(W, H); c = sf.getCanvas()
+    sf = skia.Surface(SW, SH); c = sf.getCanvas()
     for a, b, k, s, t0 in T:
         if b <= f0 or a >= f1: continue
         lo, hi = max(a, f0), min(b, f1); v = open_video(s, t0 + (lo - a) / FPS, hi - lo) if k == 'V' else None
         for f in range(lo, hi):
-            t = (f - a) / FPS; d = (b - a) / FPS; now = f / FPS; c.restoreToCount(1); c.resetMatrix()
+            t = (f - a) / FPS; d = (b - a) / FPS; now = f / FPS; c.restoreToCount(1); c.resetMatrix(); c.scale(S, S)
             if k == 'V':
                 im = skia.Image.fromarray(next(v), colorType=skia.kRGBA_8888_ColorType)
                 if s in PAPER:
-                    x0, y0, x1, y1 = PAPER[s]; q = np.array(im.toarray(colorType=skia.kRGBA_8888_ColorType)); y1 = min(y1, H); q[y0:y1, x0:x1] = cv2.GaussianBlur(q[y0:y1, x0:x1], (0, 0), 7); im = skia.Image.fromarray(q, colorType=skia.kRGBA_8888_ColorType)
+                    x0, y0, x1, y1 = (int(v_ * S) for v_ in PAPER[s]); q = np.array(im.toarray(colorType=skia.kRGBA_8888_ColorType)); y1 = min(y1, SH); q[y0:y1, x0:x1] = cv2.GaussianBlur(q[y0:y1, x0:x1], (0, 0), 7 * S); im = skia.Image.fromarray(q, colorType=skia.kRGBA_8888_ColorType)
                 z = 1 + .06 * (1 - eo(t / .28)); c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.drawImageRect(im, skia.Rect(0, 0, W, H), SM if z > 1.0005 else skia.SamplingOptions()); c.restore()
                 c.drawRect(skia.Rect(0, 1250, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 1250), (0, 1650)], [0, skia.Color(0, 0, 0, 120)])))
             elif k == 'P': photos(c, s.split(), t, d)
@@ -88,7 +90,7 @@ if __name__ == '__main__':
         o += [o[0] * 0] * (-len(o) % 6); cv2.imwrite(str(plan.R / 'build/sheet/still.jpg'), np.vstack([np.hstack(o[i:i + 6]) for i in range(0, len(o), 6)]))
     else:
         K, N = map(int, sys.argv[1:3]); f0, f1 = END * K // N, END * (K + 1) // N
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '2', plan.R / f'build/part_{K:02}.mp4'], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{SW}x{SH}', '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-g', '60', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '2', plan.R / f'build/hq_{K:02}.mp4'], stdin=subprocess.PIPE)
         for f, sf in frames(f0, f1):
             p.stdin.write(sf.toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
             if f % 60 == 0: print(f - f0, '/', f1 - f0, flush=True)
