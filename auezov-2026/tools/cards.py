@@ -128,6 +128,13 @@ def final(c, t, d):
     big(c, 'ҚОШ КЕЛДІҢ,', W / 2, 1190, 210, t - K, 99, out=False); big(c, '2027!', W / 2, 1410, 280, t - K - .7, 99, out=False, seed=5); halftone(c, W / 2, 1250, (t - K - .6) / .9, 0xFFFFFF)
     letters(c, 'Алматы қаласы Әуезов ауданы', W / 2, 1520, font('txt', 40), t - K - 1.8, shadow=False, dur=.015); letters(c, 'әкімінің аппараты', W / 2, 1572, font('txt', 40), t - K - 1.7, shadow=False, dur=.015)
 def law(c, t, d): tile(c, t, 'shield-check', 'scales', 'Заң мен тәртіп', 'Қауіпсіз Қазақстан үшін!', hue=7)
+LIFT = {'on': 0}; _silk = silk
+def silk(c, *a):      # background fills the frame, everything drawn after it is lifted so that subtitles fit below and above Instagram's buttons
+    _silk(c, *a); k = LIFT['on']
+    if k: c.translate(W / 2 * (1 - k), -30); c.scale(k, k)
 def card(name, c, t, d):
-    if name[:2] == 'ch': n = int(name[2:]); tile(c, t, str(n), *CH[n], hue=n * .7)
+    c.save(); LIFT['on'] = 0 if name[:2] == 'ch' or name == 'law' else .88 if name in ('final', 'alarm') else .84
+    if name[:2] == 'ch': n = int(name[2:]); tile(c, t * 1.3, str(n), *CH[n], hue=n * .7)
+    elif name == 'law': law(c, t * 1.3, d)
     else: globals()[name](c, t, d)
+    c.restore()

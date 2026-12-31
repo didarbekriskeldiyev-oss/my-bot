@@ -143,7 +143,7 @@ def layout(ru, t0, t1, warp=None):
     wid = [F[int(m)].measureText(w) for (w, _), m in zip(tk, mk)]; tot = sum(wid) + 15 * len(wid); per = max(1, math.ceil(tot / 1500)); lim = tot / per; acc = 0; scr = [[[]]]; x = 0
     for (w, _), m, ww in zip(tk, mk, wid):
         if acc >= lim * len(scr) - 40 and len(scr) < per: scr.append([[]]); x = 0
-        if x + ww > 860 and scr[-1][-1]: scr[-1].append([]); x = 0
+        if x + ww > 800 and scr[-1][-1]: scr[-1].append([]); x = 0
         scr[-1][-1].append((w, m, ww, x, t)); x += ww + 15; acc += ww + 15; t += (t1 - t0) * (len(w) + 1) / n
     if warp: g = lambda t: warp[round(clamp((t - t0) / (t1 - t0)) * 200)]; scr = [[[(w, m, ww, x, g(t)) for w, m, ww, x, t in l] for l in s] for s in scr]
     st = [s[0][0][4] for s in scr] + [t1 + .25]

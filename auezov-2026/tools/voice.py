@@ -3,10 +3,10 @@ import json, pathlib, re, subprocess, difflib, bisect
 import numpy as np, scipy.io.wavfile as wf
 R = pathlib.Path(__file__).resolve().parent.parent; B = R / 'build'; SR = 48000
 import os; DBG = os.environ.get('DBG')
-LEAD, SEC, END = 2.6, 1.9, 4.2          # before the first word, between sections, after the last word
-EXTRA = {'2': 2.2, '4': 3.6, '5': 2.3}             # more air before a section: main title; live sound of children and water
-INSERT = {'Жеке инвесторлардың': 4.4}    # more air before a sentence: pictures of the «Қадам» project
-CAP_IN, CAP_SENT = .45, .6               # longest pause left inside a sentence / between sentences
+LEAD, SEC, END = 2.1, .6, 3.2          # before the first word, between sections, after the last word
+EXTRA = {'2': 1.9}             # more air before a section: main title
+INSERT = {}    # more air before a sentence
+CAP_IN, CAP_SENT = .26, .24               # longest pause left inside a sentence / between sentences
 CH = 'aformat=channel_layouts=mono,highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1.2:g=2.5,equalizer=f=10000:t=h:w=4000:g=1.5,volume=18dB,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=.85:level=disabled'
 norm = lambda s: re.sub(r'[^\wәғқңөұүһі]', '', s.lower())
 secs = []
@@ -45,7 +45,7 @@ for name, sent in secs:
     off = 0
     for k, (s, a, b) in enumerate(zip(sent, beg, end)):
         if k: 
-            g = min(CAP_SENT, max(.35, a - end[k - 1])) + next((v for q, v in INSERT.items() if s[0].startswith(q)), 0); out.append(np.zeros(int(g * SR), np.float32)); pos += g
+            g = min(CAP_SENT, max(.18, a - end[k - 1])) + next((v for q, v in INSERT.items() if s[0].startswith(q)), 0); out.append(np.zeros(int(g * SR), np.float32)); pos += g
         a0 = max(0, a - .06); cuts = [a0]                       # keep pieces, shorten long pauses inside
         for r in runs:
             if a < r[0] and r[1] < b and r[1] - r[0] > CAP_IN: cuts += [r[0] + CAP_IN * .6, r[1] - CAP_IN * .4]

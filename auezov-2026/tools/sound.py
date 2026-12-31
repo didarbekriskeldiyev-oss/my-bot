@@ -28,10 +28,9 @@ def drum(f=52, d=.9): t = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi 
 KD, TOM = drum(), drum(78, .6); q = np.arange(int(.07 * SR)) / SR; HAT = (lp(rng.standard_normal(len(q)), 7000, k='high') * np.exp(-q * 70)).astype(np.float32); q = np.arange(int(.3 * SR)) / SR; CLP = (lp(rng.standard_normal(len(q)), [900, 5000], k='band') * np.exp(-q * 22)).astype(np.float32)
 # --- score: cheerful D major, 120 beats a minute: strummed strings, bouncing bass, claps, bells with a whistled tune; a tone higher in the finale
 BEAT = .5; BAR = 4 * BEAT; prog = [[50, 62, 66, 69], [45, 61, 64, 69], [47, 62, 66, 71], [43, 62, 67, 71]]; prog2 = [[43, 62, 67, 71], [45, 61, 64, 69], [50, 62, 66, 69], [50, 62, 66, 69]]
-fin = rows[39]['start']; ttl = rows[3]['end'] + .15; nat = rows[13]['end'] + .15
+fin = rows[39]['start']; ttl = rows[3]['end'] + .15
 def level(t):          # grows through the film, breathes for the live sound of children
     if t < ttl: return .45 + .25 * t / ttl
-    if nat - .5 < t < rows[14]['start'] - 1.6: return .4
     if t < fin: return .7 + .15 * (t - ttl) / (fin - ttl)
     return 1.
 def bell(m, d=.9): t = np.arange(int(d * SR)) / SR; f = hz(m); return ((np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * 3.0 * f * t) * np.exp(-t * 9) + .2 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 22)) * np.exp(-t * 5.5) * np.minimum(1, t * 900)).astype(np.float32)
@@ -89,7 +88,7 @@ for a, b, kind, s, _ in T:
     t = a / 30
     if kind == 'C':
         add(fx, whoosh(.45), t - .4, .16); add(fx, whoosh(.5, False), t + .02, .08)
-        if s[:2] == 'ch' or s == 'law': add(fx, CLICK, t + .6, .35); add(fx, chime([74, 78, 81, 86]), t + .64, .07); add(fx, BOOM, t + .03, .28)
+        if s[:2] == 'ch' or s == 'law': add(fx, CLICK, t + .47, .35); add(fx, chime([74, 78, 81, 86]), t + .5, .07); add(fx, BOOM, t + .03, .28)
         elif s not in ('alarm',): add(fx, POP, t + .1, .2); add(fx, chime([81, 86]), t + .45, .06)
     elif kind == 'P': [add(fx, POP, t + i * .09, .09, .3 + .4 * (i % 2)) for i in range(min(4, len(s.split())))]
 for x in plan.numbers():
@@ -100,8 +99,7 @@ for i in range(3):            # alarm clock
 add(fx, CLICK, 1.43, .4); add(fx, BOOM, ttl + .05, .75); add(fx, chime([74, 78, 81, 86, 90]), ttl + .3, .10); add(fx, BOOM, T[-1][0] / 30 + .05, .7); add(fx, whoosh(1.2), T[-1][0] / 30 - 1.2, .2); add(fx, chime([74, 78, 81, 86, 90, 93]), T[-1][0] / 30 + 1.3, .12)
 def load(n): b = subprocess.run(['ffmpeg', '-v', 'error', '-i', B / f'snd/{n}.mp3', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout; x = np.frombuffer(b, np.float32).reshape(-1, 2).copy(); return x / np.abs(x).max()
 def amb(n, t0, t1, g, off=0): x = load(n)[int(off * SR):int((off + t1 - t0) * SR)]; add(fs, x * env(len(x), .4, .7)[:, None].astype(np.float32), t0, g)
-ne = rows[14]['start'] - 1.5
-amb(2472, .9, 9, .16); amb(2264, nat - .6, ne + .3, .5); amb(2261, nat + .3, ne + .2, .28); amb(61, nat - .3, ne + .3, .22)
+amb(2472, .9, 9, .16)
 # --- mix: music steps back while the voice speaks
 sr, v = wf.read(B / 'voice.wav'); v = v.astype(np.float32) / 32768; v = np.pad(v, (0, max(0, N - len(v))))[:N]
 talk = np.zeros(N, np.float32)

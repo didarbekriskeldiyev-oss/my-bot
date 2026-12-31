@@ -48,6 +48,8 @@ MASK = {}
 def mask(s, i):
     if s not in MASK: MASK[s] = np.load(plan.R / f'build/seg/{s}.npz')['m']
     M = MASK[s]; m = M[min(i // 2, len(M) - 1)]; a = np.zeros((320, 320, 4), np.uint8); a[..., 3] = m; return skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType)
+def suby(s, t0):      # Instagram covers the bottom quarter (name, caption) and the right edge (buttons): text stays above y=1450; higher still where the clip has its own text there
+    return 1060 if s == '0116' else 1190 if s in ('6185', '6079', '6180') or s == '6173' and t0 > 22 else 1340
 def frames(f0, f1):
     sf = skia.Surface(SW, SH); c = sf.getCanvas()
     for a, b, k, s, t0 in T:
@@ -60,8 +62,8 @@ def frames(f0, f1):
                 if s in PAPER:
                     x0, y0, x1, y1 = (int(v_ * S) for v_ in PAPER[s]); q = np.array(im.toarray(colorType=skia.kRGBA_8888_ColorType)); y1 = min(y1, SH); q[y0:y1, x0:x1] = cv2.GaussianBlur(q[y0:y1, x0:x1], (0, 0), 7 * S); im = skia.Image.fromarray(q, colorType=skia.kRGBA_8888_ColorType)
                 z = 1 + .06 * (1 - eo(t / .28)); c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.drawImageRect(im, skia.Rect(0, 0, W, H), SM if z > 1.0005 else skia.SamplingOptions()); c.restore()
-                c.drawRect(skia.Rect(0, 1250, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 1250), (0, 1650)], [0, skia.Color(0, 0, 0, 120)])))
-            elif k == 'P': photos(c, s.split(), t, d)
+                c.drawRect(skia.Rect(0, 1000, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 1000), (0, 1300)], [0, skia.Color(0, 0, 0, 105)])))
+            elif k == 'P': photos(c, s.split(), t, d); c.drawRect(skia.Rect(0, 1080, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 1080), (0, 1300)], [0, skia.Color(0, 0, 0, 85)])))
             else: cards.card(s, c, t, d)
             if k != 'C':
                 if t < .3 and a // 7 % 3 == 0: glints(c, 0, 250, W, 1300, t, a, 7, .3, .8)          # small flash of squares on some cuts
@@ -79,7 +81,7 @@ def frames(f0, f1):
                 if s == '6065' and t0 == 8:
                     for i, x in enumerate(('Бір жыл.', 'Мыңдаған өзгеріс.', 'Ортақ нәтиже.')): letters(c, x, W / 2, 380 + i * 92, font('bold', 68), t - .2 - i * .6, clamp((d - t) / .2), wave=6)
             if k != 'C' or s in ('retail', 'build', 'three', 'hectare', 'clinic', 'hospital', 'access', 'social', 'centres', 'trade'):
-                for st, sc in SUB: subtitle(c, now, sc, 1330 if s == 'MED_1' else 1720 if s == 'IG_Db' and t0 > 44 else 1665 if s in ('6185', '6079', '6180') or s == '6173' and t0 > 22 else 1580)          # lower where the clip has its own text
+                for st, sc in SUB: subtitle(c, now, sc, suby(s, t0))
             yield f, sf
         if v: v.close()
 if __name__ == '__main__':
