@@ -45,11 +45,13 @@ for name, sent in secs:
     off = 0
     for k, (s, a, b) in enumerate(zip(sent, beg, end)):
         if k: 
-            g = min(CAP_SENT, max(.18, a - end[k - 1])) + next((v for q, v in INSERT.items() if s[0].startswith(q)), 0); out.append(np.zeros(int(g * SR), np.float32)); pos += g
-        a0 = max(0, a - .06); cuts = [a0]                       # keep pieces, shorten long pauses inside
+            g = (0 if a - end[k - 1] < .22 else min(CAP_SENT, a - end[k - 1])) + next((v for q, v in INSERT.items() if s[0].startswith(q)), 0); out.append(np.zeros(int(g * SR), np.float32)); pos += g
+        gp = a - end[k - 1] if k else 1; gn = beg[k + 1] - b if k + 1 < len(beg) else 1      # never take more than half of the pause: otherwise the first sound of the next sentence is heard twice
+        if gn < .22: print('  short pause %.2f after' % gn, s[1].split()[-1], '->', sent[k + 1][1].split()[0], 'out %.2f' % pos)
+        a0 = max(0, a - min(.06, gp / 2)); cuts = [a0]                       # keep pieces, shorten long pauses inside
         for r in runs:
             if a < r[0] and r[1] < b and r[1] - r[0] > CAP_IN: cuts += [r[0] + CAP_IN * .6, r[1] - CAP_IN * .4]
-        cuts.append(b + .16); keep = list(zip(cuts[::2], cuts[1::2])); st = pos; mp = []
+        cuts.append(b + min(.16, gn / 2)); keep = list(zip(cuts[::2], cuts[1::2])); st = pos; mp = []
         for u, v in keep:
             y = x[int(u * SR):int(v * SR)].copy(); f = min(240, len(y) // 2); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); out.append(y); mp += [(u, pos), (v, pos + len(y) / SR)]; pos += len(y) / SR
         mx, my = zip(*mp); m = len(norm(s[1])); tm = lambda t: float(np.interp(min(max(t, a), b), mx, my))
