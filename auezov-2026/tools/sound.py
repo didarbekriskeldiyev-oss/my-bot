@@ -28,7 +28,7 @@ def drum(f=52, d=.9): t = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi 
 KD, TOM = drum(), drum(78, .6); q = np.arange(int(.07 * SR)) / SR; HAT = (lp(rng.standard_normal(len(q)), 7000, k='high') * np.exp(-q * 70)).astype(np.float32); q = np.arange(int(.3 * SR)) / SR; CLP = (lp(rng.standard_normal(len(q)), [900, 5000], k='band') * np.exp(-q * 22)).astype(np.float32)
 # --- score: cheerful D major, 120 beats a minute: strummed strings, bouncing bass, claps, bells with a whistled tune; a tone higher in the finale
 BEAT = .5; BAR = 4 * BEAT; prog = [[50, 62, 66, 69], [45, 61, 64, 69], [47, 62, 66, 71], [43, 62, 67, 71]]; prog2 = [[43, 62, 67, 71], [45, 61, 64, 69], [50, 62, 66, 69], [50, 62, 66, 69]]
-fin = rows[39]['start']; ttl = rows[3]['end'] + .15
+fin = rows[40]['start']; ttl = rows[3]['end'] + .15
 def level(t):          # grows through the film, breathes for the live sound of children
     if t < ttl: return .45 + .25 * t / ttl
     if t < fin: return .7 + .15 * (t - ttl) / (fin - ttl)

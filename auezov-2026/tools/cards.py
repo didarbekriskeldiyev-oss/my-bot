@@ -29,8 +29,8 @@ def tile(c, t, first, ico, title, sub, swap=.62, hue=0, cy=820, dur=9, click=Tru
     letters(c, title, W / 2, cy + 370, font('bold', 64), t - .3, wave=9, shadow=False)
     letters(c, sub, W / 2, cy + 440, font('txt', 38), t - .5, a=.85, shadow=False, dur=.015)
 CH = {1: ('factory', 'Экономикалық даму', 'Экономика'), 2: ('park', 'Жаңарған қоғамдық кеңістіктер', 'Общественные пространства'), 3: ('house-line', 'Жайлы аула – жайлы өмір', 'Комфортные дворы'),
-      4: ('wrench', 'Инженерлік инфрақұрылым', 'Инженерная инфраструктура'), 5: ('leaf', 'Таза әрі жасыл аудан', 'Чистый и зелёный район'), 6: ('graduation-cap', 'Білім және денсаулық', 'Образование и здоровье'),
-      7: ('hand-heart', 'Әлеуметтік қолдау', 'Социальная поддержка'), 8: ('soccer-ball', 'Мәдениет, спорт және жастар', 'Культура, спорт и молодёжь'), 9: ('chats-circle', 'Тұрғындармен ашық диалог', 'Открытый диалог с жителями')}
+      4: ('wrench', 'Инженерлік инфрақұрылым', 'Инженерная инфраструктура'), 5: ('leaf', 'Таза Қазақстан', 'Чистый и зелёный район'), 6: ('graduation-cap', 'Білім және денсаулық', 'Образование и здоровье'),
+      7: ('hand-heart', 'Әлеуметтік қолдау', 'Социальная поддержка'), 8: ('soccer-ball', 'Мәдениет, спорт және жастар', 'Культура, спорт и молодёжь'), 10: ('chats-circle', 'Тұрғындармен ашық диалог', 'Открытый диалог с жителями')}
 def alarm(c, t, d):
     silk(c, t, .3); sw = 1.45; k = eo(t / .4); sh = 7 * math.sin(t * 60) * (.25 < t < sw) * (math.sin(t * 9) > -.3); cy = 800
     halftone(c, W / 2, cy, (t - sw) / .8, 0xFFFFFF, 1400)
@@ -127,7 +127,7 @@ def final(c, t, d):
     letters(c, 'РАҚМЕТ, 2026!', W / 2, 1010, font('bold', 72), t - .4, wave=8, shadow=False); K = plan.KEY['final']
     big(c, 'ҚОШ КЕЛДІҢ,', W / 2, 1190, 210, t - K, 99, out=False); big(c, '2027!', W / 2, 1410, 280, t - K - .7, 99, out=False, seed=5); halftone(c, W / 2, 1250, (t - K - .6) / .9, 0xFFFFFF)
     letters(c, 'Алматы қаласы Әуезов ауданы', W / 2, 1520, font('txt', 40), t - K - 1.8, shadow=False, dur=.015); letters(c, 'әкімінің аппараты', W / 2, 1572, font('txt', 40), t - K - 1.7, shadow=False, dur=.015)
-def law(c, t, d): tile(c, t, 'shield-check', 'scales', 'Заң мен тәртіп', 'Қауіпсіз Қазақстан үшін!', hue=7)
+def law(c, t, d): tile(c, t, '9', 'scales', 'Заң мен тәртіп', 'Қауіпсіз Қазақстан үшін!', hue=7)
 LIFT = {'on': 0}; _silk = silk
 def silk(c, *a):      # background fills the frame, everything drawn after it is lifted so that subtitles fit below and above Instagram's buttons
     _silk(c, *a); k = LIFT['on']

@@ -91,7 +91,7 @@ if __name__ == '__main__':
             f = int(float(x) * FPS); _, sf = next(frames(f, f + 1)); a = sf.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType)[..., :3]; a = cv2.resize(a, (360, 640), interpolation=cv2.INTER_AREA); cv2.putText(a, x, (6, 24), 0, .7, (255, 255, 0), 2); o.append(a)
         o += [o[0] * 0] * (-len(o) % 6); cv2.imwrite(str(plan.R / 'build/sheet/still.jpg'), np.vstack([np.hstack(o[i:i + 6]) for i in range(0, len(o), 6)]))
     else:
-        K, N = map(int, sys.argv[1:3]); f0, f1 = END * K // N, END * (K + 1) // N
+        K, N = map(int, sys.argv[1:3]); f0, f1 = (int(sys.argv[3]), min(int(sys.argv[4]), END)) if len(sys.argv) > 4 else (END * K // N, END * (K + 1) // N)      # K N [first last]: only these frames
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{SW}x{SH}', '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-maxrate', '8500k', '-bufsize', '17M', '-g', '60', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '2', plan.R / f'build/hq_{K:02}.mp4'], stdin=subprocess.PIPE)
         for f, sf in frames(f0, f1):
             p.stdin.write(sf.toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
