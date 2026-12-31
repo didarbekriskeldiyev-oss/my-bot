@@ -4,7 +4,7 @@ import plan
 SR = 48000; B = plan.R / 'build'; T = plan.timeline(); D = plan.TOTAL; N = int(D * SR); rng = np.random.default_rng(5); rows = plan.rows
 hz = lambda m: 440 * 2 ** ((m - 69) / 12); mus = np.zeros((N, 2), np.float32); fx = np.zeros((N, 2), np.float32); fs = np.zeros((N, 2), np.float32)
 def add(bus, x, t, g=1., pan=.5):
-    i = int(t * SR); x = x[max(0, -i):]; i = max(0, i); x = x[:N - i]
+    i = int(t * SR); x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]
     if len(x): 
         if x.ndim == 1: bus[i:i + len(x), 0] += x * g * (1 - pan) ** .5; bus[i:i + len(x), 1] += x * g * pan ** .5
         else: bus[i:i + len(x)] += x * g
@@ -28,10 +28,10 @@ def drum(f=52, d=.9): t = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi 
 KD, TOM = drum(), drum(78, .6); q = np.arange(int(.07 * SR)) / SR; HAT = (lp(rng.standard_normal(len(q)), 7000, k='high') * np.exp(-q * 70)).astype(np.float32); q = np.arange(int(.3 * SR)) / SR; CLP = (lp(rng.standard_normal(len(q)), [900, 5000], k='band') * np.exp(-q * 22)).astype(np.float32)
 # --- score: D major / B minor, 100 beats a minute, chords of one bar each two
 BEAT = .6; BAR = 4 * BEAT; prog = [[50, 57, 62, 66], [47, 54, 62, 66], [43, 55, 59, 62], [45, 57, 61, 64]]; prog2 = [[50, 57, 62, 66], [45, 57, 61, 64], [47, 54, 62, 66], [43, 55, 59, 62]]
-fin = rows[36]['start']; ttl = rows[3]['end'] + .15; law = rows[35]['end'] + .15; nat = rows[12]['end'] + .15
+fin = rows[39]['start']; ttl = rows[3]['end'] + .15; law = rows[36]['end'] + .15; nat = rows[13]['end'] + .15
 def level(t):          # how much is playing: grows through the film, breathes at chapters
     if t < ttl: return .25 + .3 * t / ttl
-    if nat - .5 < t < rows[13]['start'] - .6: return .3
+    if nat - .5 < t < rows[14]['start'] - .6: return .3
     if t < fin: return .5 + .3 * (t - ttl) / (fin - ttl)
     return min(1, .8 + .2 * (t - fin) / 12)
 mel = [[74, None, 76, 78, None, 76, 74, None], [78, None, 76, 74, None, 71, 74, None], [71, None, 74, 76, None, 74, 71, None], [73, None, 76, 78, None, 81, 78, 76]]
@@ -80,7 +80,7 @@ for i in range(3):            # alarm clock
 add(fx, CLICK, 1.43, .4); add(fx, BOOM, ttl + .05, .75); add(fx, chime([74, 78, 81, 86, 90]), ttl + .3, .10); add(fx, BOOM, T[-1][0] / 30 + .05, .7); add(fx, whoosh(1.2), T[-1][0] / 30 - 1.2, .2); add(fx, chime([74, 78, 81, 86, 90, 93]), T[-1][0] / 30 + 1.3, .12)
 def load(n): b = subprocess.run(['ffmpeg', '-v', 'error', '-i', B / f'snd/{n}.mp3', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout; x = np.frombuffer(b, np.float32).reshape(-1, 2).copy(); return x / np.abs(x).max()
 def amb(n, t0, t1, g, off=0): x = load(n)[int(off * SR):int((off + t1 - t0) * SR)]; add(fs, x * env(len(x), .4, .7)[:, None].astype(np.float32), t0, g)
-ne = rows[13]['start'] - 1.5
+ne = rows[14]['start'] - 1.5
 amb(2472, .9, 9, .16); amb(2264, nat - .6, ne + .3, .5); amb(2261, nat + .3, ne + .2, .28); amb(61, nat - .3, ne + .3, .22)
 # --- mix: music steps back while the voice speaks
 sr, v = wf.read(B / 'voice.wav'); v = v.astype(np.float32) / 32768; v = np.pad(v, (0, max(0, N - len(v))))[:N]

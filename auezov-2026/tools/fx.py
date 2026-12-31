@@ -136,7 +136,7 @@ def tokens(ru):
         out.append((w, k))
     return out
 STEM = ('возможност', 'перемен', 'обновлен', 'итоги', 'предпринимател', 'производств', 'облик', 'двора', 'инфраструктур', 'чистый', 'зелён', 'будущее', 'поддержк', 'комфортн', 'безбарьерн', 'культурн', 'спортивн', 'мнени', 'предложени', 'труд', 'благодарим', 'цели', 'единство', 'светлым', 'общий', 'дом')
-def layout(ru, t0, t1):
+def layout(ru, t0, t1, warp=None):
     """split into screens of at most two or three short lines, each word with its own time"""
     tk = tokens(ru); mk = [k or any(w.lower().strip('«»,.!?–').startswith(s) for s in STEM) for w, k in tk]; F = {0: font('bold', 50), 1: font('big', 78)}
     n = sum(len(w) + 1 for w, _ in tk); t = t0; lines = [[]]; x = 0; sc = []
@@ -145,6 +145,7 @@ def layout(ru, t0, t1):
         if acc >= lim * len(scr) - 40 and len(scr) < per: scr.append([[]]); x = 0
         if x + ww > 860 and scr[-1][-1]: scr[-1].append([]); x = 0
         scr[-1][-1].append((w, m, ww, x, t)); x += ww + 15; acc += ww + 15; t += (t1 - t0) * (len(w) + 1) / n
+    if warp: g = lambda t: warp[round(clamp((t - t0) / (t1 - t0)) * 200)]; scr = [[[(w, m, ww, x, g(t)) for w, m, ww, x, t in l] for l in s] for s in scr]
     st = [s[0][0][4] for s in scr] + [t1 + .25]
     return [(st[i], st[i + 1], s) for i, s in enumerate(scr)]
 def subtitle(c, t, screens, y=1530):

@@ -1,49 +1,62 @@
-"""script.txt -> build/voice.wav + build/voice.json (sentence times) + build/subs_ru.srt.  Usage: python voice.py [--speaker N] [--rate R] [--sample]"""
-import argparse, json, pathlib, re, subprocess
+"""Announcer's files voice_in/NN.m4a (NN = section number) + script.txt -> build/voice.wav, build/voice.json (sentence and word times).  Run listen.py first."""
+import json, pathlib, re, subprocess, difflib, bisect
 import numpy as np, scipy.io.wavfile as wf
-from piper_tts import PiperVoice, SynthesisConfig
-ap = argparse.ArgumentParser(); ap.add_argument('--speaker', type=int, default=0); ap.add_argument('--rate', type=float, default=1.0)
-ap.add_argument('--sample', action='store_true'); a = ap.parse_args()
-R = pathlib.Path(__file__).resolve().parent.parent; B = R / 'build'; B.mkdir(exist_ok=True)
-v = PiperVoice.load('/opt/piper-voices/kk_KZ-issai-high.onnx'); sr = v.config.sample_rate
-cfg = SynthesisConfig(speaker_id=a.speaker, length_scale=1 / a.rate, noise_scale=.2, noise_w_scale=.4)
-def say(t):
-    w = np.concatenate([np.frombuffer(c.audio_int16_bytes, np.int16) for c in v.synthesize(t, syn_config=cfg)]).astype(np.float32) / 32768
-    i = np.where(np.abs(w) > .01)[0]; return w[max(0, i[0] - 400): i[-1] + 1600]
-LEAD, GAP, SEC, END = 2.5, .35, 1.3, 6.5     # start, between sentences, between sections, final title
-EXTRA = {'2 ': 2.6, '3 ': 2.6, '4 ': 4.2, '11': 10.5}      # more air before a section: main title, live sound (children, water), «Заң мен тәртіп» block
-sec, rows, parts, t = '', [], [np.zeros(int(LEAD * sr), np.float32)], LEAD
+R = pathlib.Path(__file__).resolve().parent.parent; B = R / 'build'; SR = 48000
+import os; DBG = os.environ.get('DBG')
+LEAD, SEC, END = 2.6, 1.9, 4.2          # before the first word, between sections, after the last word
+EXTRA = {'2': 2.2, '4': 3.6, '5': 2.3}             # more air before a section: main title; live sound of children and water
+INSERT = {'Жеке инвесторлардың': 4.4}    # more air before a sentence: pictures of the «Қадам» project
+CAP_IN, CAP_SENT = .45, .6               # longest pause left inside a sentence / between sentences
+CH = 'aformat=channel_layouts=mono,highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1.2:g=2.5,equalizer=f=10000:t=h:w=4000:g=1.5,volume=18dB,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=.85:level=disabled'
+norm = lambda s: re.sub(r'[^\wәғқңөұүһі]', '', s.lower())
+secs = []
 for ln in (R / 'script.txt').read_text(encoding='utf-8').splitlines():
     if not ln.strip() or ln[0] == '#': continue
-    if ln[0] == '[':
-        sec = ln.strip('[]')
-        if rows: g = SEC - GAP + EXTRA.get(sec[:2], 0); parts.append(np.zeros(int(g * sr), np.float32)); t += g
-        continue
-    kk, spoken, ru = ln.split('|'); assert not re.search(r'\d', spoken or kk), ln
-    w = say(spoken or kk); parts += [w, np.zeros(int(GAP * sr), np.float32)]; d = len(w) / sr
-    rows.append(dict(sec=sec, start=round(t, 3), end=round(t + d, 3), kk=kk, said=spoken or kk, ru=ru)); t += d + GAP
-    if a.sample and len(rows) == 6: break
-parts.append(np.zeros(int(END * sr), np.float32)); x = np.concatenate(parts)
-name = f'sample_{a.speaker}' if a.sample else 'voice'
-wf.write(B / 'raw.wav', sr, (x / np.abs(x).max() * .9 * 32767).astype(np.int16))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B / 'raw.wav', '-af', 'highpass=f=70,equalizer=f=3000:t=q:w=1.5:g=2,loudnorm=I=-16:TP=-1.5:LRA=7',
-                '-ar', '48000', '-ac', '1', B / f'{name}.wav'], check=True)
-def split(s, n=62):      # vertical frame: at most ~2 short lines per subtitle
-    k = -(-len(s) // n); out = [[]]; lim = len(s) / k
-    for w in s.split():
-        if out[-1] and len(' '.join(out[-1] + [w])) > lim + 5 and len(out) < k: out.append([])
-        out[-1].append(w)
-    return [' '.join(o) for o in out]
-ts = lambda s: f'{int(s//3600):02}:{int(s//60%60):02}:{int(s%60):02},{int(s*1000%1000):03}'
-srt = []
-for r in rows:
-    c = split(r['ru']); tot = sum(map(len, c)); s = r['start']
-    for p in c:
-        e = s + (r['end'] - r['start']) * len(p) / tot; srt.append(f'{len(srt)+1}\n{ts(s)} --> {ts(e)}\n{p}\n'); s = e
-if not a.sample:
-    (B / 'subs_ru.srt').write_text('\n'.join(srt), encoding='utf-8')
-    json.dump(dict(total=len(x) / sr, rows=rows), open(B / 'voice.json', 'w'), ensure_ascii=False, indent=1)
-print(name, round(len(x) / sr, 1), 's')
-if not a.sample:
-    for s in dict.fromkeys(r['sec'] for r in rows):
-        q = [r for r in rows if r['sec'] == s]; print(f"{q[0]['start']:6.1f}-{q[-1]['end']:6.1f} {s}")
+    if ln[0] == '[': secs.append((ln.strip('[]'), [])); continue
+    kk, sp, ru = ln.split('|'); secs[-1][1].append((kk, sp or kk, ru))
+out = [np.zeros(int(LEAD * SR), np.float32)]; pos = LEAD; rows = []
+for name, sent in secs:
+    n = int(name.split()[0]); x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', R / f'voice_in/{n:02}.m4a', '-af', CH, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-']), np.float32)
+    hop = 480; e = 20 * np.log10(np.sqrt((x[:len(x) // hop * hop].reshape(-1, hop) ** 2).mean(1)) + 1e-9); loud = e > np.percentile(e, 90) - 27
+    # characters of the script <-> times heard by whisper
+    W = json.load(open(B / f'v/{n:02}.json')); hc, ht = '', []
+    for w in W:
+        q = norm(w['w']); hc += q; ht += [w['s'] + (w['e'] - w['s']) * i / max(1, len(q)) for i in range(len(q))]
+    sc = ''.join(norm(s[1]) for s in sent); an = [(0, W[0]['s'])]
+    for a, b, l in difflib.SequenceMatcher(None, sc, hc, False).get_matching_blocks():
+        if l >= 3: an += [(a + i, ht[b + i]) for i in range(l) if a + i > an[-1][0]]
+    an.append((len(sc), W[-1]['e'])); ax, ay = zip(*an); at = lambda i: float(np.interp(i, ax, ay))
+    ratio = difflib.SequenceMatcher(None, sc, hc, False).ratio()
+    runs = []; i = 0                       # silences
+    while i < len(loud):
+        if not loud[i]:
+            j = i
+            while j < len(loud) and not loud[j]: j += 1
+            runs.append((i * .01, j * .01)); i = j
+        else: i += 1
+    off = 0; bnd = []                       # sentence borders: the longest silence near the expected place
+    print(name, [(round(a,2), round(b,2)) for a, b in runs if b - a > .15]) if DBG else None
+    for s in sent[:-1]:
+        off += len(norm(s[1])); t = at(off); c = [r for r in runs if r[1] - r[0] > .12 and abs((r[0] + r[1]) / 2 - t) < 1.2] or [(lambda m: (m, m + .06))((int((t - .6) * 100) + int(np.argmin(np.convolve(e[int((t - .6) * 100):int((t + .6) * 100)], np.ones(6) / 6, 'valid')))) * .01)]; bnd.append(max(c, key=lambda r: (r[1] - r[0]) - .3 * abs((r[0] + r[1]) / 2 - t)))
+    talk = [(p[1], q[0]) for p, q in zip([(0, 0)] + runs, runs + [(len(x) / SR, 0)]) if q[0] - p[1] > .12]; first, last = talk[0][0], talk[-1][1]
+    beg = [first] + [b[1] for b in bnd]; end = [b[0] for b in bnd] + [last]
+    if rows:
+        g = SEC + EXTRA.get(name.split()[0], 0); out.append(np.zeros(int(g * SR), np.float32)); pos += g
+    off = 0
+    for k, (s, a, b) in enumerate(zip(sent, beg, end)):
+        if k: 
+            g = min(CAP_SENT, max(.35, a - end[k - 1])) + next((v for q, v in INSERT.items() if s[0].startswith(q)), 0); out.append(np.zeros(int(g * SR), np.float32)); pos += g
+        a0 = max(0, a - .06); cuts = [a0]                       # keep pieces, shorten long pauses inside
+        for r in runs:
+            if a < r[0] and r[1] < b and r[1] - r[0] > CAP_IN: cuts += [r[0] + CAP_IN * .6, r[1] - CAP_IN * .4]
+        cuts.append(b + .16); keep = list(zip(cuts[::2], cuts[1::2])); st = pos; mp = []
+        for u, v in keep:
+            y = x[int(u * SR):int(v * SR)].copy(); f = min(240, len(y) // 2); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); out.append(y); mp += [(u, pos), (v, pos + len(y) / SR)]; pos += len(y) / SR
+        mx, my = zip(*mp); m = len(norm(s[1])); tm = lambda t: float(np.interp(min(max(t, a), b), mx, my))
+        said = s[1]; idx = [len(norm(said[:i])) for i in range(len(said) + 1)]
+        ct = [round(tm(at(off + i)), 3) for i in idx]; ct[0] = round(tm(a), 3); ct[-1] = round(tm(b), 3); ct = list(np.maximum.accumulate(ct))
+        rows.append(dict(sec=name, start=round(tm(a), 3), end=round(tm(b), 3), kk=s[0], said=said, ru=s[2], at=ct)); off += m
+    print(f'{ratio:.2f} {name}', [f"{b - a:.1f}" for a, b in zip(beg, end)], 'pauses', [round(b[1] - b[0], 2) for b in bnd])
+out.append(np.zeros(int(END * SR), np.float32)); x = np.concatenate(out); wf.write(B / 'voice.wav', SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
+json.dump(dict(total=len(x) / SR, rows=rows), open(B / 'voice.json', 'w'), ensure_ascii=False)
+print('total', round(len(x) / SR, 1), 'peak', np.abs(x).max()); [print(i, r['start'], r['end'], r['kk'][:60]) for i, r in enumerate(rows)]

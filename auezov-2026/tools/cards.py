@@ -2,6 +2,7 @@
 import math, numpy as np, skia
 from fx import *
 from fx import big as _bigf
+import plan
 PALE = (0xFFFFFFFF, 0xFFFFF6DC, 0xFFFFD98A)
 def big(*a, **k): return _bigf(*a, **{'cols': PALE, 'glow': 0, **k})      # light letters: gold would sink in the orange silk
 def orbit(c, cx, cy, rs, t, a=1.):
@@ -45,7 +46,7 @@ def stat(c, t, d, ico, tag, num, lab, hue, chart=None):
     pill(c, tag, W / 2, 925, t - .3, 9, 40); big(c, num, W / 2, 1230, 330, t - .4, 9, out=False); letters(c, lab, W / 2, 1310, font('bold', 60), t - .7, shadow=False)
 def retail(c, t, d): stat(c, t, d, 'shopping-cart', 'бөлшек сауда', '1,1', 'трлн теңге', .6)
 def build(c, t, d):
-    silk(c, t, 1.1); base = 1000
+    silk(c, t, 1.1); base = 1000; K = plan.KEY['build']
     for i, h in enumerate((150, 230, 300, 400, 520)):      # growing blocks of flats
         k = back((t - .15 - i * .13) / .5, 1.2); x = 150 + i * 160; hh = h * k
         if k > 0:
@@ -58,8 +59,8 @@ def build(c, t, d):
         p = skia.Path(); pts = [(180, 830), (380, 740), (540, 660), (700, 560), (890, 400)]; p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]
         pe = skia.DashPathEffect.Make([1000 * k, 2000], 0); c.drawPath(p, paint(1, 0xFFFFFF, Style=skia.Paint.kStroke_Style, StrokeWidth=9, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join, PathEffect=pe))
     pill(c, 'құрылыс жұмыстары', W / 2, 1052, t - .3, 9, 40)
-    if t < 2.5: big(c, '88,8', W / 2, 1322, 290, t - .4, 2.1); letters(c, 'млрд теңге', W / 2, 1385, font('bold', 58), t - .6, clamp((2.45 - t) / .2), shadow=False)
-    else: big(c, '+18,8 %', W / 2, 1322, 290, t - 2.5, 9, out=False, seed=4); letters(c, 'нақты өсім', W / 2, 1385, font('bold', 58), t - 2.7, shadow=False); halftone(c, W / 2, 1200, (t - 2.5) / .8, 0xFFFFFF)
+    if t < K: big(c, '88,8', W / 2, 1322, 290, t - .4, K - .4); letters(c, 'млрд теңге', W / 2, 1385, font('bold', 58), t - .6, clamp((K - .05 - t) / .2), shadow=False)
+    else: big(c, '+18,8 %', W / 2, 1322, 290, t - K, 9, out=False, seed=4); letters(c, 'нақты өсім', W / 2, 1385, font('bold', 58), t - K - .2, shadow=False); halftone(c, W / 2, 1200, (t - K) / .8, 0xFFFFFF)
 def rowsx(c, t, items, y0, dy=230, gap=.35):
     for i, (ico, a, b) in enumerate(items):
         q = t - i * gap; k = eo(q / .4); y = y0 + i * dy
@@ -93,14 +94,15 @@ def clinic(c, t, d):
     if m > 0: draw_icon(c, 'paint-roller', x, 780 + 70 * math.sin(t * 5), 130, m, (G0, G1, G2)[:1] * 3)
     pill(c, 'күрделі жөндеу', W / 2, 1112, t - .5, 9, 42); big(c, '№16', W / 2, 1345, 250, t - .7, 9, out=False); letters(c, 'қалалық емхана', W / 2, 1405, font('bold', 60), t - 1.0, shadow=False)
 def hospital(c, t, d):
-    silk(c, t, 3.6); halftone(c, W / 2, 760, t / .9, 0xFFFFFF); k = clamp(t / 6.2); line_building(c, 150, 1060, 560, 5, 5, k); c.drawLine(80, 1060, 1000, 1060, paint(.9, StrokeWidth=5))
+    silk(c, t, 3.6); halftone(c, W / 2, 760, t / .9, 0xFFFFFF); k = clamp((t + .6) / (d - .3)); K = plan.KEY['hospital']; line_building(c, 150, 1060, 560, 5, 5, k); c.drawLine(80, 1060, 1000, 1060, paint(.9, StrokeWidth=5))
     p = paint(.95, StrokeWidth=7, StrokeCap=skia.Paint.kRound_Cap); z = eo(t / .7); X, T = 850, 420; c.drawLine(X, 1060, X, 1060 - (1060 - T) * z, p); c.drawLine(X + 44, 1060, X + 44, 1060 - (1060 - T) * z, p)
     for i in range(int(12 * z)): y = 1060 - i * 53; c.drawLine(X, y, X + 44, y - 53, paint(.7, StrokeWidth=4)); 
     if z > .95:
         a = eo((t - .7) / .6); c.drawLine(X + 22 - 640 * a, T, X + 22 + 120 * a, T, p); c.drawLine(X + 22, T - 70, X + 22 - 560 * a, T, paint(.7, StrokeWidth=4)); c.drawLine(X + 22, T - 70, X + 22 + 110 * a, T, paint(.7, StrokeWidth=4))
         u = .5 + .5 * math.sin(t * 1.5); hx = X - 120 - 440 * u; fl = clamp(k * 6, 0, 5); hy = min(1060 - fl * 96 - 90, T + 90 + 130 * (.5 + .5 * math.cos(t * 2.1))); c.drawLine(hx, T, hx, hy, paint(.9, StrokeWidth=4)); c.drawRoundRect(skia.Rect.MakeXYWH(hx - 55, hy, 110, 34), 6, 6, paint(1, 0xFFE04A))
-    if t < 3.3: pill(c, '№2 балалар клиникалық ауруханасы', W / 2, 1125, t - .3, 2.9, 38); big(c, 'ЖАҢА ҒИМАРАТ', W / 2, 1320, 210, t - .5, 2.7)
-    else: pill(c, 'жаңа ғимарат', W / 2, 1108, t - 3.3, 9, 42); big(c, '67', W / 2, 1350, 280, t - 3.35, 9, out=False, seed=9); letters(c, 'төсек-орын', W / 2, 1420, font('bold', 60), t - 3.6, shadow=False); halftone(c, W / 2, 1230, (t - 3.3) / .8, 0xFFFFFF)
+    if t < K: pill(c, '№2 балалар клиникалық ауруханасы', W / 2, 1125, t - .3, 2.9, 38); big(c, 'ЖАҢА ҒИМАРАТ', W / 2, 1320, 210, t - .5, 2.7)
+    else: pill(c, 'жаңа ғимарат', W / 2, 1108, t - K, 9, 42); big(c, '67', W / 2, 1350, 280, t - K, 9, out=False, seed=9); letters(c, 'төсек-орын', W / 2, 1420, font('bold', 60), t - K - .3, shadow=False); halftone(c, W / 2, 1230, (t - K) / .8, 0xFFFFFF)
+def trade(c, t, d): silk(c, t, 5.2); cy = 700; k = eo(t / .45); orbit(c, W / 2, cy, (300, 370, 440), t - .1, .7); halftone(c, W / 2, cy, (t - .7) / .8, 0xFFFFFF); glass(c, W / 2, cy + 500 * (1 - k), 430 * (.6 + .4 * k), 30 * (1 - k)); draw_icon(c, 'storefront', W / 2, cy + 500 * (1 - k), 230 * k); q = back((t - .7) / .35); p = paint(1, 0xFFE02A12, Style=skia.Paint.kStroke_Style, StrokeWidth=26, StrokeCap=skia.Paint.kRound_Cap); z = 185 * q; q > 0 and (c.drawCircle(W / 2, cy, z, p), c.drawLine(W / 2 - z * .7, cy - z * .7, W / 2 + z * .7, cy + z * .7, p)); letters(c, 'Заңсыз сауда', W / 2, 1110, font('bold', 76), t - .2, wave=8, shadow=False); letters(c, 'орындарын жою', W / 2, 1200, font('bold', 76), t - .5, wave=8, shadow=False)
 def access(c, t, d): stat(c, t, d, 'wheelchair-motion', 'кедергісіз орта', '307', 'нысан бейімделді', 4.2)
 def social(c, t, d):
     silk(c, t, 4.9); halftone(c, W / 2, 700, t / .8, 0xFFFFFF)
@@ -122,9 +124,9 @@ def final(c, t, d):
     if s > 1:
         c.drawCircle(W / 2, cy + 20, s, paint(.35, 0x4A1200, MaskFilter=blur(30))); c.save(); c.clipPath(skia.Path.Circle(W / 2, cy, s), True) if hasattr(skia.Path, 'Circle') else c.clipRRect(skia.RRect.MakeOval(skia.Rect.MakeLTRB(W / 2 - s, cy - s, W / 2 + s, cy + s)), True)
         c.drawImageRect(emblem(), skia.Rect.MakeLTRB(W / 2 - s, cy - s, W / 2 + s, cy + s), skia.SamplingOptions(skia.CubicResampler.Mitchell())); c.restore()
-    letters(c, 'РАҚМЕТ, 2026!', W / 2, 1010, font('bold', 72), t - .5, wave=8, shadow=False)
-    big(c, 'ҚОШ КЕЛДІҢ,', W / 2, 1190, 210, t - 1.2, 99, out=False); big(c, '2027!', W / 2, 1410, 280, t - 1.6, 99, out=False, seed=5); halftone(c, W / 2, 1250, (t - 1.5) / .9, 0xFFFFFF)
-    letters(c, 'Алматы қаласы Әуезов ауданы', W / 2, 1520, font('txt', 40), t - 2.7, shadow=False, dur=.015); letters(c, 'әкімінің аппараты', W / 2, 1572, font('txt', 40), t - 2.6, shadow=False, dur=.015)
+    letters(c, 'РАҚМЕТ, 2026!', W / 2, 1010, font('bold', 72), t - .4, wave=8, shadow=False); K = plan.KEY['final']
+    big(c, 'ҚОШ КЕЛДІҢ,', W / 2, 1190, 210, t - K, 99, out=False); big(c, '2027!', W / 2, 1410, 280, t - K - .7, 99, out=False, seed=5); halftone(c, W / 2, 1250, (t - K - .6) / .9, 0xFFFFFF)
+    letters(c, 'Алматы қаласы Әуезов ауданы', W / 2, 1520, font('txt', 40), t - K - 1.8, shadow=False, dur=.015); letters(c, 'әкімінің аппараты', W / 2, 1572, font('txt', 40), t - K - 1.7, shadow=False, dur=.015)
 def law(c, t, d): tile(c, t, 'shield-check', 'scales', 'Заң мен тәртіп', 'Қауіпсіз Қазақстан үшін!', hue=7)
 def card(name, c, t, d):
     if name[:2] == 'ch': n = int(name[2:]); tile(c, t, str(n), *CH[n], hue=n * .7)

@@ -5,7 +5,7 @@ from fx import *
 from seg import BEHIND
 import os; S = float(os.environ.get('SCALE', 4 / 3)); SW, SH = int(W * S), int(H * S)      # 4/3 -> 1440x2560
 FPS = 30; T = plan.timeline(); END = T[-1][1]; NUMS = plan.numbers(); rows = plan.rows
-SUB = [(r['start'], layout(r['ru'], r['start'], r['end'])) for r in rows]
+SUB = [(r['start'], layout(r['ru'], r['start'], r['end'], plan.warp(i))) for i, r in enumerate(rows)]
 TITLE = next(x for x in T if x[3] == '6064' and x[4] == 8); INTRO = next(x for x in T if x[3] == '6065' and x[4] == 8)
 SM = skia.SamplingOptions(skia.CubicResampler.Mitchell())
 PAPER = {'6120': (490, 1600, 1080, 1920), '6119': (440, 1330, 1040, 1480), '6076': (0, 1150, 700, 1560)}      # sheets with visitors' names: soft blur
@@ -78,8 +78,8 @@ def frames(f0, f1):
                     big(c, 'ӘУЕЗОВ', W / 2, 560, 380, t - .05, 9, 980, out=False); big(c, 'АУДАНЫ', W / 2, 790, 250, t - .3, 9, out=False, seed=2); big(c, '2026', W / 2, 1120, 360, t - .6, 9, out=False, seed=3); pill(c, 'жыл қорытындысы', W / 2, 1200, t - .9, 9, 46)
                 if s == '6065' and t0 == 8:
                     for i, x in enumerate(('Бір жыл.', 'Мыңдаған өзгеріс.', 'Ортақ нәтиже.')): letters(c, x, W / 2, 380 + i * 92, font('bold', 68), t - .2 - i * .6, clamp((d - t) / .2), wave=6)
-            if k != 'C' or s in ('retail', 'build', 'three', 'hectare', 'clinic', 'hospital', 'access', 'social', 'centres'):
-                for st, sc in SUB: subtitle(c, now, sc, 1665 if s in ('6185', '6079') or s == '6173' and t0 > 22 else 1580)          # lower where the clip has its own text
+            if k != 'C' or s in ('retail', 'build', 'three', 'hectare', 'clinic', 'hospital', 'access', 'social', 'centres', 'trade'):
+                for st, sc in SUB: subtitle(c, now, sc, 1330 if s == 'MED_1' else 1720 if s == 'IG_Db' and t0 > 44 else 1665 if s in ('6185', '6079', '6180') or s == '6173' and t0 > 22 else 1580)          # lower where the clip has its own text
             yield f, sf
         if v: v.close()
 if __name__ == '__main__':
@@ -90,7 +90,7 @@ if __name__ == '__main__':
         o += [o[0] * 0] * (-len(o) % 6); cv2.imwrite(str(plan.R / 'build/sheet/still.jpg'), np.vstack([np.hstack(o[i:i + 6]) for i in range(0, len(o), 6)]))
     else:
         K, N = map(int, sys.argv[1:3]); f0, f1 = END * K // N, END * (K + 1) // N
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{SW}x{SH}', '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-g', '60', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '2', plan.R / f'build/hq_{K:02}.mp4'], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{SW}x{SH}', '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-maxrate', '8500k', '-bufsize', '17M', '-g', '60', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '2', plan.R / f'build/hq_{K:02}.mp4'], stdin=subprocess.PIPE)
         for f, sf in frames(f0, f1):
             p.stdin.write(sf.toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
             if f % 60 == 0: print(f - f0, '/', f1 - f0, flush=True)
