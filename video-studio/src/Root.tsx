@@ -67,8 +67,13 @@ const spec19m = p19m as unknown as EditSpec;   // minimalist version of p19
 const m20: ReelProps = {dir: 'm20', shot: 2.9, phone: '+7 (700) 616-30-00', wish: 'Деніңіз сау болсын!',
   clips: [{src: 'B8098', from: 1.5}, {src: 'B8100', from: 2}, {src: 'B8140', from: 1}, {src: 'B8142', from: 1}, {src: 'B8207', from: 2}, {src: 'B8199', from: 0.4}]};
 
+const n20: ReelProps = {dir: 'n20', shot: 2.5, phone: '+7 (700) 616-30-00', wish: 'Деніңіз сау болсын!',
+  clips: ['0c4ceb39', 'c346fd7f', '5e0a50e5', '49dca5f3', '422fa17d', '00f7d6c1', '50647ec9'].map((c, i) => ({src: 'C' + c, from: i === 0 ? 1 : 0.2}))};
+
 export const Root = () => (
   <>
+    <Composition id="N20" component={Massage20 as unknown as React.FC<Record<string, unknown>>} defaultProps={n20}
+      durationInFrames={reelLen(n20)} fps={30} width={1080} height={1920} />
     <Composition id="M20" component={Massage20 as unknown as React.FC<Record<string, unknown>>} defaultProps={m20}
       durationInFrames={reelLen(m20)} fps={30} width={1080} height={1920} />
     <Composition id="Test" component={Test} durationInFrames={60} fps={30} width={1080} height={1920} />
