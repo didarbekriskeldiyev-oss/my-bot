@@ -30,6 +30,7 @@ import p26 from './edit/p26.json';
 import p27 from './edit/p27.json';
 import p19m from './edit/p19m.json';
 import {Promo, PromoSpec} from './promo/Promo';
+import {Massage20, reelLen, ReelProps} from './promo/Massage20';
 import {Center, CenterSpec} from './center/Center';
 import centerDemo from './center/demo.json';
 
@@ -63,8 +64,13 @@ const spec26 = p26 as unknown as EditSpec;
 const spec27 = p27 as unknown as EditSpec;
 const spec19m = p19m as unknown as EditSpec;   // minimalist version of p19
 
+const m20: ReelProps = {dir: 'm20', shot: 2.9, phone: '+7 (700) 616-30-00', wish: 'Деніңіз сау болсын!',
+  clips: [{src: 'B8098', from: 1.5}, {src: 'B8100', from: 2}, {src: 'B8140', from: 1}, {src: 'B8142', from: 1}, {src: 'B8207', from: 2}, {src: 'B8199', from: 0.4}]};
+
 export const Root = () => (
   <>
+    <Composition id="M20" component={Massage20 as unknown as React.FC<Record<string, unknown>>} defaultProps={m20}
+      durationInFrames={reelLen(m20)} fps={30} width={1080} height={1920} />
     <Composition id="Test" component={Test} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="AsylDemo" component={AsylDemo} durationInFrames={486} fps={30} width={1080} height={1920} />
     <Composition id="TitlesDemo" component={TitlesDemo} durationInFrames={180} fps={30} width={1080} height={1920} />
